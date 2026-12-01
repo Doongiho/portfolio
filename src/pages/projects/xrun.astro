@@ -1,168 +1,186 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const stats = [
+const facts = [
+  { label: '기간', value: '2025.11 — 현재' },
+  { label: '소속', value: '라이프굿' },
+  { label: '팀', value: '혼자 담당 (프론트 · 백 · 인프라)' },
   { label: '플랫폼', value: 'iOS · Android' },
-  { label: '다국어', value: '7개 언어' },
-  { label: '광고 SDK', value: '5종 오퍼월' },
-  { label: '지원 네트워크', value: 'Polygon · NFT' },
-  { label: '레포', value: '4개' },
+  { label: '지원 언어', value: '7개 (ko · en · ja · vi · id · th · hi)' },
 ];
 
-const features = [
+const approach = [
   {
-    num: '01',
-    title: '자기수탁 지갑 — "서버도 개인키를 못 본다"',
-    problem: '유저 신뢰를 "운영사"가 아니라 "암호 알고리즘"에 두고 싶었음. 단, UX가 복잡해지면 안 됨',
-    solution: '디바이스에서 키 생성 → 격리 볼트가 봉투 암호화로 보관 → 꺼낼 때 사용자 공개키로 재암호화해 전달 → 복호화는 유저 디바이스에서만',
-    result: '서버 침해 시에도 개인키 평문 유출 불가능한 구조. Face ID / PIN 로컬 보호와 결합',
+    title: '시크릿을 클라이언트에서 빼낸다',
+    detail: 'APK 디컴파일 시 그대로 노출되는 API 키·SDK 키를 Cloudflare Workers 게이트웨이 뒤로 이동. 클라이언트는 공개 키만 보유하도록 설계.',
   },
   {
-    num: '02',
-    title: '광고 오퍼월 5종 네이티브 통합',
-    problem: 'Pangle · Adison · Ayet · Tapjoy · My Chips 각각 네이티브 설정 요구, Expo prebuild 시 설정 유실 위험',
-    solution: '각 SDK 네이티브 모듈 브리지 · 리워드 콜백 서명 검증 서버 라우트 · `prebuild --clean` 금지 운영 규칙 수립',
-    result: '5종 동시 운용, 리워드 전환율 유지',
+    title: '서버도 유저 자산을 보지 못하게 한다',
+    detail: '키 생성은 디바이스에서, 보관은 격리 볼트 계정의 봉투 암호화로. 꺼낼 때는 사용자 공개키로 재암호화해 전달 — 복호화는 유저 디바이스에서만 일어남.',
   },
   {
-    num: '03',
-    title: '클라이언트 시크릿 제거 + Cloudflare Workers 게이트웨이',
-    problem: 'APK 디컴파일 시 클라이언트에 박힌 API 키 · SDK 키 전부 노출됨',
-    solution: '돈 · 데이터 · 권한이 걸린 모든 호출을 CF Workers 게이트웨이 라우트로 이동. 클라이언트는 공개 키만 보유',
-    result: '번들 추출 시에도 운영 자산 노출 0건',
-  },
-  {
-    num: '04',
-    title: '7개 언어 다국어 체계',
-    problem: 'ko · en · ja · vi · id · th · hi — 지역별 서체 · 숫자 포맷 상이',
-    solution: 'i18next 기반 키 중앙 관리 · 동적 로케일 로딩 · 폰트 fallback 레이어 구축',
-    result: '동남아 · 인도 · 일본 유저 대상 글로벌 서비스 안정 운영',
-  },
-  {
-    num: '05',
-    title: 'preview / production 이원화 CI + OTA',
-    problem: 'feature → main 직행 시 라이브 Store 빌드 영향 리스크',
-    solution: 'feature → preview → production 승격 흐름 자동화. OTA는 명시 지시 전까지 자동 업데이트 금지. prebuild --clean 금지 규칙 수립',
-    result: '라이브 사고 재발 0건. Afterlife에 그대로 이식',
+    title: '네이티브 설정을 보호한다',
+    detail: '광고 SDK 5종 네이티브 모듈을 Expo prebuild 환경에서 통합. `prebuild --clean` 금지 등 네이티브 자산 보호 운영 규칙 수립.',
   },
 ];
 
-const incidents = [
+const implementation = [
   {
-    title: 'IAK WRONG AUTHENTICATION 긴급 복구 (2026-10)',
-    detail: 'PROD API Key 만료로 결제 전면 중단. 당일 운영 API Key 재발급 → Cloudflare Secret 롤링 → preview/production 분리 검증 → 재발 방지 알림 체계 구축',
+    area: '모바일 앱',
+    detail: 'React Native 0.81 · React 19 · TypeScript · Hermes · New Architecture · i18next 기반 7개 언어 동적 로케일 로딩 · 폰트 fallback 레이어',
+  },
+  {
+    area: '백엔드',
+    detail: 'Node.js 서버 (유저·리워드 도메인) · Cloudflare Workers 게이트웨이 (민감 로직 라우트 중계) · MySQL 운영 DB',
+  },
+  {
+    area: '보안',
+    detail: '격리 볼트 계정 · 봉투 암호화 + 공개키 재암호화 · Face ID / PIN 로컬 보호 결합',
+  },
+  {
+    area: '광고 SDK',
+    detail: 'Pangle · Adison · Ayet · Tapjoy · My Chips 5종 네이티브 모듈 브리지 · 리워드 콜백 서명 검증 서버 라우트',
+  },
+  {
+    area: 'CI / 배포',
+    detail: 'GitHub Actions · feature → preview → production 승격 흐름 · EAS Build · OTA는 명시 지시 전까지 자동 업데이트 금지 규칙',
+  },
+];
+
+const challenges = [
+  {
+    title: 'IAK 결제 시스템 전면 중단',
+    detail: '2026년 10월, PROD API Key 만료로 결제 전 유저 영향. 당일 운영 API Key 재발급 → Cloudflare Secret 롤링 → preview/production 분리 검증까지 복구. 재발 방지를 위해 secret 만료 알림 체계 구축.',
   },
   {
     title: 'Taboola Maven 저장소 누락',
-    detail: 'EAS Gradle 빌드 단계에서 광고 SDK 레포 해석 실패 → android/app/build.gradle에 Maven 저장소 명시로 해결',
+    detail: 'EAS Gradle 빌드 단계에서 광고 SDK 레포 해석 실패. `android/app/build.gradle`에 Maven 저장소 명시로 해결 후 운영 체크리스트에 등재.',
   },
   {
-    title: 'SFace tflite Metro 번들 포함 실패',
-    detail: '얼굴 인식용 TensorFlow Lite 모델이 번들에 포함 안 되는 문제 → metro.config.js의 assetExts에 tflite 추가',
+    title: 'SFace 얼굴 인식 모델 번들 누락',
+    detail: 'TensorFlow Lite 모델이 Metro 번들에 포함 안 되는 문제. `metro.config.js`의 `assetExts`에 tflite 추가로 EAS Build 단계 해결.',
   },
   {
-    title: 'Install Referrer vs OTA 타이밍 이슈',
-    detail: 'OTA는 두 번째 실행부터 적용되어 첫 실행 install referrer를 못 잡음 → Play Store 네이티브 재빌드 필요성 문서화',
+    title: 'Install Referrer 타이밍 vs OTA',
+    detail: 'OTA는 두 번째 실행부터 적용되는 특성상 첫 실행 install referrer를 못 잡음. Play Store 네이티브 재빌드 필요성을 문서화해 신규 수집 소스 추가 시 적용 기준 정립.',
   },
 ];
 ---
 
-<Layout title="XRUN · 자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점 — 서지호">
-  <article class="container-wide py-16 md:py-24">
-    <a href="/#projects" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)] mb-8 inline-block">
-      ← projects
-    </a>
+<Layout title="XRUN — 자기수탁 지갑 · 리워드 오퍼월 · 서지호">
+  <article>
+    <!-- Header -->
+    <section class="container-wide pt-16 md:pt-24 pb-10">
+      <a href="/#projects" class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] hover:text-[var(--color-text)] mb-8 inline-block">
+        ← back to projects
+      </a>
 
-    <header class="mb-16">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="text-4xl">💳</span>
-        <span class="font-mono text-xs px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-highlight)]">
-          live service
-        </span>
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">XRUN</h1>
-      <p class="text-xl text-[var(--color-text-dim)] mb-6">
-        자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점 모바일 앱
+      <p class="section-label">Project · Case Study</p>
+
+      <h1 class="heading-serif text-5xl md:text-7xl mb-4 text-[var(--color-text)]">
+        XRUN
+      </h1>
+      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium">
+        자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점
       </p>
-      <div class="flex flex-wrap gap-2 font-mono text-xs">
-        {['React Native 0.81', 'React 19', 'TypeScript', 'Polygon', 'ethers.js', 'Cloudflare Workers', 'Node.js'].map((s) => (
-          <span class="px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-dim)]">{s}</span>
+
+      <div class="flex flex-wrap gap-2">
+        {['React Native 0.81', 'React 19', 'TypeScript', 'Polygon', 'ethers.js', 'Node.js', 'Cloudflare Workers', 'MySQL'].map((t) => (
+          <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{t}</span>
         ))}
       </div>
-    </header>
-
-    <!-- 한 줄 요약 -->
-    <section class="mb-16 rounded-lg border-l-2 border-[var(--color-highlight)] bg-[var(--color-surface)]/40 p-6">
-      <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-3">한 줄 요약</p>
-      <p class="text-lg leading-relaxed text-[var(--color-text)]">
-        유저가 <strong>광고 오퍼월·출석·미션</strong>으로 포인트를 적립하고, <strong>자기수탁 지갑</strong>에서 Polygon 토큰·NFT·기프티콘으로 교환할 수 있는 리워드 앱.
-        클라이언트에 시크릿을 두지 않고 Cloudflare Workers 게이트웨이 뒤로 민감 로직을 분리한 <strong class="text-[var(--color-highlight)]">보안 중심 아키텍처</strong>가 특징.
-      </p>
     </section>
 
-    <!-- 지표 -->
-    <section class="mb-16 grid grid-cols-2 md:grid-cols-5 gap-4">
-      {stats.map((s) => (
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-4">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] mb-2">{s.label}</p>
-          <p class="text-base md:text-lg font-semibold">{s.value}</p>
-        </div>
-      ))}
-    </section>
-
-    <!-- 나의 역할 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🧑‍💻 나의 역할</h2>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-4">담당 영역</p>
-          <ul class="space-y-2 text-[var(--color-text-dim)]">
-            <li>📱 <strong class="text-[var(--color-text)]">모바일 앱</strong> — React Native 전체 (iOS · Android)</li>
-            <li>⚙️ <strong class="text-[var(--color-text)]">백엔드</strong> — Node.js 서버 + Cloudflare Workers 게이트웨이 API</li>
-            <li>🔐 <strong class="text-[var(--color-text)]">보안 아키텍처</strong> — 자기수탁 지갑 · 봉투 암호화 · 게이트웨이 분리</li>
-            <li>🏗️ <strong class="text-[var(--color-text)]">인프라</strong> — GitHub Actions · EAS Build · OTA</li>
-          </ul>
-        </div>
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-4">기여 범위</p>
-          <ul class="space-y-2 text-[var(--color-text-dim)]">
-            <li>▸ 앱 <strong class="text-[var(--color-text)]">신규 개발부터 라이브 운영 전 과정</strong></li>
-            <li>▸ 광고 SDK <strong class="text-[var(--color-text)]">5종 단독 통합</strong></li>
-            <li>▸ 자기수탁 지갑 UX · 암호화 플로우 단독 구현</li>
-            <li>▸ preview / production CI 파이프라인 설계</li>
-          </ul>
-        </div>
+    <!-- Project Facts -->
+    <section class="border-y border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div class="container-wide py-8 grid gap-4 md:grid-cols-5">
+        {facts.map((f) => (
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1.5">{f.label}</p>
+            <p class="text-sm text-[var(--color-text)] font-medium">{f.value}</p>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- 왜 만들었나 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">❓ 왜 만들었나 — 배경</h2>
-      <p class="text-[var(--color-text-dim)] leading-relaxed text-lg">
-        리워드 앱은 보통 <strong>중앙화된 포인트 → 기프티콘</strong> 구조입니다. XRUN은 두 가지를 더 밀었습니다 —
-        <strong class="text-[var(--color-highlight)]">(1) Polygon 네트워크 기반 실제 자산 보유</strong>,
-        <strong class="text-[var(--color-highlight)]">(2) 서버조차 유저 자산에 접근 못 하는 자기수탁 모델</strong>.
-        "앱을 믿는 게 아니라 <strong>암호화 자체를 믿는</strong> 구조"를 목표로 설계했습니다.
-      </p>
+    <!-- 01 Overview -->
+    <section class="container-wide py-16 md:py-20">
+      <p class="section-label">01 · Overview</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
+      <div class="prose-custom max-w-3xl text-lg">
+        <p>
+          <strong>XRUN</strong> 은 유저가 <strong>광고 오퍼월·출석·미션</strong>으로 적립한 포인트를 Polygon 네트워크의 실제 토큰·NFT·기프티콘으로 교환할 수 있는 모바일 리워드 서비스입니다.
+        </p>
+        <p>
+          기존 리워드 앱이 <em>중앙화된 포인트 → 기프티콘</em> 구조에 머물러 있을 때, XRUN은 두 가지를 더 밀었습니다 — <strong>(1) 블록체인 네트워크 기반 실제 자산 보유</strong>, <strong>(2) 서버조차 유저 자산에 접근 못 하는 자기수탁 모델</strong>. <em>"앱을 믿는 게 아니라 암호화 자체를 믿는 구조"</em>를 목표로 설계했습니다.
+        </p>
+      </div>
     </section>
 
-    <!-- 유저 플로우 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🔄 유저 플로우</h2>
-      <pre class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 overflow-x-auto font-mono text-sm leading-relaxed text-[var(--color-text-dim)]"><code>회원가입 → PIN 생성 → 지갑 키 생성 (디바이스 격리)
-   ↓
-오퍼월 · 광고 · 출석 → 포인트 적립
-   ↓
-Xplay 상점 (기프티콘 / 상품권) 또는
-Polygon 지갑 (XRUN 토큰 / NFT 수령)
-   ↓
-EVM 체인 송금 · Afterlife 선물 교환 등</code></pre>
+    <!-- 02 Problem -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">02 · Problem</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">해결해야 했던 문제</h2>
+      <div class="prose-custom max-w-3xl text-lg space-y-4">
+        <p><strong>클라이언트에 심긴 시크릿은 결국 노출된다.</strong> APK를 디컴파일하면 API 키·SDK 키·리워드 서명 로직까지 모두 들여다볼 수 있어, 운영 자산이 외부로 새어나갈 위험이 상시 존재했습니다.</p>
+        <p><strong>중앙화된 포인트 시스템은 유저의 신뢰를 운영사에 100% 의존하게 만든다.</strong> 서비스가 내일 문을 닫으면 유저의 자산도 함께 사라지는 구조였습니다.</p>
+        <p><strong>광고 SDK 5종을 React Native (Expo) 환경에서 동시에 운용해야 했다.</strong> 각 SDK가 서로 다른 네이티브 설정을 요구했고, 재빌드 시 설정이 유실되면 운영 사고로 직결됐습니다.</p>
+      </div>
     </section>
 
-    <!-- 아키텍처 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🏗️ 시스템 아키텍처</h2>
-      <pre class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-text-dim)]"><code>┌──────────────────────┐
+    <!-- 03 Role -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">03 · Role</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">본인이 담당한 역할</h2>
+      <div class="prose-custom max-w-3xl text-lg mb-8">
+        <p>
+          <strong>기획부터 개발·운영·사고 대응까지 전 과정을 단독 담당</strong>했습니다. 4개 레포(앱 · Node 서버 · CF Workers 어드민 · 토큰 분배 워커)를 혼자 오가며 작업했습니다.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2 max-w-3xl">
+        {[
+          '📱 모바일 앱 — React Native 전체 (iOS · Android)',
+          '⚙️ 백엔드 — Node.js 서버 + Cloudflare Workers 게이트웨이',
+          '🔐 보안 아키텍처 — 자기수탁 지갑 · 봉투 암호화 · 게이트웨이 분리',
+          '🏗️ 인프라 — GitHub Actions · EAS Build · OTA 체계',
+        ].map((item) => (
+          <p class="border-l-2 border-[var(--color-accent)] pl-4 text-[var(--color-text)] py-1">{item}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- 04 Approach -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">04 · Approach</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">문제 해결을 위한 접근</h2>
+      <div class="space-y-6 max-w-3xl">
+        {approach.map((a, i) => (
+          <article class="border-l border-[var(--color-border)] pl-6 pb-2">
+            <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">0{i + 1}</p>
+            <h3 class="text-xl font-semibold mb-3">{a.title}</h3>
+            <p class="text-[var(--color-text-dim)] leading-relaxed">{a.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 05 Implementation -->
+    <section class="bg-[var(--color-surface)] border-t border-[var(--color-border)]">
+      <div class="container-wide py-16 md:py-20">
+        <p class="section-label">05 · Implementation</p>
+        <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
+
+        <div class="grid gap-6 md:grid-cols-2 mb-10">
+          {implementation.map((item) => (
+            <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">{item.area}</p>
+              <p class="text-[var(--color-text-dim)] leading-relaxed">{item.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="font-mono text-sm uppercase tracking-widest text-[var(--color-text-faint)] mb-4">System Architecture</h3>
+        <pre class="prose-custom"><code>┌──────────────────────┐
 │   RN 모바일 앱        │   ← 시크릿 없음
 │  (PIN · Face ID)     │
 └──────────┬───────────┘
@@ -178,74 +196,62 @@ EVM 체인 송금 · Afterlife 선물 교환 등</code></pre>
 │  격리 볼트 계정       │    │  Polygon 네트워크  │
 │  (봉투 암호화 개인키)  │    │  (XRUN · NFT)    │
 └──────────────────────┘    └──────────────────┘</code></pre>
+      </div>
     </section>
 
-    <!-- 핵심 구현 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-8">💡 핵심 구현 포인트</h2>
-      <div class="space-y-6">
-        {features.map((f) => (
-          <article class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-            <div class="flex items-baseline gap-4 mb-4">
-              <span class="font-mono text-2xl text-[var(--color-highlight)]/50">{f.num}</span>
-              <h3 class="text-lg font-semibold tracking-tight">{f.title}</h3>
-            </div>
-            <div class="grid gap-3 md:grid-cols-[80px_1fr] text-sm leading-relaxed">
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] md:pt-1">문제</p>
-              <p class="text-[var(--color-text-dim)]">{f.problem}</p>
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] md:pt-1">해결</p>
-              <p class="text-[var(--color-text)]">{f.solution}</p>
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] md:pt-1">결과</p>
-              <p class="text-[var(--color-highlight)]/90">{f.result}</p>
-            </div>
+    <!-- 06 Challenge -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">06 · Challenge</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개발 중 어려웠던 점</h2>
+      <div class="space-y-4 max-w-3xl">
+        {challenges.map((c) => (
+          <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
+            <h3 class="font-semibold text-[var(--color-text)] mb-2">{c.title}</h3>
+            <p class="text-[var(--color-text-dim)] leading-relaxed">{c.detail}</p>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- 트러블슈팅 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🧪 트러블슈팅 사례</h2>
-      <div class="space-y-3">
-        {incidents.map((inc) => (
-          <details class="group rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-5">
-            <summary class="flex items-center justify-between cursor-pointer list-none font-semibold">
-              <span>{inc.title}</span>
-              <span class="font-mono text-[var(--color-text-faint)] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="mt-4 text-sm text-[var(--color-text-dim)] leading-relaxed">{inc.detail}</p>
-          </details>
-        ))}
+    <!-- 07 Result -->
+    <section class="container-wide py-16 md:py-24 border-t border-[var(--color-border)]">
+      <p class="section-label">07 · Result</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개선 결과 및 성과</h2>
+
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-12">
+        <article class="p-8 border-2 border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">배포 상태</p>
+          <p class="heading-serif text-3xl">iOS · Android<br/>7개 언어 라이브</p>
+        </article>
+        <article class="p-8 border-2 border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">보안 사고</p>
+          <p class="heading-serif text-3xl">클라이언트 시크릿<br/>노출 0건</p>
+        </article>
+        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">사고 대응</p>
+          <p class="text-[var(--color-text)] leading-relaxed">preview / production 분리 CI 수립 후 라이브 사고 재발 0건</p>
+        </article>
+        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">재사용성</p>
+          <p class="text-[var(--color-text)] leading-relaxed">운영 체계를 Afterlife 서비스에 그대로 이식 — 설계의 재사용성 입증</p>
+        </article>
       </div>
-    </section>
 
-    <!-- 운영 성과 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">📊 운영 성과</h2>
-      <ul class="space-y-3 text-[var(--color-text-dim)]">
-        <li>🌐 <strong class="text-[var(--color-text)]">iOS · Android · 7개 언어 라이브 운영</strong></li>
-        <li>🔐 <strong class="text-[var(--color-text)]">클라이언트 시크릿 노출 0건</strong> (게이트웨이 전환 이후)</li>
-        <li>🛡️ <strong class="text-[var(--color-text)]">preview / production 분리 CI</strong> 로 라이브 사고 재발 0건</li>
-        <li>🤝 <strong class="text-[var(--color-text)]">Afterlife 크로스 서비스 연동</strong> — 자사 서비스 생태계 구축</li>
-        <li>🔁 운영 체계를 Afterlife 에 그대로 이식해 <strong class="text-[var(--color-text)]">재사용성 입증</strong></li>
-      </ul>
-    </section>
-
-    <!-- 회고 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🎓 회고 및 배운 점</h2>
-      <blockquote class="rounded-lg border-l-2 border-[var(--color-highlight)] bg-[var(--color-surface)]/40 p-6 text-[var(--color-text-dim)] leading-relaxed italic">
-        처음엔 <em>"리워드 앱 하나"</em> 였는데 완성하고 보니 <strong class="text-[var(--color-text)]">보안 · 광고 · 블록체인 · 다국어 · 크로스 생태계</strong>까지 다 다뤄야 했습니다. 특히 <em>"서버가 유저 자산을 못 보는 설계"</em>를 UX 복잡도 없이 구현하는 과정에서, <strong class="text-[var(--color-text)]">보안은 기능이 아니라 아키텍처 선택</strong>이라는 것을 배웠습니다. IAK 결제 긴급 복구를 겪으며, <em>"사고는 피하는 것"</em>이 아니라 <em>"빠르게 복구할 체계를 만드는 것"</em>이 운영의 본질임을 체득했습니다.
+      <blockquote class="max-w-3xl">
+        <p>
+          처음엔 "리워드 앱 하나"였지만, 완성하고 보니 <strong>보안 · 광고 · 블록체인 · 다국어 · 크로스 서비스 생태계</strong>까지 다 다뤄야 했습니다. 특히 <em>서버가 유저 자산을 못 보는 설계</em>를 UX 복잡도 없이 구현하는 과정에서, <strong>보안은 기능이 아니라 아키텍처 선택</strong>이라는 것을 배웠습니다.
+        </p>
       </blockquote>
     </section>
 
-    <div class="mt-16 pt-8 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:justify-between gap-4">
-      <a href="/#projects" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)]">
-        ← 모든 프로젝트
+    <!-- Navigation -->
+    <section class="container-wide py-12 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:justify-between gap-4">
+      <a href="/#projects" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        ← all projects
       </a>
-      <a href="/projects/afterlife" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)]">
-        다음: Afterlife →
+      <a href="/projects/afterlife" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        next: Afterlife →
       </a>
-    </div>
+    </section>
   </article>
 </Layout>

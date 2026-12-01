@@ -1,283 +1,239 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const stats = [
-  { label: '담당 라이브 서비스', value: '2' },
-  { label: '지원 플랫폼', value: 'iOS · Android · Web' },
-  { label: '다국어 지원', value: '7개 언어' },
-  { label: '네이티브 광고 SDK', value: '5종' },
+const values = [
+  {
+    title: '문제부터 시작한다',
+    body: '기술 스택부터 고르지 않습니다. 유저가 겪는 문제, 운영자가 반복하는 수기 작업, 사고로 드러난 아키텍처의 틈 — 문제를 정의하는 데서 출발합니다.',
+  },
+  {
+    title: '혼자 끝까지 간다',
+    body: '기획 · 설계 · 개발 · 배포 · 운영 · 사고 대응까지 한 사람이 끊김 없이 수행해야 할 때 가장 빠르게 움직입니다. 책임이 분산되지 않는 환경을 선호합니다.',
+  },
+  {
+    title: '배포된 뒤가 시작',
+    body: 'PR 머지가 끝이 아닙니다. 실유저에게 닿은 뒤 생기는 라이브 사고 · 운영 병목 · 재발 방지 체계 — 그 지점이 진짜 엔지니어링이 시작되는 곳이라고 생각합니다.',
+  },
 ];
 
-const experiences = [
-  {
-    company: '라이프굿',
-    period: '2025.11 ~ 근무중',
-    tag: '개발팀 · 프론트엔드 · 백엔드',
-    description:
-      '재직 중 자사 서비스 2종 (XRUN · Afterlife) 을 React Native · TypeScript 기반으로 기획·개발·운영 전반에 걸쳐 담당',
-    projects: [
-      {
-        name: 'Afterlife',
-        period: '2026.07 ~ 현재',
-        tagline: 'AI 추모 통화 서비스',
-        bullets: [
-          '프론트: React Native 앱 · 어드민 웹 (React 19 · Vite · TypeScript)',
-          '백엔드: Cloudflare Workers API (Hono · D1 · KV · 크론) 설계 및 운영',
-          'EchoMimicV3 · Avatar SDK 등 AI 영상·립싱크 렌더러 통합, iOS 통화 오디오 세션 안정화',
-        ],
-      },
-      {
-        name: 'XRUN',
-        period: '2025.11 ~ 현재',
-        tagline: '자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점 모바일 앱',
-        bullets: [
-          '프론트: React Native 앱 (React 19 · TypeScript · 7개 언어 다국어) 신규 개발',
-          '백엔드: Node.js 서버 + Cloudflare Workers 게이트웨이 API (클라이언트 시크릿 제거 아키텍처)',
-          '자기수탁 지갑 (Polygon · NFT · 봉투 암호화 + Face ID), 광고 오퍼월 5종 네이티브 통합',
-        ],
-      },
-    ],
-  },
-  {
-    company: '노블레스 수현',
-    period: '2024.08 ~ 2025.11',
-    tag: '개발팀',
-    description:
-      '사내 운영·마케팅 디지털 자산 전반을 React · PHP 기반으로 신규 개발',
-    projects: [
-      {
-        name: '매칭·운영 시스템',
-        period: null,
-        tagline: null,
-        bullets: [
-          '대규모 오프라인 파티 실시간 매칭 시스템 (참가자 앱 + 운영자 관리자 페이지 + 대형 스크린 발표 UI) 신규 개발',
-          '자사 메인 페이지 신규 구축 · 통합 회원정보 입력 페이지 반응형 리뉴얼',
-          '팝업 관리자 통합 시스템 · 교원 신청서 · 명함 출력 시스템 등 사내 운영 도구 전반 담당',
-        ],
-      },
-    ],
-  },
+const careerSummary = [
+  { period: '2025.11 — 현재', role: '풀스택 개발자', company: '라이프굿', detail: 'XRUN · Afterlife 두 실서비스 전반 담당' },
+  { period: '2024.08 — 2025.11', role: '프론트엔드 개발자', company: '노블레스 수현', detail: '대규모 오프라인 매칭 시스템 외 사내 운영 도구 전반' },
 ];
 
 const projects = [
   {
     slug: 'xrun',
-    icon: '💳',
+    period: '2025.11 — 현재',
     title: 'XRUN',
     tagline: '자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점',
-    description:
-      '서버조차 유저 자산을 볼 수 없는 자기수탁 지갑 아키텍처. React Native 앱부터 Cloudflare Workers 게이트웨이, 광고 SDK 5종 네이티브 통합, 7개 언어 다국어까지.',
+    summary: '서버조차 유저 자산에 접근할 수 없는 자기수탁 지갑 아키텍처. React Native 앱 · Node.js 서버 · Cloudflare Workers 게이트웨이 · 광고 SDK 5종 네이티브 통합 · 7개 언어 다국어까지.',
     stack: ['React Native', 'TypeScript', 'Polygon', 'Cloudflare Workers'],
-    highlight: 'iOS · Android · 7개 언어 라이브',
+    impact: 'iOS · Android · 7개 언어 라이브 · 클라이언트 시크릿 노출 0건',
   },
   {
     slug: 'afterlife',
-    icon: '🎥',
+    period: '2026.07 — 현재',
     title: 'Afterlife',
     tagline: 'AI 추모 통화 서비스',
-    description:
-      '고인의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화. EchoMimicV3 립싱크 렌더러 통합 · iOS 실시간 통화 오디오 세션 안정화 · 어드민 TTS 편집기까지.',
+    summary: '고인의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화. EchoMimicV3 립싱크 렌더러 · iOS 통화 오디오 세션 안정화 · 운영자 전용 TTS 편집기까지.',
     stack: ['React Native', 'Hono', 'Cloudflare D1', 'EchoMimicV3'],
-    highlight: '모노레포 (앱 · 어드민 · API) 전체 담당',
+    impact: '모노레포 (앱 · 어드민 · API) 전체 담당 · iOS 통화 사고 복구 체계 수립',
   },
   {
     slug: 'soohyun',
-    icon: '🎉',
-    title: '노블레스 수현 · 매칭 시스템',
-    tagline: '대규모 오프라인 파티 실시간 매칭',
-    description:
-      '참가자 앱 + 운영자 관리자 페이지 + 대형 스크린 발표 UI 3단 시스템. QR 입장, 실시간 선택 모니터링, 자동 매칭 산출.',
+    period: '2024.08 — 2025.11',
+    title: '노블레스 수현',
+    tagline: '대규모 오프라인 파티 실시간 매칭 시스템',
+    summary: '참가자 앱 + 운영자 관리자 + 대형 스크린 발표 UI 3단 시스템. QR 입장, 실시간 선택 모니터링, 자동 매칭 산출. 반복 이벤트에 재사용 가능한 운영 도구로 설계.',
     stack: ['React', 'PHP', 'MySQL'],
-    highlight: '신규 개발 · 재사용 가능한 운영 도구 전반 담당',
+    impact: '수기 운영 과정 자동화 · 반복 이벤트 재사용 가능 구조 설계',
   },
 ];
 
 const skills = [
-  { group: 'Language', main: 'TypeScript · JavaScript', sub: 'Java · Python' },
-  { group: 'Frontend', main: 'React · HTML5 · CSS', sub: 'Vite' },
-  { group: 'Mobile', main: 'React Native · Expo · EAS Build', sub: 'Kotlin · Swift (네이티브 모듈)' },
-  { group: 'Backend', main: 'Node.js · Cloudflare Workers (Hono)', sub: 'PHP' },
-  { group: 'Database', main: 'Cloudflare D1 · KV · MySQL', sub: '' },
-  { group: 'DevOps · CI', main: 'Git · GitHub Actions · Wrangler', sub: '' },
-  { group: 'Blockchain', main: 'Polygon · ethers.js', sub: '' },
+  { group: 'Language', main: 'TypeScript · JavaScript', note: '주력 — 두 실서비스 전반 사용', sub: 'Java · Python' },
+  { group: 'Frontend', main: 'React · HTML5 · CSS', note: '라이프굿 어드민 · 노블레스 수현 전반', sub: 'Vite' },
+  { group: 'Mobile', main: 'React Native · Expo · EAS Build', note: 'XRUN · Afterlife 모바일 앱 전담', sub: 'Kotlin · Swift (네이티브 모듈)' },
+  { group: 'Backend', main: 'Node.js · Cloudflare Workers · Hono', note: 'XRUN 서버 · Afterlife API 설계·운영', sub: 'PHP' },
+  { group: 'Database', main: 'Cloudflare D1 · KV · MySQL', note: 'Afterlife D1 마이그레이션 운영', sub: '' },
+  { group: 'DevOps', main: 'Git · GitHub Actions · Wrangler', note: 'preview / production 이원화 CI 구축', sub: '' },
+  { group: 'Blockchain', main: 'Polygon · ethers.js', note: 'XRUN 자기수탁 지갑 · 토큰 분배 구현', sub: '' },
 ];
 ---
 
-<Layout title="서지호 · Jiho Seo — 풀스택 개발자 포트폴리오">
+<Layout title="서지호 · Jiho Seo — Full-stack Developer">
   <!-- Hero -->
-  <section class="container-wide pt-20 pb-16 md:pt-32 md:pb-24">
-    <div class="max-w-3xl">
-      <p class="font-mono text-sm text-[var(--color-highlight)] mb-6">
-        <span class="opacity-60">// </span>portfolio · 2026
-      </p>
+  <section class="container-wide pt-20 pb-24 md:pt-32 md:pb-32">
+    <p class="section-label">portfolio · 2026</p>
 
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
-        사용자 경험을
-        <span class="text-[var(--color-text-dim)]">숫자로 증명하는</span>
-        <br />
-        풀스택 개발자, <span class="text-[var(--color-highlight)]">서지호</span>.
-      </h1>
+    <h1 class="heading-serif text-5xl md:text-7xl leading-[1.05] mb-10 text-[var(--color-text)]">
+      Hello, I'm <em class="text-[var(--color-accent)]">Jiho.</em>
+      <br />
+      <span class="text-[var(--color-text-dim)]">문제를 해결하고</span>
+      <br />
+      <span class="text-[var(--color-text-dim)]">서비스를 완성하는 개발자입니다.</span>
+    </h1>
 
-      <p class="text-lg md:text-xl text-[var(--color-text-dim)] leading-relaxed max-w-2xl">
-        스타트업에서 영역을 가리지 않고 부딪히며 성장했습니다. 자기수탁 지갑·리워드 서비스 <strong class="text-[var(--color-text)]">XRUN</strong> 과 AI 통화 서비스 <strong class="text-[var(--color-text)]">Afterlife</strong> 두 실서비스를 React Native 앱부터 Cloudflare Workers 운영까지 전반에서 담당합니다.
-      </p>
+    <p class="max-w-2xl text-lg md:text-xl leading-relaxed text-[var(--color-text-dim)] mb-10">
+      스타트업에서 <strong class="text-[var(--color-text)]">기획부터 개발·운영까지 전 과정</strong>을 주도해 왔습니다.
+      자기수탁 지갑·리워드 서비스 <strong class="text-[var(--color-text)]">XRUN</strong> 과 AI 추모 통화 서비스 <strong class="text-[var(--color-text)]">Afterlife</strong> 두 실서비스를
+      React Native 앱부터 Cloudflare Workers 운영까지 전반에서 담당합니다.
+    </p>
 
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href="#projects" class="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2.5 font-mono text-sm hover:border-[var(--color-highlight)] hover:text-[var(--color-highlight)]">
-          프로젝트 보기 →
-        </a>
-        <a href="#contact" class="rounded-md border border-[var(--color-border)] px-5 py-2.5 font-mono text-sm text-[var(--color-text-dim)] hover:border-[var(--color-text)] hover:text-[var(--color-text)]">
-          연락하기
-        </a>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm">
+      <a href="mailto:happyluck0426@gmail.com" class="text-[var(--color-text)] hover:text-[var(--color-accent)] underline underline-offset-4 decoration-[var(--color-border)]">
+        happyluck0426@gmail.com
+      </a>
+      <a href="https://github.com/Doongiho" target="_blank" rel="noopener" class="text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        github.com/Doongiho
+      </a>
+      <span class="text-[var(--color-text-dim)]">010-8507-2944</span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="border-t border-[var(--color-border)] py-20 md:py-28">
+    <div class="container-wide">
+      <p class="section-label">01 · About</p>
+      <h2 class="heading-serif text-3xl md:text-5xl mb-16 max-w-3xl">
+        개발자로서 지키는 <em class="text-[var(--color-accent)]">세 가지 기준</em>이 있습니다.
+      </h2>
+
+      <div class="grid gap-8 md:grid-cols-3">
+        {values.map((v, i) => (
+          <article class="border-t-2 border-[var(--color-text)] pt-5">
+            <p class="font-mono text-xs text-[var(--color-text-faint)] mb-3">0{i + 1}</p>
+            <h3 class="text-xl font-semibold mb-3 tracking-tight">{v.title}</h3>
+            <p class="text-[var(--color-text-dim)] leading-relaxed">{v.body}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="border-y border-[var(--color-border)] bg-[var(--color-surface)]/30">
-    <div class="container-wide py-10 grid grid-cols-2 md:grid-cols-4 gap-6">
-      {stats.map((s) => (
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] mb-2">{s.label}</p>
-          <p class="text-xl md:text-2xl font-semibold tracking-tight">{s.value}</p>
-        </div>
-      ))}
+  <!-- Career -->
+  <section id="career" class="border-t border-[var(--color-border)] py-20 md:py-28 bg-[var(--color-surface)]">
+    <div class="container-wide">
+      <p class="section-label">02 · Career</p>
+      <h2 class="heading-serif text-3xl md:text-5xl mb-16 max-w-3xl">
+        지금까지의 <em class="text-[var(--color-accent)]">일</em>.
+      </h2>
+
+      <div class="space-y-6">
+        {careerSummary.map((c) => (
+          <article class="grid gap-4 md:grid-cols-[220px_1fr] py-5 border-b border-[var(--color-border)] last:border-b-0">
+            <p class="font-mono text-sm text-[var(--color-text-faint)]">{c.period}</p>
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight mb-1">
+                {c.company} <span class="text-[var(--color-text-dim)] font-normal">— {c.role}</span>
+              </h3>
+              <p class="text-[var(--color-text-dim)]">{c.detail}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="container-wide py-20 md:py-28">
-    <header class="mb-12">
-      <p class="font-mono text-sm text-[var(--color-highlight)] mb-2">
-        <span class="opacity-60">// </span>featured projects
+  <section id="projects" class="border-t border-[var(--color-border)] py-20 md:py-28">
+    <div class="container-wide">
+      <p class="section-label">03 · Featured Projects</p>
+      <h2 class="heading-serif text-3xl md:text-5xl mb-4 max-w-3xl">
+        <em class="text-[var(--color-accent)]">대표</em> 프로젝트.
+      </h2>
+      <p class="text-[var(--color-text-dim)] mb-16 max-w-2xl leading-relaxed">
+        스택이 아닌 <strong class="text-[var(--color-text)]">문제·해결·결과</strong>를 중심으로 정리했습니다. 각 프로젝트는 Overview → Problem → Role → Approach → Implementation → Challenge → Result 순으로 읽어주세요.
       </p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">주요 프로젝트</h2>
-    </header>
 
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((p) => (
-        <a href={`/projects/${p.slug}`} class="group block rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6 transition hover:border-[var(--color-highlight)]/40 hover:bg-[var(--color-surface)]">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-3xl">{p.icon}</span>
-            <span class="font-mono text-xs text-[var(--color-text-faint)] group-hover:text-[var(--color-highlight)]">→</span>
-          </div>
-          <h3 class="text-xl font-semibold mb-1 tracking-tight">{p.title}</h3>
-          <p class="text-sm text-[var(--color-highlight)] mb-3 font-mono">{p.tagline}</p>
-          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-5 line-clamp-4">
-            {p.description}
-          </p>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            {p.stack.map((s) => (
-              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-dim)]">{s}</span>
-            ))}
-          </div>
-          <p class="font-mono text-xs text-[var(--color-text-faint)] pt-4 border-t border-[var(--color-border)]">
-            {p.highlight}
-          </p>
-        </a>
-      ))}
-    </div>
-  </section>
+      <div class="space-y-6">
+        {projects.map((p, i) => (
+          <a href={`/projects/${p.slug}`} class="group block border border-[var(--color-border)] bg-[var(--color-surface)] p-8 md:p-10 hover:border-[var(--color-text)] transition-colors">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+              <div>
+                <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">PROJECT 0{i + 1} · {p.period}</p>
+                <h3 class="text-3xl md:text-4xl font-semibold tracking-tight mb-2">{p.title}</h3>
+                <p class="text-[var(--color-accent)] font-medium">{p.tagline}</p>
+              </div>
+              <span class="font-mono text-sm text-[var(--color-text-faint)] group-hover:text-[var(--color-accent)]">
+                READ CASE STUDY →
+              </span>
+            </div>
 
-  <!-- Experience -->
-  <section id="experience" class="container-wide py-20 md:py-28 border-t border-[var(--color-border)]">
-    <header class="mb-12">
-      <p class="font-mono text-sm text-[var(--color-highlight)] mb-2">
-        <span class="opacity-60">// </span>experience
-      </p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">경력</h2>
-    </header>
+            <p class="text-[var(--color-text-dim)] leading-relaxed mb-6 max-w-3xl">
+              {p.summary}
+            </p>
 
-    <div class="space-y-16">
-      {experiences.map((exp) => (
-        <article class="grid gap-6 md:grid-cols-[200px_1fr]">
-          <div>
-            <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">{exp.period}</p>
-            <h3 class="text-xl font-semibold tracking-tight">{exp.company}</h3>
-            <p class="font-mono text-xs text-[var(--color-text-dim)] mt-1">{exp.tag}</p>
-          </div>
-          <div>
-            <p class="text-[var(--color-text-dim)] mb-6 leading-relaxed">{exp.description}</p>
-            <div class="space-y-6">
-              {exp.projects.map((proj) => (
-                <div class="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-5">
-                  {proj.name && (
-                    <div class="flex items-baseline gap-3 mb-3">
-                      <h4 class="font-semibold">{proj.name}</h4>
-                      {proj.period && <span class="font-mono text-xs text-[var(--color-text-faint)]">{proj.period}</span>}
-                    </div>
-                  )}
-                  {proj.tagline && <p class="text-sm text-[var(--color-highlight)] mb-3 font-mono">{proj.tagline}</p>}
-                  <ul class="space-y-2 text-sm text-[var(--color-text-dim)] leading-relaxed">
-                    {proj.bullets.map((b) => (
-                      <li class="flex gap-2">
-                        <span class="text-[var(--color-text-faint)] font-mono">▸</span>
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <div class="flex flex-wrap items-center gap-2 mb-6">
+              {p.stack.map((s) => (
+                <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{s}</span>
               ))}
             </div>
-          </div>
-        </article>
-      ))}
+
+            <div class="pt-5 border-t border-[var(--color-border)] flex items-start gap-3">
+              <span class="font-mono text-xs text-[var(--color-text-faint)] mt-0.5">IMPACT</span>
+              <p class="text-sm text-[var(--color-text)]">{p.impact}</p>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Skills -->
-  <section id="skills" class="container-wide py-20 md:py-28 border-t border-[var(--color-border)]">
-    <header class="mb-12">
-      <p class="font-mono text-sm text-[var(--color-highlight)] mb-2">
-        <span class="opacity-60">// </span>skills & tools
+  <section id="skills" class="border-t border-[var(--color-border)] py-20 md:py-28 bg-[var(--color-surface)]">
+    <div class="container-wide">
+      <p class="section-label">04 · Technical Skills</p>
+      <h2 class="heading-serif text-3xl md:text-5xl mb-4 max-w-3xl">
+        <em class="text-[var(--color-accent)]">도구</em>와 <em class="text-[var(--color-accent)]">경험</em>.
+      </h2>
+      <p class="text-[var(--color-text-dim)] mb-16 max-w-2xl leading-relaxed">
+        기술 목록보다 <strong class="text-[var(--color-text)]">실제 어떤 서비스에서 어떻게 썼는지</strong>가 더 중요하다고 생각해 사용 맥락을 함께 적었습니다.
       </p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">기술 스택</h2>
-    </header>
 
-    <div class="overflow-x-auto rounded-lg border border-[var(--color-border)]">
-      <table class="w-full font-mono text-sm">
-        <thead class="bg-[var(--color-surface)] border-b border-[var(--color-border)]">
-          <tr class="text-left">
-            <th class="px-4 py-3 text-[var(--color-text-dim)] text-xs uppercase tracking-wider">구분</th>
-            <th class="px-4 py-3 text-[var(--color-text-dim)] text-xs uppercase tracking-wider">주력</th>
-            <th class="px-4 py-3 text-[var(--color-text-dim)] text-xs uppercase tracking-wider">경험</th>
-          </tr>
-        </thead>
-        <tbody>
-          {skills.map((s) => (
-            <tr class="border-b border-[var(--color-border)] last:border-b-0">
-              <td class="px-4 py-3 text-[var(--color-highlight)]">{s.group}</td>
-              <td class="px-4 py-3 text-[var(--color-text)]">{s.main}</td>
-              <td class="px-4 py-3 text-[var(--color-text-faint)]">{s.sub}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div class="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+        {skills.map((s) => (
+          <div class="grid gap-3 md:grid-cols-[160px_1fr_1fr] py-6">
+            <p class="font-mono text-xs text-[var(--color-text-faint)] uppercase tracking-widest pt-0.5">{s.group}</p>
+            <div>
+              <p class="font-medium text-[var(--color-text)]">{s.main}</p>
+              {s.note && <p class="text-sm text-[var(--color-text-dim)] mt-1">{s.note}</p>}
+            </div>
+            <p class="text-sm text-[var(--color-text-faint)] md:text-right">
+              {s.sub && <><span class="font-mono text-xs uppercase mr-1">also</span>{s.sub}</>}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="container-wide py-20 md:py-28 border-t border-[var(--color-border)]">
-    <header class="mb-12">
-      <p class="font-mono text-sm text-[var(--color-highlight)] mb-2">
-        <span class="opacity-60">// </span>contact
+  <section id="contact" class="border-t border-[var(--color-border)] py-20 md:py-32">
+    <div class="container-wide">
+      <p class="section-label">05 · Contact</p>
+      <h2 class="heading-serif text-3xl md:text-5xl mb-6 max-w-2xl">
+        같이 일하실래요?
+      </h2>
+      <p class="text-[var(--color-text-dim)] mb-12 max-w-2xl leading-relaxed">
+        채용·협업·기술 문의 모두 환영합니다. 가장 빠른 길은 이메일이에요.
       </p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">연락</h2>
-    </header>
 
-    <div class="grid gap-4 md:grid-cols-3">
-      <a href="mailto:happyluck0426@gmail.com" class="group rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6 hover:border-[var(--color-highlight)]/40">
-        <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">EMAIL</p>
-        <p class="text-[var(--color-text)] break-all group-hover:text-[var(--color-highlight)]">happyluck0426@gmail.com</p>
-      </a>
-      <a href="https://github.com/Doongiho" target="_blank" rel="noopener" class="group rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6 hover:border-[var(--color-highlight)]/40">
-        <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">GITHUB</p>
-        <p class="text-[var(--color-text)] group-hover:text-[var(--color-highlight)]">@Doongiho</p>
-      </a>
-      <a href="tel:+821085072944" class="group rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6 hover:border-[var(--color-highlight)]/40">
-        <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">PHONE</p>
-        <p class="text-[var(--color-text)] group-hover:text-[var(--color-highlight)]">010-8507-2944</p>
-      </a>
+      <div class="grid gap-4 md:grid-cols-3 max-w-4xl">
+        <a href="mailto:happyluck0426@gmail.com" class="group border border-[var(--color-border)] p-6 hover:border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Email</p>
+          <p class="text-[var(--color-text)] break-all group-hover:text-[var(--color-accent)]">happyluck0426@gmail.com</p>
+        </a>
+        <a href="https://github.com/Doongiho" target="_blank" rel="noopener" class="group border border-[var(--color-border)] p-6 hover:border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">GitHub</p>
+          <p class="text-[var(--color-text)] group-hover:text-[var(--color-accent)]">@Doongiho</p>
+        </a>
+        <a href="tel:+821085072944" class="group border border-[var(--color-border)] p-6 hover:border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Phone</p>
+          <p class="text-[var(--color-text)] group-hover:text-[var(--color-accent)]">010-8507-2944</p>
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

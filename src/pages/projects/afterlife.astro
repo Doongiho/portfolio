@@ -1,165 +1,190 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const stats = [
-  { label: '레포', value: '모노레포 (3개)' },
+const facts = [
+  { label: '기간', value: '2026.07 — 현재' },
+  { label: '소속', value: '라이프굿' },
+  { label: '팀', value: '모노레포 전체 담당' },
+  { label: '구성', value: '앱 · 어드민 · API · AI 서버' },
   { label: '플랫폼', value: 'iOS · Android · Web' },
-  { label: '핵심 기술', value: 'AI 영상 립싱크' },
-  { label: '담당 범위', value: '앱 · 어드민 · API' },
 ];
 
-const features = [
+const approach = [
   {
-    num: '01',
-    title: 'EchoMimicV3 실시간 얼굴 립싱크 렌더러 통합',
-    problem: 'GPU 서버 자원이 유한한 상태에서 실시간 영상을 끊김 없이 송출해야 함',
-    solution: '렌더링 포트 분산 (8750 + 8650) · D1 기반 렌더 큐 · chunked streaming 로직 · 앱 측 버퍼링',
-    result: '긴 대화에서도 끊김 없는 자연스러운 얼굴 표현',
+    title: 'AI 영상 통화의 실시간성을 무너뜨리지 않는다',
+    detail: '유한한 GPU 자원에서 긴 대화도 끊김 없이 송출해야 함. 렌더링 포트 분산 · D1 기반 렌더 큐 · chunked streaming · 앱 측 버퍼링까지 하나의 파이프라인으로 설계.',
   },
   {
-    num: '02',
-    title: 'iOS 통화 오디오 세션 안정화',
-    problem: '통화 중 상대방 목소리가 안 들리는 사고 — expo-audio가 세션을 끄고, STT가 measurement 모드로 충돌',
-    solution: 'keepAudioSessionActive 활성화 + STT measurement 모드 재설계',
-    result: 'iOS 통화 완주율 복구, 사고 재발 0건',
+    title: '네이티브 오디오를 당연시하지 않는다',
+    detail: 'expo-audio 기본 동작이 통화 세션을 끊어버리는 사고를 겪은 뒤, STT measurement 모드까지 파고들어 재설계. 네이티브 세션 동작을 "검증되지 않은 가정"으로 취급.',
   },
   {
-    num: '03',
-    title: '클론 생성 · 얼굴 등록 플로우',
-    problem: '유저가 올린 사진 품질이 제각각 → 자연스러운 AI 얼굴이 안 나옴',
-    solution: '참조 이미지 전처리 · idle_anim 기반 자동 생성 · SAD_EXP_COPY_GAIN 등 파라미터 튜닝',
-    result: '눈 깜박임 · 미세 표정이 자연스러운 페르소나 자동 생성 체계',
-  },
-  {
-    num: '04',
-    title: 'Afterlife 어드민 웹 TTS 편집기',
-    problem: '음성 preset 교체가 엔지니어 수기 작업 → 운영 병목',
-    solution: '어드민에서 MeloTTS 기반 미리 듣기 · tail 잡음 제거 · 자동 mangle 처리 플로우 구축',
-    result: '운영 인력만으로 preset 교체 가능, 엔지니어 투입 0',
-  },
-  {
-    num: '05',
-    title: '선물함 · 교환 시스템 (유저 / 클론 서브탭)',
-    problem: '선물함 구조가 복잡해지면서 UI 혼란 · "보유 중 교환" 박스 중복',
-    solution: '유저 / 클론 서브탭 분리 · claim 게이트 설계 · 중복 UI 제거',
-    result: '선물 수령·교환 플로우 단순화, 리텐션 지표 개선',
+    title: '운영자가 엔지니어 없이 움직이게 한다',
+    detail: '음성 preset 교체가 엔지니어 수기 작업이던 병목을 해소. 어드민에서 미리듣기·tail 잡음 제거·자동 mangle 처리까지 플로우화.',
   },
 ];
 
-const incidents = [
+const implementation = [
   {
-    title: 'iOS 통화 음성 안 들림',
-    detail: 'expo-audio keepAudioSessionActive + STT measurement 모드 재설계로 복구 (PR #2123 · #2126)',
+    area: '모바일 앱',
+    detail: 'afterlifeRN — React Native 0.81 · React 19 · TypeScript 5.9. 클론 생성 · 얼굴 등록 · 통화 · 숏폼 · 팔로잉 · 알림 등 전 플로우 담당.',
   },
   {
-    title: 'D1 마이그레이션 적용 이슈',
-    detail: 'PowerShell + Wrangler 조합으로 운영 DB 적용. bash 환경에서 발생하는 7403 에러 회피 체계 구축',
+    area: '어드민 웹',
+    detail: 'afterlifeadmin — React 19 · Vite · TypeScript 5.9. TTS preset 미리듣기·편집 · 유저·클론 모니터링 · 선물 운영 도구.',
   },
   {
-    title: 'production OTA 환경 오염',
-    detail: 'eas.json production env 직접 export · --environment production 플래그 강제. 안 하면 preview API를 바라봄',
+    area: 'API 서버',
+    detail: 'afterlifeapi — Cloudflare Workers · Hono · D1 · KV · 크론. 유저·클론 상태 관리 · 렌더 큐 중계 · OTA 배포 관리.',
   },
   {
-    title: '안드로이드 하단 nav bar 가림',
-    detail: '모든 바텀시트·모달에 paddingBottom: sheetBottomInset 적용 규칙화로 반복 사고 해결',
+    area: 'AI 렌더링',
+    detail: 'EchoMimicV3 (2D 립싱크) · Avatar SDK (3D ARKit blendshape) 두 렌더러 통합. 포트 8750/8650 분산, D1 렌더 큐, chunked streaming.',
+  },
+  {
+    area: 'iOS 네이티브',
+    detail: 'expo-audio keepAudioSessionActive 활성화 + STT measurement 모드 재설계로 통화 음성 안정화 (PR #2123 · #2126).',
+  },
+  {
+    area: '배포 / 운영',
+    detail: 'preview / production 이원화 CI · eas.json production env 명시 export · `--environment production` 플래그 강제 · OTA는 사용자 명시 지시 전까지 수동.',
+  },
+];
+
+const challenges = [
+  {
+    title: 'iOS 통화 상대 목소리 안 들림',
+    detail: 'expo-audio가 통화 세션을 끊고 있던 데다, STT가 measurement 모드로 충돌했음. 두 지점을 동시에 잡는 재설계 후 iOS 통화 완주율 복구 (PR #2123 · #2126).',
+  },
+  {
+    title: 'D1 마이그레이션 운영 적용',
+    detail: 'bash 환경에서 Wrangler가 7403 에러로 실패. PowerShell + Wrangler 조합으로 확실하게 적용되는 운영 레시피 정립.',
+  },
+  {
+    title: 'OTA가 preview API를 바라보는 사고',
+    detail: 'production OTA 환경이 preview env로 오염됐던 사례. eas.json production env 명시 export와 `--environment production` 플래그를 필수화하는 운영 체크리스트 수립.',
+  },
+  {
+    title: '안드로이드 하단 네비게이션 바 가림',
+    detail: '반복적으로 발생하던 사고. 모든 바텀시트·모달에 `paddingBottom: sheetBottomInset` 적용을 전역 규칙으로 선언해 재발을 원천 차단.',
   },
 ];
 ---
 
-<Layout title="Afterlife · AI 추모 통화 서비스 — 서지호">
-  <article class="container-wide py-16 md:py-24">
-    <a href="/#projects" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)] mb-8 inline-block">
-      ← projects
-    </a>
+<Layout title="Afterlife — AI 추모 통화 서비스 · 서지호">
+  <article>
+    <!-- Header -->
+    <section class="container-wide pt-16 md:pt-24 pb-10">
+      <a href="/#projects" class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] hover:text-[var(--color-text)] mb-8 inline-block">
+        ← back to projects
+      </a>
 
-    <header class="mb-16">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="text-4xl">🎥</span>
-        <span class="font-mono text-xs px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-highlight)]">
-          live service
-        </span>
-      </div>
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Afterlife</h1>
-      <p class="text-xl text-[var(--color-text-dim)] mb-6">
-        AI 추모 통화 서비스 — 떠난 가족·지인의 사진·목소리를 기반으로 AI 페르소나와 실시간 통화
+      <p class="section-label">Project · Case Study</p>
+
+      <h1 class="heading-serif text-5xl md:text-7xl mb-4 text-[var(--color-text)]">
+        Afterlife
+      </h1>
+      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium">
+        떠난 사람과 다시 통화할 수 있다면 — AI 추모 통화 서비스
       </p>
-      <div class="flex flex-wrap gap-2 font-mono text-xs">
-        {['React Native 0.81', 'React 19', 'TypeScript 5.9', 'Hono', 'Cloudflare D1', 'Cloudflare KV', 'EchoMimicV3', 'Avatar SDK'].map((s) => (
-          <span class="px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-dim)]">{s}</span>
+
+      <div class="flex flex-wrap gap-2">
+        {['React Native 0.81', 'React 19', 'TypeScript 5.9', 'Hono', 'Cloudflare D1', 'Cloudflare KV', 'EchoMimicV3', 'Avatar SDK'].map((t) => (
+          <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{t}</span>
         ))}
       </div>
-    </header>
-
-    <!-- 한 줄 요약 -->
-    <section class="mb-16 rounded-lg border-l-2 border-[var(--color-highlight)] bg-[var(--color-surface)]/40 p-6">
-      <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-3">한 줄 요약</p>
-      <p class="text-lg leading-relaxed text-[var(--color-text)]">
-        <em>"떠난 사람과 다시 통화할 수 있다면"</em> — 고인의 얼굴·목소리·말투를 학습한 AI 클론과
-        <strong class="text-[var(--color-highlight)]">실시간 영상 통화</strong>를 가능하게 하는 서비스.
-        모노레포 (앱 · 어드민 · API) <strong>전체</strong>를 담당했습니다.
-      </p>
     </section>
 
-    <!-- 지표 -->
-    <section class="mb-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-      {stats.map((s) => (
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-4">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] mb-2">{s.label}</p>
-          <p class="text-base md:text-lg font-semibold">{s.value}</p>
-        </div>
-      ))}
-    </section>
-
-    <!-- 나의 역할 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🧑‍💻 나의 역할</h2>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-4">담당 영역</p>
-          <ul class="space-y-2 text-[var(--color-text-dim)]">
-            <li>📱 <strong class="text-[var(--color-text)]">모바일 앱</strong> — React Native 전체 (iOS · Android)</li>
-            <li>🌐 <strong class="text-[var(--color-text)]">어드민 웹</strong> — React 19 · Vite · TypeScript</li>
-            <li>☁️ <strong class="text-[var(--color-text)]">API 서버</strong> — CF Workers · Hono · D1 · KV · 크론</li>
-            <li>🎬 <strong class="text-[var(--color-text)]">AI 렌더링</strong> — EchoMimicV3 · Avatar SDK 서버 연동</li>
-          </ul>
-        </div>
-        <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] mb-4">기여 범위</p>
-          <ul class="space-y-2 text-[var(--color-text-dim)]">
-            <li>▸ 서비스 <strong class="text-[var(--color-text)]">전 플로우 담당</strong></li>
-            <li>▸ 클론 생성 · 얼굴 등록 · 통화</li>
-            <li>▸ 선물함 · 숏폼 · 알림 · 팔로잉</li>
-            <li>▸ AI 렌더링 파이프라인 · 운영 TTS 편집기</li>
-          </ul>
-        </div>
+    <!-- Project Facts -->
+    <section class="border-y border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div class="container-wide py-8 grid gap-4 md:grid-cols-5">
+        {facts.map((f) => (
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1.5">{f.label}</p>
+            <p class="text-sm text-[var(--color-text)] font-medium">{f.value}</p>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- 왜 만들었나 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">❓ 왜 만들었나 — 배경</h2>
-      <p class="text-[var(--color-text-dim)] leading-relaxed text-lg">
-        가족·친구를 잃은 사람들에게 <em>"다시 한 번 대화할 수 있다면"</em> 이라는 경험을 기술로 제공하는 것이 목표였습니다.
-        기존 AI 챗봇과 달리 <strong class="text-[var(--color-highlight)]">얼굴 · 목소리 · 말투까지 재현</strong>한 영상 통화를 실현하는 것이 핵심 과제였습니다.
-      </p>
+    <!-- 01 Overview -->
+    <section class="container-wide py-16 md:py-20">
+      <p class="section-label">01 · Overview</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
+      <div class="prose-custom max-w-3xl text-lg">
+        <p>
+          <strong>Afterlife</strong> 는 고인의 사진·목소리·말투를 학습한 AI 페르소나와 <strong>실시간 영상 통화</strong>를 가능하게 하는 모바일 서비스입니다.
+        </p>
+        <p>
+          기존 AI 챗봇과 달리 <strong>얼굴 · 목소리 · 말투까지 재현</strong>된 영상 통화를 실현하는 것이 핵심 과제였습니다. 모노레포 구성(앱 · 어드민 · API · AI 서버) 전체를 담당했습니다.
+        </p>
+      </div>
     </section>
 
-    <!-- 유저 플로우 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🔄 유저 플로우</h2>
-      <pre class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 overflow-x-auto font-mono text-sm leading-relaxed text-[var(--color-text-dim)]"><code>회원가입 → 얼굴 등록 (참조 이미지 업로드)
-   ↓
-AI 클론 생성 (페르소나 · 목소리 · 영상 학습)
-   ↓
-클론과 영상 통화 (실시간 립싱크 + 자연 표현)
-   ↓
-숏폼 피드 · 팔로잉 · 선물함 교환</code></pre>
+    <!-- 02 Problem -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">02 · Problem</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">해결해야 했던 문제</h2>
+      <div class="prose-custom max-w-3xl text-lg space-y-4">
+        <p><strong>AI 모델이 좋아도 통화 경험은 무너지기 쉽다.</strong> GPU 자원·통신 지연·오디오 세션·클론 품질 어느 하나라도 깨지면 <em>"다시 한 번 대화할 수 있다면"</em> 이라는 기획 의도가 바로 손상됐습니다.</p>
+        <p><strong>통화 중 상대방 목소리가 안 들리는 iOS 사고.</strong> expo-audio가 통화 세션을 끊고 STT measurement 모드가 충돌하던 복합 문제로, 유저가 가장 핵심적인 경험을 못 하는 치명적인 사고였습니다.</p>
+        <p><strong>음성 preset 교체가 엔지니어 수기 작업.</strong> 운영자가 TTS 음색을 바꾸려 할 때마다 엔지니어를 호출해야 하는 구조 — 운영 속도가 엔지니어 가용성에 매번 묶였습니다.</p>
+      </div>
     </section>
 
-    <!-- 아키텍처 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🏗️ 시스템 아키텍처</h2>
-      <pre class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-text-dim)]"><code>┌─────────────────────┐
+    <!-- 03 Role -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">03 · Role</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-6">본인이 담당한 역할</h2>
+      <div class="prose-custom max-w-3xl text-lg mb-8">
+        <p>
+          <strong>모노레포 전 플로우를 담당</strong>했습니다. 앱 · 어드민 웹 · CF Workers API · AI 렌더러 서버까지 서로 다른 성격의 4개 코드베이스를 하나의 서비스 경험으로 묶는 역할이었습니다.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2 max-w-3xl">
+        {[
+          '📱 모바일 앱 — React Native 전체 (iOS · Android)',
+          '🌐 어드민 웹 — React 19 · Vite · TypeScript',
+          '☁️ API 서버 — CF Workers · Hono · D1 · KV · 크론',
+          '🎬 AI 렌더링 — EchoMimicV3 · Avatar SDK 서버 연동',
+        ].map((item) => (
+          <p class="border-l-2 border-[var(--color-accent)] pl-4 text-[var(--color-text)] py-1">{item}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- 04 Approach -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">04 · Approach</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">문제 해결을 위한 접근</h2>
+      <div class="space-y-6 max-w-3xl">
+        {approach.map((a, i) => (
+          <article class="border-l border-[var(--color-border)] pl-6 pb-2">
+            <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">0{i + 1}</p>
+            <h3 class="text-xl font-semibold mb-3">{a.title}</h3>
+            <p class="text-[var(--color-text-dim)] leading-relaxed">{a.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 05 Implementation -->
+    <section class="bg-[var(--color-surface)] border-t border-[var(--color-border)]">
+      <div class="container-wide py-16 md:py-20">
+        <p class="section-label">05 · Implementation</p>
+        <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
+
+        <div class="grid gap-6 md:grid-cols-2 mb-10">
+          {implementation.map((item) => (
+            <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">{item.area}</p>
+              <p class="text-[var(--color-text-dim)] leading-relaxed">{item.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="font-mono text-sm uppercase tracking-widest text-[var(--color-text-faint)] mb-4">System Architecture</h3>
+        <pre class="prose-custom"><code>┌─────────────────────┐
 │  RN 모바일 앱        │
 │  (통화 · 클론 · 숏폼) │
 └──────────┬──────────┘
@@ -174,81 +199,63 @@ AI 클론 생성 (페르소나 · 목소리 · 영상 학습)
 ┌─────────────────────┐    ┌──────────────────┐
 │  AI 렌더러 서버      │───▶│  어드민 웹        │
 │  (EchoMimicV3 등)   │    │  (운영 · 모니터)   │
-└─────────────────────┘    └──────────────────┘
-
-레포 구성:
-- afterlifeRN       React Native 앱 (React 19 · TS 5.9)
-- afterlifeadmin    React · Vite 기반 어드민
-- afterlifeapi      Cloudflare Workers (Hono · Wrangler)
-- afterlife-server  AI 렌더링 전용 서버</code></pre>
+└─────────────────────┘    └──────────────────┘</code></pre>
+      </div>
     </section>
 
-    <!-- 핵심 구현 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-8">💡 핵심 구현 포인트</h2>
-      <div class="space-y-6">
-        {features.map((f) => (
-          <article class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-6">
-            <div class="flex items-baseline gap-4 mb-4">
-              <span class="font-mono text-2xl text-[var(--color-highlight)]/50">{f.num}</span>
-              <h3 class="text-lg font-semibold tracking-tight">{f.title}</h3>
-            </div>
-            <div class="grid gap-3 md:grid-cols-[80px_1fr] text-sm leading-relaxed">
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] md:pt-1">문제</p>
-              <p class="text-[var(--color-text-dim)]">{f.problem}</p>
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)] md:pt-1">해결</p>
-              <p class="text-[var(--color-text)]">{f.solution}</p>
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-highlight)] md:pt-1">결과</p>
-              <p class="text-[var(--color-highlight)]/90">{f.result}</p>
-            </div>
+    <!-- 06 Challenge -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">06 · Challenge</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개발 중 어려웠던 점</h2>
+      <div class="space-y-4 max-w-3xl">
+        {challenges.map((c) => (
+          <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
+            <h3 class="font-semibold text-[var(--color-text)] mb-2">{c.title}</h3>
+            <p class="text-[var(--color-text-dim)] leading-relaxed">{c.detail}</p>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- 트러블슈팅 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🧪 트러블슈팅 사례</h2>
-      <div class="space-y-3">
-        {incidents.map((inc) => (
-          <details class="group rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-5">
-            <summary class="flex items-center justify-between cursor-pointer list-none font-semibold">
-              <span>{inc.title}</span>
-              <span class="font-mono text-[var(--color-text-faint)] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="mt-4 text-sm text-[var(--color-text-dim)] leading-relaxed">{inc.detail}</p>
-          </details>
-        ))}
+    <!-- 07 Result -->
+    <section class="container-wide py-16 md:py-24 border-t border-[var(--color-border)]">
+      <p class="section-label">07 · Result</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개선 결과 및 성과</h2>
+
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-12">
+        <article class="p-8 border-2 border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">배포 상태</p>
+          <p class="heading-serif text-3xl">iOS · Android<br/>라이브 운영</p>
+        </article>
+        <article class="p-8 border-2 border-[var(--color-text)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">iOS 통화 사고</p>
+          <p class="heading-serif text-3xl">복구 후<br/>재발 0건</p>
+        </article>
+        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">AI 통화 체계</p>
+          <p class="text-[var(--color-text)] leading-relaxed">렌더링 큐 · chunked streaming · 버퍼링으로 끊김 없는 실시간 통화 체계 구축</p>
+        </article>
+        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">운영 자립도</p>
+          <p class="text-[var(--color-text)] leading-relaxed">운영자 혼자 TTS preset 교체 가능 — 엔지니어 투입 0</p>
+        </article>
       </div>
-    </section>
 
-    <!-- 운영 성과 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">📊 운영 성과</h2>
-      <ul class="space-y-3 text-[var(--color-text-dim)]">
-        <li>🌐 <strong class="text-[var(--color-text)]">iOS · Android 라이브 운영</strong> (preview / production 분리)</li>
-        <li>🎥 <strong class="text-[var(--color-text)]">실시간 AI 통화 체계 구축</strong> (렌더링 큐 · chunked streaming · 버퍼링)</li>
-        <li>🛡️ <strong class="text-[var(--color-text)]">iOS 통화 사고 복구 체계 수립</strong> (expo-audio / STT 세션 문제 해결)</li>
-        <li>🎙️ <strong class="text-[var(--color-text)]">운영자 혼자 TTS preset 교체 가능</strong> (엔지니어 투입 제거)</li>
-        <li>🎁 선물함 · 교환 UI 리뉴얼로 <strong class="text-[var(--color-text)]">복잡도 축소 및 사용성 개선</strong></li>
-      </ul>
-    </section>
-
-    <!-- 회고 -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">🎓 회고 및 배운 점</h2>
-      <blockquote class="rounded-lg border-l-2 border-[var(--color-highlight)] bg-[var(--color-surface)]/40 p-6 text-[var(--color-text-dim)] leading-relaxed italic">
-        AI 서비스는 <em>"모델이 좋으면 끝"</em>이 아니라는 걸 배웠습니다. GPU 자원·통신 지연·오디오 세션·클론 품질 튜닝 — 유저에게 <strong class="text-[var(--color-text)]">"자연스러운 1분의 통화"</strong>를 주려면 모델 외부의 <strong class="text-[var(--color-text)]">인프라·플로우·운영 체계</strong>가 더 중요했습니다. 특히 iOS 통화 음성 사고를 겪으며 <em>"기본 네이티브 세션 동작을 당연시하지 않는 것"</em>이 모바일 엔지니어의 기본 태도임을 체득했습니다.
+      <blockquote class="max-w-3xl">
+        <p>
+          AI 서비스는 <em>"모델이 좋으면 끝"</em>이 아니라는 걸 배웠습니다. 유저에게 <strong>자연스러운 1분의 통화</strong>를 주려면 모델 외부의 <strong>인프라 · 플로우 · 운영 체계</strong>가 더 중요했습니다. 특히 iOS 통화 음성 사고를 겪으며, <em>기본 네이티브 세션 동작을 당연시하지 않는 것</em>이 모바일 엔지니어의 기본 태도임을 체득했습니다.
+        </p>
       </blockquote>
     </section>
 
-    <div class="mt-16 pt-8 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:justify-between gap-4">
-      <a href="/projects/xrun" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)]">
-        ← 이전: XRUN
+    <!-- Navigation -->
+    <section class="container-wide py-12 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:justify-between gap-4">
+      <a href="/projects/xrun" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        ← prev: XRUN
       </a>
-      <a href="/projects/soohyun" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-highlight)]">
-        다음: 노블레스 수현 →
+      <a href="/projects/soohyun" class="font-mono text-sm text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+        next: 노블레스 수현 →
       </a>
-    </div>
+    </section>
   </article>
 </Layout>

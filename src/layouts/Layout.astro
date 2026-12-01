@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = '스타트업에서 영역을 가리지 않고 부딪히며 성장한 풀스택 개발자, 서지호 — 자기수탁 지갑 XRUN · AI 통화 Afterlife 운영',
+  description = '서지호 · Jiho Seo — 기획부터 개발·운영까지 전 과정을 주도하는 풀스택 개발자. 자기수탁 지갑 XRUN · AI 통화 Afterlife 운영.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -28,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -38,18 +39,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
     />
+    <link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css" />
   </head>
-  <body class="bg-[var(--color-bg)] text-[var(--color-text)] antialiased">
-    <nav class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg)]/80 backdrop-blur-md">
+  <body>
+    <nav class="sticky top-0 z-50 bg-[var(--color-bg)]/80 backdrop-blur-md border-b border-[var(--color-border)]">
       <div class="container-wide flex items-center justify-between py-4">
-        <a href="/" class="font-mono text-sm font-medium tracking-tight hover:text-[var(--color-highlight)]">
-          seojiho<span class="text-[var(--color-highlight)]">.</span>dev
+        <a href="/" class="font-mono text-sm font-medium tracking-tight">
+          <span class="text-[var(--color-text)]">jiho</span><span class="text-[var(--color-accent)]">.</span><span class="text-[var(--color-text-dim)]">seo</span>
         </a>
-        <div class="flex gap-6 font-mono text-sm text-[var(--color-text-dim)]">
+        <div class="flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-[var(--color-text-dim)]">
+          <a href="/#about" class="hover:text-[var(--color-text)]">about</a>
+          <a href="/#career" class="hover:text-[var(--color-text)]">career</a>
           <a href="/#projects" class="hover:text-[var(--color-text)]">projects</a>
-          <a href="/#experience" class="hover:text-[var(--color-text)]">experience</a>
           <a href="/#contact" class="hover:text-[var(--color-text)]">contact</a>
         </div>
       </div>
@@ -59,10 +62,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-[var(--color-border)] py-8">
-      <div class="container-wide flex flex-col items-center justify-between gap-2 text-xs text-[var(--color-text-faint)] md:flex-row">
-        <span class="font-mono">© 2026 서지호 · seojiho.dev</span>
-        <span class="font-mono">Built with Astro + Tailwind, hosted on Cloudflare</span>
+    <footer class="mt-32 border-t border-[var(--color-border)] py-10">
+      <div class="container-wide flex flex-col items-center justify-between gap-3 text-xs text-[var(--color-text-faint)] md:flex-row">
+        <span class="font-mono">© 2026 서지호 · Jiho Seo</span>
+        <span class="font-mono">Built with Astro · Deployed on Cloudflare</span>
       </div>
     </footer>
   </body>
