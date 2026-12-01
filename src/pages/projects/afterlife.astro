@@ -4,15 +4,15 @@ import Layout from '../../layouts/Layout.astro';
 const facts = [
   { label: '기간', value: '2026.07 — 현재' },
   { label: '소속', value: '라이프굿' },
-  { label: '팀', value: '모노레포 전체 담당' },
-  { label: '구성', value: '앱 · 어드민 · API · AI 서버' },
-  { label: '플랫폼', value: 'iOS · Android · Web' },
+  { label: '역할', value: '앱 · 어드민 · API 코드베이스 담당' },
+  { label: '구성', value: 'RN 앱 · React 어드민 · CF Workers API' },
+  { label: '플랫폼', value: 'iOS · Android · Web (어드민)' },
 ];
 
 const approach = [
   {
-    title: 'AI 영상 통화의 실시간성을 무너뜨리지 않는다',
-    detail: '유한한 GPU 자원에서 긴 대화도 끊김 없이 송출해야 함. 렌더링 포트 분산 · D1 기반 렌더 큐 · chunked streaming · 앱 측 버퍼링까지 하나의 파이프라인으로 설계.',
+    title: 'AI 영상 통화의 실시간성을 지킨다',
+    detail: '유한한 GPU 자원에서 긴 대화를 안정적으로 송출하기 위해, 렌더링 포트 분산 · D1 기반 렌더 큐 · chunked streaming · 앱 측 버퍼링을 하나의 파이프라인으로 설계.',
   },
   {
     title: '네이티브 오디오를 당연시하지 않는다',
@@ -26,20 +26,20 @@ const approach = [
 
 const implementation = [
   {
-    area: '모바일 앱',
-    detail: 'afterlifeRN — React Native 0.81 · React 19 · TypeScript 5.9. 클론 생성 · 얼굴 등록 · 통화 · 숏폼 · 팔로잉 · 알림 등 전 플로우 담당.',
+    area: '모바일 앱 (afterlifeRN)',
+    detail: 'React Native 0.81 · React 19 · TypeScript 5.9. 클론 생성 · 얼굴 등록 · 통화 · 숏폼 · 팔로잉 · 알림 전 플로우 담당.',
   },
   {
-    area: '어드민 웹',
-    detail: 'afterlifeadmin — React 19 · Vite · TypeScript 5.9. TTS preset 미리듣기·편집 · 유저·클론 모니터링 · 선물 운영 도구.',
+    area: '어드민 웹 (afterlifeadmin)',
+    detail: 'React 19 · Vite · TypeScript 5.9. TTS preset 미리듣기·편집, 유저·클론 모니터링, 선물 운영 도구.',
   },
   {
-    area: 'API 서버',
-    detail: 'afterlifeapi — Cloudflare Workers · Hono · D1 · KV · 크론. 유저·클론 상태 관리 · 렌더 큐 중계 · OTA 배포 관리.',
+    area: 'API 서버 (afterlifeapi)',
+    detail: 'Cloudflare Workers · Hono · D1 · KV · 크론. 유저·클론 상태 관리, 렌더 큐 중계, OTA 배포 관리.',
   },
   {
-    area: 'AI 렌더링',
-    detail: 'EchoMimicV3 (2D 립싱크) · Avatar SDK (3D ARKit blendshape) 두 렌더러 통합. 포트 8750/8650 분산, D1 렌더 큐, chunked streaming.',
+    area: 'AI 렌더링 연동',
+    detail: '외부 라이브러리 EchoMimicV3 (2D 립싱크) · Avatar SDK (3D) 두 렌더러를 연동. 모델 자체는 개발하지 않았고, 포트 분산 · 렌더 큐 · chunked streaming 등 서버 연동·운영 파이프라인을 담당.',
   },
   {
     area: 'iOS 네이티브',
@@ -47,14 +47,14 @@ const implementation = [
   },
   {
     area: '배포 / 운영',
-    detail: 'preview / production 이원화 CI · eas.json production env 명시 export · `--environment production` 플래그 강제 · OTA는 사용자 명시 지시 전까지 수동.',
+    detail: 'preview / production 이원화 CI · eas.json production env 명시 export · OTA는 사용자 명시 지시 전까지 수동.',
   },
 ];
 
 const challenges = [
   {
     title: 'iOS 통화 상대 목소리 안 들림',
-    detail: 'expo-audio가 통화 세션을 끊고 있던 데다, STT가 measurement 모드로 충돌했음. 두 지점을 동시에 잡는 재설계 후 iOS 통화 완주율 복구 (PR #2123 · #2126).',
+    detail: 'expo-audio가 통화 세션을 끊고, 동시에 STT가 measurement 모드로 충돌하던 복합 문제. 두 지점을 동시에 잡는 재설계 후 PR #2123 · #2126로 복구.',
   },
   {
     title: 'D1 마이그레이션 운영 적용',
@@ -84,14 +84,24 @@ const challenges = [
       <h1 class="heading-serif text-5xl md:text-7xl mb-4 text-[var(--color-text)]">
         Afterlife
       </h1>
-      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium">
-        떠난 사람과 다시 통화할 수 있다면 — AI 추모 통화 서비스
+      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium heading-serif">
+        <em>떠난 사람과 다시 통화할 수 있다면 — AI 추모 통화 서비스</em>
       </p>
 
       <div class="flex flex-wrap gap-2">
         {['React Native 0.81', 'React 19', 'TypeScript 5.9', 'Hono', 'Cloudflare D1', 'Cloudflare KV', 'EchoMimicV3', 'Avatar SDK'].map((t) => (
           <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{t}</span>
         ))}
+      </div>
+    </section>
+
+    <!-- Hero Image Placeholder -->
+    <section class="container-wide mb-12">
+      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+        <div class="text-center">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">Afterlife AI 통화 화면 (추후 추가)</p>
+        </div>
       </div>
     </section>
 
@@ -113,10 +123,10 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
       <div class="prose-custom max-w-3xl text-lg">
         <p>
-          <strong>Afterlife</strong> 는 고인의 사진·목소리·말투를 학습한 AI 페르소나와 <strong>실시간 영상 통화</strong>를 가능하게 하는 모바일 서비스입니다.
+          <strong>Afterlife</strong> 는 고인의 사진·목소리·말투를 학습한 AI 페르소나와 영상 통화를 가능하게 하는 모바일 서비스입니다.
         </p>
         <p>
-          기존 AI 챗봇과 달리 <strong>얼굴 · 목소리 · 말투까지 재현</strong>된 영상 통화를 실현하는 것이 핵심 과제였습니다. 모노레포 구성(앱 · 어드민 · API · AI 서버) 전체를 담당했습니다.
+          AI 모델 자체는 외부 모델(EchoMimicV3 등)을 활용했고, 제 역할은 <strong>이 모델을 서비스로 만드는 파이프라인 — 앱 · 어드민 · API · 렌더링 연동 체계</strong> 를 구축하는 것이었습니다.
         </p>
       </div>
     </section>
@@ -124,11 +134,35 @@ const challenges = [
     <!-- 02 Problem -->
     <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
       <p class="section-label">02 · Problem</p>
-      <h2 class="heading-serif text-3xl md:text-4xl mb-6">해결해야 했던 문제</h2>
-      <div class="prose-custom max-w-3xl text-lg space-y-4">
-        <p><strong>AI 모델이 좋아도 통화 경험은 무너지기 쉽다.</strong> GPU 자원·통신 지연·오디오 세션·클론 품질 어느 하나라도 깨지면 <em>"다시 한 번 대화할 수 있다면"</em> 이라는 기획 의도가 바로 손상됐습니다.</p>
-        <p><strong>통화 중 상대방 목소리가 안 들리는 iOS 사고.</strong> expo-audio가 통화 세션을 끊고 STT measurement 모드가 충돌하던 복합 문제로, 유저가 가장 핵심적인 경험을 못 하는 치명적인 사고였습니다.</p>
-        <p><strong>음성 preset 교체가 엔지니어 수기 작업.</strong> 운영자가 TTS 음색을 바꾸려 할 때마다 엔지니어를 호출해야 하는 구조 — 운영 속도가 엔지니어 가용성에 매번 묶였습니다.</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">해결해야 했던 문제</h2>
+
+      <div class="space-y-10 max-w-3xl">
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">① AI 모델이 좋아도 통화 경험은 쉽게 무너진다</h3>
+          <div class="prose-custom">
+            <p>
+              GPU 자원·통신 지연·오디오 세션·클론 품질 어느 하나라도 깨지면 유저의 핵심 경험이 손상됐습니다. <strong>모델 성능과 서비스 체감 품질은 별개의 문제</strong>였고, 이를 연결하는 파이프라인이 과제였습니다.
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">② iOS 통화 상대 목소리가 안 들리는 사고</h3>
+          <div class="prose-custom">
+            <p>
+              expo-audio가 통화 세션을 끊고, 동시에 STT가 measurement 모드로 충돌하는 <strong>복합 문제</strong>로 유저가 가장 핵심적인 경험(통화 상대 목소리 듣기)을 못 하는 상태. 외부에서 보이지 않는 네이티브 오디오 동작의 숨은 가정을 깨야 했습니다.
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">③ TTS 음색 교체가 엔지니어에게 묶여 있다</h3>
+          <div class="prose-custom">
+            <p>
+              운영자가 음성 preset을 바꾸려 할 때마다 엔지니어에게 요청 → 수기 파일 교체 → 배포 순서를 거쳐야 했습니다. <strong>운영 속도가 엔지니어 가용성에 매번 묶이는 구조</strong> 였습니다.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -138,7 +172,7 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">본인이 담당한 역할</h2>
       <div class="prose-custom max-w-3xl text-lg mb-8">
         <p>
-          <strong>모노레포 전 플로우를 담당</strong>했습니다. 앱 · 어드민 웹 · CF Workers API · AI 렌더러 서버까지 서로 다른 성격의 4개 코드베이스를 하나의 서비스 경험으로 묶는 역할이었습니다.
+          <strong>앱 · 어드민 · API 세 코드베이스를 담당</strong>해, 외부 AI 렌더러를 하나의 서비스 경험으로 묶는 역할이었습니다. AI 모델 자체의 학습·개발은 범위에 포함되지 않습니다.
         </p>
       </div>
       <div class="grid gap-4 md:grid-cols-2 max-w-3xl">
@@ -146,7 +180,7 @@ const challenges = [
           '📱 모바일 앱 — React Native 전체 (iOS · Android)',
           '🌐 어드민 웹 — React 19 · Vite · TypeScript',
           '☁️ API 서버 — CF Workers · Hono · D1 · KV · 크론',
-          '🎬 AI 렌더링 — EchoMimicV3 · Avatar SDK 서버 연동',
+          '🎬 AI 렌더링 연동 — EchoMimicV3 · Avatar SDK 연동·운영 (모델 개발 X)',
         ].map((item) => (
           <p class="border-l-2 border-[var(--color-accent)] pl-4 text-[var(--color-text)] py-1">{item}</p>
         ))}
@@ -174,16 +208,17 @@ const challenges = [
         <p class="section-label">05 · Implementation</p>
         <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
 
-        <div class="grid gap-6 md:grid-cols-2 mb-10">
+        <div class="grid gap-6 md:grid-cols-2 mb-14">
           {implementation.map((item) => (
             <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">{item.area}</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">{item.area}</p>
               <p class="text-[var(--color-text-dim)] leading-relaxed">{item.detail}</p>
             </article>
           ))}
         </div>
 
-        <h3 class="font-mono text-sm uppercase tracking-widest text-[var(--color-text-faint)] mb-4">System Architecture</h3>
+        <!-- Architecture -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6">System Architecture</h3>
         <pre class="prose-custom"><code>┌─────────────────────┐
 │  RN 모바일 앱        │
 │  (통화 · 클론 · 숏폼) │
@@ -198,8 +233,48 @@ const challenges = [
            ▼
 ┌─────────────────────┐    ┌──────────────────┐
 │  AI 렌더러 서버      │───▶│  어드민 웹        │
-│  (EchoMimicV3 등)   │    │  (운영 · 모니터)   │
+│  (외부 모델 연동)     │    │  (운영 · 모니터)   │
 └─────────────────────┘    └──────────────────┘</code></pre>
+
+        <!-- iOS Audio Fix - Before/After -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6 mt-14">iOS 오디오 세션 — <em>Before / After</em></h3>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 통화 음성 안 들림</p>
+            <pre class="prose-custom"><code>통화 시작
+   ↓
+expo-audio 세션 초기화
+   ↓
+STT measurement 모드 활성화
+   ↓
+두 설정이 충돌 →
+   세션 재구성
+   ↓
+❌ 상대 목소리 안 들림</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 세션 보호 설계</p>
+            <pre class="prose-custom"><code>통화 시작
+   ↓
+expo-audio 세션 유지 설정
+  (keepAudioSessionActive)
+   ↓
+STT 모드 재설계
+  (measurement 분리)
+   ↓
+✅ 상대 목소리 정상
+   (PR #2123 · #2126)</code></pre>
+          </article>
+        </div>
+
+        <!-- Screenshot placeholder -->
+        <div class="mt-14 aspect-[16/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+          <div class="text-center">
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+            <p class="font-mono text-xs text-[var(--color-text-faint)]">AI 통화 · 음성 설정 어드민 화면 (추후 추가)</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -220,30 +295,47 @@ const challenges = [
     <!-- 07 Result -->
     <section class="container-wide py-16 md:py-24 border-t border-[var(--color-border)]">
       <p class="section-label">07 · Result</p>
-      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개선 결과 및 성과</h2>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-4">개선 결과 및 성과</h2>
+      <p class="text-[var(--color-text-dim)] mb-10 max-w-2xl leading-relaxed">
+        각 결과의 적용 시점·검증 방법을 함께 적었습니다.
+      </p>
 
-      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-12">
-        <article class="p-8 border-2 border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">배포 상태</p>
-          <p class="heading-serif text-3xl">iOS · Android<br/>라이브 운영</p>
+      <div class="space-y-6 max-w-3xl mb-12">
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">① iOS 통화 사고 복구</p>
+          <h3 class="text-xl font-semibold mb-3">통화 음성 소실 사고 복구 및 재발 방지 규칙 수립</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed mb-3">
+            PR #2123 · #2126 적용 이후, 동일 유형(통화 중 상대 목소리 소실)의 사고는 관찰 기간 내 재현되지 않았습니다. 네이티브 세션 변경이 필요한 PR에 대해서는 수동 통화 QA를 필수화하는 리뷰 규칙을 추가했습니다.
+          </p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">
+            검증 방법 — iOS 실기기 통화 QA · 판단 기준 — 수신 음성 완주 여부
+          </p>
         </article>
-        <article class="p-8 border-2 border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">iOS 통화 사고</p>
-          <p class="heading-serif text-3xl">복구 후<br/>재발 0건</p>
+
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">② AI 통화 파이프라인</p>
+          <h3 class="text-xl font-semibold mb-3">렌더 큐 · chunked streaming · 버퍼링으로 통화 지연 완화</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed">
+            긴 대화에서 끊김을 완화하기 위해 포트 분산 · D1 렌더 큐 · chunked 전송 · 앱 버퍼링을 하나의 파이프라인으로 구성. 구체적 지연 수치는 외부 공개 제한.
+          </p>
         </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">AI 통화 체계</p>
-          <p class="text-[var(--color-text)] leading-relaxed">렌더링 큐 · chunked streaming · 버퍼링으로 끊김 없는 실시간 통화 체계 구축</p>
-        </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">운영 자립도</p>
-          <p class="text-[var(--color-text)] leading-relaxed">운영자 혼자 TTS preset 교체 가능 — 엔지니어 투입 0</p>
+
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">③ 운영 자립도</p>
+          <h3 class="text-xl font-semibold mb-3">TTS preset 교체 프로세스 변경 — 엔지니어 → 운영자</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed mb-3">
+            <strong>Before</strong> — 엔지니어가 음성 파일 교체 후 배포<br />
+            <strong>After</strong> — 운영자가 어드민에서 미리듣기 · tail 잡음 제거 · 적용까지 직접 수행
+          </p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">
+            측정 기준 — 어드민 도입 이후 preset 교체 작업에 엔지니어 투입 발생 여부
+          </p>
         </article>
       </div>
 
       <blockquote class="max-w-3xl">
         <p>
-          AI 서비스는 <em>"모델이 좋으면 끝"</em>이 아니라는 걸 배웠습니다. 유저에게 <strong>자연스러운 1분의 통화</strong>를 주려면 모델 외부의 <strong>인프라 · 플로우 · 운영 체계</strong>가 더 중요했습니다. 특히 iOS 통화 음성 사고를 겪으며, <em>기본 네이티브 세션 동작을 당연시하지 않는 것</em>이 모바일 엔지니어의 기본 태도임을 체득했습니다.
+          AI 서비스는 <em>"모델이 좋으면 끝"</em>이 아니라는 걸 배웠습니다. 유저에게 자연스러운 통화 경험을 전달하려면 모델 외부의 <strong>인프라 · 플로우 · 운영 체계</strong>가 더 중요했습니다. 특히 iOS 통화 음성 사고를 겪으며, <em>기본 네이티브 세션 동작을 당연시하지 않는 것</em>이 모바일 엔지니어의 기본 태도임을 체득했습니다.
         </p>
       </blockquote>
     </section>

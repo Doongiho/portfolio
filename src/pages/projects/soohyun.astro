@@ -48,14 +48,24 @@ const challenges = [
       <h1 class="heading-serif text-5xl md:text-7xl mb-4 text-[var(--color-text)]">
         노블레스 수현
       </h1>
-      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium">
-        대규모 오프라인 파티 실시간 매칭 시스템
+      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium heading-serif">
+        <em>대규모 오프라인 파티 실시간 매칭 시스템</em>
       </p>
 
       <div class="flex flex-wrap gap-2">
         {['React', 'HTML5', 'CSS', 'PHP', 'MySQL'].map((t) => (
           <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{t}</span>
         ))}
+      </div>
+    </section>
+
+    <!-- Hero Image Placeholder -->
+    <section class="container-wide mb-12">
+      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+        <div class="text-center">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">매칭 시스템 대표 화면 (추후 추가)</p>
+        </div>
       </div>
     </section>
 
@@ -132,23 +142,57 @@ const challenges = [
         <p class="section-label">05 · Implementation</p>
         <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
 
-        <div class="grid gap-6 md:grid-cols-2 max-w-4xl">
+        <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-14">
           <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">참가자 모바일 화면</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">참가자 모바일 화면</p>
             <p class="text-[var(--color-text-dim)] leading-relaxed">React 기반 반응형 UI · QR 입장 링크 · 상대 선택 · 결과 확인 플로우.</p>
           </article>
           <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">운영자 관리자</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">운영자 관리자</p>
             <p class="text-[var(--color-text-dim)] leading-relaxed">실시간 선택 현황 모니터링 · 매칭 시간 조정 · 중복 선택 유효성 자동 검증.</p>
           </article>
           <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">대형 스크린 발표 UI</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">대형 스크린 발표 UI</p>
             <p class="text-[var(--color-text-dim)] leading-relaxed">고해상도 레이아웃 전용 설계 · 순차 공개 애니메이션 · 뒷자리 가독성 중심 타이포.</p>
           </article>
           <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">그 외 운영 도구</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">그 외 운영 도구</p>
             <p class="text-[var(--color-text-dim)] leading-relaxed">팝업 관리 · 교원 신청서 · 명함 출력 · 수현 메인 페이지 신규 구축 · 회원정보 입력 반응형 리뉴얼.</p>
           </article>
+        </div>
+
+        <!-- Before / After -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6">운영 흐름 — <em>Before / After</em></h3>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 수기 운영</p>
+            <pre class="prose-custom"><code>참가자 종이·구두 체크인
+      ↓
+운영자 선택 수기 집계
+      ↓
+결과 수기 호명·호명표 배포
+      ↓
+❌ 지연 · 실수 · 재검증 부담</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 3단 시스템</p>
+            <pre class="prose-custom"><code>QR 스캔 → 모바일 입장·선택
+      ↓
+관리자 실시간 모니터링
+   + 유효성 자동 검증
+      ↓
+대형 스크린 자동 발표
+      ↓
+✅ 자동화 · 반복 이벤트 재사용</code></pre>
+          </article>
+        </div>
+
+        <!-- Screenshot placeholder -->
+        <div class="mt-14 aspect-[16/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+          <div class="text-center">
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+            <p class="font-mono text-xs text-[var(--color-text-faint)]">참가자 · 관리자 · 발표 화면 (추후 추가)</p>
+          </div>
         </div>
       </div>
     </section>

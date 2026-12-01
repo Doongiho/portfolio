@@ -17,8 +17,30 @@ const values = [
 ];
 
 const careerSummary = [
-  { period: '2025.11 — 현재', role: '풀스택 개발자', company: '라이프굿', detail: 'XRUN · Afterlife 두 실서비스 전반 담당' },
-  { period: '2024.08 — 2025.11', role: '프론트엔드 개발자', company: '노블레스 수현', detail: '대규모 오프라인 매칭 시스템 외 사내 운영 도구 전반' },
+  {
+    period: '2025.11 — 현재',
+    role: 'Full-stack Developer',
+    company: '라이프굿',
+    headline: '실서비스의 기획부터 개발·배포·운영까지 전 과정',
+    responsibilities: [
+      'React Native 모바일 앱 개발 (iOS · Android)',
+      'Node.js 서버 · Cloudflare Workers API 개발',
+      '보안 아키텍처 설계 및 인프라 운영',
+      'iOS / Android 배포 및 라이브 장애 대응',
+    ],
+  },
+  {
+    period: '2024.08 — 2025.11',
+    role: 'Frontend Developer',
+    company: '노블레스 수현',
+    headline: 'React 기반 서비스 및 사내 운영 도구 개발',
+    responsibilities: [
+      '대규모 오프라인 파티 실시간 매칭 시스템',
+      '운영자 관리자 페이지 · 대형 스크린 발표 UI',
+      '사내 운영 시스템 자동화 (팝업 · 교원 신청서 · 명함 출력 등)',
+      '메인 페이지 신규 구축 · 반응형 리뉴얼',
+    ],
+  },
 ];
 
 const projects = [
@@ -51,14 +73,39 @@ const projects = [
   },
 ];
 
-const skills = [
-  { group: 'Language', main: 'TypeScript · JavaScript', note: '주력 — 두 실서비스 전반 사용', sub: 'Java · Python' },
-  { group: 'Frontend', main: 'React · HTML5 · CSS', note: '라이프굿 어드민 · 노블레스 수현 전반', sub: 'Vite' },
-  { group: 'Mobile', main: 'React Native · Expo · EAS Build', note: 'XRUN · Afterlife 모바일 앱 전담', sub: 'Kotlin · Swift (네이티브 모듈)' },
-  { group: 'Backend', main: 'Node.js · Cloudflare Workers · Hono', note: 'XRUN 서버 · Afterlife API 설계·운영', sub: 'PHP' },
-  { group: 'Database', main: 'Cloudflare D1 · KV · MySQL', note: 'Afterlife D1 마이그레이션 운영', sub: '' },
-  { group: 'DevOps', main: 'Git · GitHub Actions · Wrangler', note: 'preview / production 이원화 CI 구축', sub: '' },
-  { group: 'Blockchain', main: 'Polygon · ethers.js', note: 'XRUN 자기수탁 지갑 · 토큰 분배 구현', sub: '' },
+const skillsTiers = [
+  {
+    level: 'Core',
+    description: '실무에서 주도적으로 사용 · 자신 있게 설명 가능',
+    items: [
+      { name: 'TypeScript', context: 'XRUN · Afterlife 모든 코드베이스 strict 모드 사용' },
+      { name: 'React / React Native', context: 'XRUN · Afterlife 모바일 앱 전담, 노블레스 수현 웹 전반' },
+      { name: 'Node.js', context: 'XRUN 서버 (유저 · 리워드 도메인) 설계 및 운영' },
+      { name: 'Cloudflare Workers', context: 'XRUN 게이트웨이 · Afterlife API 설계 및 운영' },
+    ],
+  },
+  {
+    level: 'Experienced',
+    description: '프로젝트에서 직접 구현 · 운영 경험 있음',
+    items: [
+      { name: 'Hono', context: 'Afterlife API 라우팅 · 미들웨어 구조 설계' },
+      { name: 'Cloudflare D1 / KV', context: 'Afterlife 유저 · 클론 상태 저장, 마이그레이션 운영' },
+      { name: 'Polygon · ethers.js', context: 'XRUN 자기수탁 지갑 — 서명 · 전송 플로우 구현' },
+      { name: 'Expo · EAS Build', context: 'XRUN · Afterlife 모든 앱 빌드 및 OTA 파이프라인' },
+      { name: 'GitHub Actions · Wrangler', context: 'preview / production 이원화 CI 구축' },
+      { name: 'PHP · MySQL', context: '노블레스 수현 매칭 시스템 백엔드' },
+    ],
+  },
+  {
+    level: 'Familiar',
+    description: '기본 이해 · 필요 시 수정 및 통합 가능',
+    items: [
+      { name: 'Kotlin · Swift', context: '광고 SDK 5종 네이티브 모듈 브리지 작성 수준' },
+      { name: 'Java', context: '학습 및 소규모 과제 경험' },
+      { name: 'Python', context: '학습 및 소규모 과제 경험' },
+      { name: 'Vite', context: 'Afterlife 어드민 빌드 환경 구성' },
+    ],
+  },
 ];
 ---
 
@@ -120,18 +167,36 @@ const skills = [
         지금까지의 <em class="text-[var(--color-accent)]">일</em>.
       </h2>
 
-      <div class="space-y-6">
+      <div class="space-y-10">
         {careerSummary.map((c) => (
-          <article class="grid gap-4 md:grid-cols-[220px_1fr] py-5 border-b border-[var(--color-border)] last:border-b-0">
-            <p class="font-mono text-sm text-[var(--color-text-faint)]">{c.period}</p>
+          <article class="grid gap-6 md:grid-cols-[220px_1fr] py-6 border-b border-[var(--color-border)] last:border-b-0">
             <div>
-              <h3 class="text-xl font-semibold tracking-tight mb-1">
-                {c.company} <span class="text-[var(--color-text-dim)] font-normal">— {c.role}</span>
+              <p class="font-mono text-sm text-[var(--color-text-faint)] mb-1">{c.period}</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-dim)]">{c.role}</p>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold tracking-tight mb-2">
+                {c.company}
               </h3>
-              <p class="text-[var(--color-text-dim)]">{c.detail}</p>
+              <p class="text-[var(--color-text-dim)] mb-5 leading-relaxed">{c.headline}</p>
+              <ul class="space-y-1.5 text-[var(--color-text-dim)]">
+                {c.responsibilities.map((r) => (
+                  <li class="flex gap-3">
+                    <span class="font-mono text-[var(--color-text-faint)]">—</span>
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
+      </div>
+
+      <div class="mt-10 p-6 border border-[var(--color-border)] bg-[var(--color-bg)] max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">Growth Note</p>
+        <p class="text-[var(--color-text)] leading-relaxed">
+          프론트엔드 개발자로 시작해 현재는 <strong>모바일 · 백엔드 · 인프라</strong> 를 포함한 풀스택 범위로 역량이 확장됐습니다. <em class="heading-serif">"UI 를 만드는 사람"</em> 에서 <em class="heading-serif">"서비스 전체를 책임지는 사람"</em> 으로.
+        </p>
       </div>
     </div>
   </section>
@@ -192,18 +257,27 @@ const skills = [
         기술 목록보다 <strong class="text-[var(--color-text)]">실제 어떤 서비스에서 어떻게 썼는지</strong>가 더 중요하다고 생각해 사용 맥락을 함께 적었습니다.
       </p>
 
-      <div class="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-        {skills.map((s) => (
-          <div class="grid gap-3 md:grid-cols-[160px_1fr_1fr] py-6">
-            <p class="font-mono text-xs text-[var(--color-text-faint)] uppercase tracking-widest pt-0.5">{s.group}</p>
-            <div>
-              <p class="font-medium text-[var(--color-text)]">{s.main}</p>
-              {s.note && <p class="text-sm text-[var(--color-text-dim)] mt-1">{s.note}</p>}
+      <div class="space-y-12">
+        {skillsTiers.map((tier, i) => (
+          <section>
+            <header class="mb-5 pb-3 border-b-2 border-[var(--color-text)] flex items-baseline justify-between gap-4">
+              <h3 class="heading-serif text-2xl md:text-3xl">
+                <em>{tier.level}</em>
+              </h3>
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)]">
+                0{i + 1} / {skillsTiers.length}
+              </p>
+            </header>
+            <p class="text-[var(--color-text-dim)] mb-6 leading-relaxed">{tier.description}</p>
+            <div class="grid gap-4 md:grid-cols-2">
+              {tier.items.map((item) => (
+                <article class="grid grid-cols-[auto_1fr] gap-4 py-3 border-b border-[var(--color-border)]">
+                  <p class="font-mono text-sm font-medium text-[var(--color-text)] whitespace-nowrap">{item.name}</p>
+                  <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">{item.context}</p>
+                </article>
+              ))}
             </div>
-            <p class="text-sm text-[var(--color-text-faint)] md:text-right">
-              {s.sub && <><span class="font-mono text-xs uppercase mr-1">also</span>{s.sub}</>}
-            </p>
-          </div>
+          </section>
         ))}
       </div>
     </div>

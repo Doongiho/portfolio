@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 const facts = [
   { label: '기간', value: '2025.11 — 현재' },
   { label: '소속', value: '라이프굿' },
-  { label: '팀', value: '혼자 담당 (프론트 · 백 · 인프라)' },
+  { label: '역할', value: 'Full-stack (RN · 서버 · 인프라)' },
   { label: '플랫폼', value: 'iOS · Android' },
   { label: '지원 언어', value: '7개 (ko · en · ja · vi · id · th · hi)' },
 ];
@@ -12,22 +12,22 @@ const facts = [
 const approach = [
   {
     title: '시크릿을 클라이언트에서 빼낸다',
-    detail: 'APK 디컴파일 시 그대로 노출되는 API 키·SDK 키를 Cloudflare Workers 게이트웨이 뒤로 이동. 클라이언트는 공개 키만 보유하도록 설계.',
+    detail: 'APK 분석 시 노출될 수 있는 API 키·SDK 키를 Cloudflare Workers 게이트웨이로 분리. 클라이언트에는 공개 가능한 값만 유지.',
   },
   {
     title: '서버도 유저 자산을 보지 못하게 한다',
-    detail: '키 생성은 디바이스에서, 보관은 격리 볼트 계정의 봉투 암호화로. 꺼낼 때는 사용자 공개키로 재암호화해 전달 — 복호화는 유저 디바이스에서만 일어남.',
+    detail: '지갑 키 생성은 디바이스에서, 보관은 격리 볼트 계정의 봉투 암호화로. 꺼낼 때 사용자 공개키로 재암호화해 전달 — 복호화는 유저 디바이스에서만.',
   },
   {
     title: '네이티브 설정을 보호한다',
-    detail: '광고 SDK 5종 네이티브 모듈을 Expo prebuild 환경에서 통합. `prebuild --clean` 금지 등 네이티브 자산 보호 운영 규칙 수립.',
+    detail: '광고 SDK 5종 네이티브 모듈을 Expo prebuild 환경에서 통합. `prebuild --clean` 금지 등 네이티브 자산 보호 운영 규칙을 코드 리뷰 체크리스트로 명시화.',
   },
 ];
 
 const implementation = [
   {
     area: '모바일 앱',
-    detail: 'React Native 0.81 · React 19 · TypeScript · Hermes · New Architecture · i18next 기반 7개 언어 동적 로케일 로딩 · 폰트 fallback 레이어',
+    detail: 'React Native 0.81 · React 19 · TypeScript (strict) · Hermes · New Architecture · i18next 기반 7개 언어 동적 로케일 로딩 · 폰트 fallback 레이어',
   },
   {
     area: '백엔드',
@@ -43,26 +43,26 @@ const implementation = [
   },
   {
     area: 'CI / 배포',
-    detail: 'GitHub Actions · feature → preview → production 승격 흐름 · EAS Build · OTA는 명시 지시 전까지 자동 업데이트 금지 규칙',
+    detail: 'GitHub Actions · feature → preview → production 승격 흐름 · EAS Build · OTA 승격은 명시 지시 전까지 수동',
   },
 ];
 
 const challenges = [
   {
-    title: 'IAK 결제 시스템 전면 중단',
-    detail: '2026년 10월, PROD API Key 만료로 결제 전 유저 영향. 당일 운영 API Key 재발급 → Cloudflare Secret 롤링 → preview/production 분리 검증까지 복구. 재발 방지를 위해 secret 만료 알림 체계 구축.',
+    title: 'IAK 결제 시스템 전면 중단 (2026.10)',
+    detail: 'PROD API Key 만료로 결제 플로우가 전 유저에게 실패하던 사고. 당일 운영 API Key 재발급 → Cloudflare Secret 롤링 → preview/production 분리 검증으로 복구. 사후에 secret 만료 사전 알림 체계를 추가.',
   },
   {
-    title: 'Taboola Maven 저장소 누락',
-    detail: 'EAS Gradle 빌드 단계에서 광고 SDK 레포 해석 실패. `android/app/build.gradle`에 Maven 저장소 명시로 해결 후 운영 체크리스트에 등재.',
+    title: 'Taboola Maven 저장소 누락 — EAS Gradle 실패',
+    detail: '광고 SDK 레포 해석이 안 되는 빌드 실패를 `android/app/build.gradle` Maven 저장소 명시로 해결. 이후 광고 SDK 추가 시 체크리스트에 등재.',
   },
   {
     title: 'SFace 얼굴 인식 모델 번들 누락',
-    detail: 'TensorFlow Lite 모델이 Metro 번들에 포함 안 되는 문제. `metro.config.js`의 `assetExts`에 tflite 추가로 EAS Build 단계 해결.',
+    detail: 'TensorFlow Lite 모델이 Metro 번들에 포함 안 되는 문제를 `metro.config.js`의 `assetExts`에 tflite 확장자 추가로 해결.',
   },
   {
     title: 'Install Referrer 타이밍 vs OTA',
-    detail: 'OTA는 두 번째 실행부터 적용되는 특성상 첫 실행 install referrer를 못 잡음. Play Store 네이티브 재빌드 필요성을 문서화해 신규 수집 소스 추가 시 적용 기준 정립.',
+    detail: 'OTA 특성상 첫 실행 install referrer를 못 잡음. Play Store 네이티브 재빌드가 필요한 수집 소스 추가 기준을 문서화.',
   },
 ];
 ---
@@ -80,14 +80,24 @@ const challenges = [
       <h1 class="heading-serif text-5xl md:text-7xl mb-4 text-[var(--color-text)]">
         XRUN
       </h1>
-      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium">
-        자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점
+      <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium heading-serif">
+        <em>자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점</em>
       </p>
 
       <div class="flex flex-wrap gap-2">
         {['React Native 0.81', 'React 19', 'TypeScript', 'Polygon', 'ethers.js', 'Node.js', 'Cloudflare Workers', 'MySQL'].map((t) => (
           <span class="font-mono text-xs px-2.5 py-1 border border-[var(--color-border)] text-[var(--color-text-dim)]">{t}</span>
         ))}
+      </div>
+    </section>
+
+    <!-- Hero Image Placeholder -->
+    <section class="container-wide mb-12">
+      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+        <div class="text-center">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">XRUN 대표 화면 (추후 추가)</p>
+        </div>
       </div>
     </section>
 
@@ -109,10 +119,10 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
       <div class="prose-custom max-w-3xl text-lg">
         <p>
-          <strong>XRUN</strong> 은 유저가 <strong>광고 오퍼월·출석·미션</strong>으로 적립한 포인트를 Polygon 네트워크의 실제 토큰·NFT·기프티콘으로 교환할 수 있는 모바일 리워드 서비스입니다.
+          <strong>XRUN</strong> 은 유저가 광고 오퍼월·출석·미션으로 적립한 포인트를 Polygon 네트워크의 실제 토큰·NFT·기프티콘으로 교환할 수 있는 모바일 리워드 서비스입니다.
         </p>
         <p>
-          기존 리워드 앱이 <em>중앙화된 포인트 → 기프티콘</em> 구조에 머물러 있을 때, XRUN은 두 가지를 더 밀었습니다 — <strong>(1) 블록체인 네트워크 기반 실제 자산 보유</strong>, <strong>(2) 서버조차 유저 자산에 접근 못 하는 자기수탁 모델</strong>. <em>"앱을 믿는 게 아니라 암호화 자체를 믿는 구조"</em>를 목표로 설계했습니다.
+          기존 리워드 앱 다수가 <em>중앙화된 포인트 → 기프티콘</em> 구조에 머물러 있는 상황에서, 블록체인 기반 실자산 보유와 자기수탁 모델을 핵심 차별점으로 설계했습니다.
         </p>
       </div>
     </section>
@@ -120,11 +130,35 @@ const challenges = [
     <!-- 02 Problem -->
     <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
       <p class="section-label">02 · Problem</p>
-      <h2 class="heading-serif text-3xl md:text-4xl mb-6">해결해야 했던 문제</h2>
-      <div class="prose-custom max-w-3xl text-lg space-y-4">
-        <p><strong>클라이언트에 심긴 시크릿은 결국 노출된다.</strong> APK를 디컴파일하면 API 키·SDK 키·리워드 서명 로직까지 모두 들여다볼 수 있어, 운영 자산이 외부로 새어나갈 위험이 상시 존재했습니다.</p>
-        <p><strong>중앙화된 포인트 시스템은 유저의 신뢰를 운영사에 100% 의존하게 만든다.</strong> 서비스가 내일 문을 닫으면 유저의 자산도 함께 사라지는 구조였습니다.</p>
-        <p><strong>광고 SDK 5종을 React Native (Expo) 환경에서 동시에 운용해야 했다.</strong> 각 SDK가 서로 다른 네이티브 설정을 요구했고, 재빌드 시 설정이 유실되면 운영 사고로 직결됐습니다.</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-10">해결해야 했던 문제</h2>
+
+      <div class="space-y-10 max-w-3xl">
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">① 클라이언트에 심긴 시크릿은 결국 노출된다</h3>
+          <div class="prose-custom">
+            <p>
+              모바일 앱에 포함된 민감 API Key가 <strong>APK 디컴파일 분석을 통해 노출될 수 있다는 보안 위험</strong>을 확인했습니다. 리워드 콜백 서명 키·광고 SDK 운영 키·결제 토큰 발급 엔드포인트가 모두 클라이언트 번들에 있어, 디컴파일된 바이너리에서 그대로 추출 가능한 상태였습니다.
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">② 포인트의 신뢰가 "회사 유지 여부" 에 묶여 있다</h3>
+          <div class="prose-custom">
+            <p>
+              <strong>중앙화된 포인트 시스템은 유저의 신뢰를 운영사 하나에 전적으로 의존하게 만듭니다.</strong> 서비스가 중단되면 포인트도 함께 사라지는 구조라, 유저가 적립을 지속할 동기가 약했습니다.
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <h3 class="font-semibold text-[var(--color-text)] text-lg mb-3">③ 광고 SDK 5종을 Expo 환경에서 동시 운용</h3>
+          <div class="prose-custom">
+            <p>
+              Pangle · Adison · Ayet · Tapjoy · My Chips 각각이 서로 다른 네이티브 설정을 요구했고, <strong>재빌드 시 설정이 유실되면 운영 사고로 직결</strong>되는 상태였습니다.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -134,7 +168,7 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">본인이 담당한 역할</h2>
       <div class="prose-custom max-w-3xl text-lg mb-8">
         <p>
-          <strong>기획부터 개발·운영·사고 대응까지 전 과정을 단독 담당</strong>했습니다. 4개 레포(앱 · Node 서버 · CF Workers 어드민 · 토큰 분배 워커)를 혼자 오가며 작업했습니다.
+          <strong>기획부터 개발·운영·사고 대응까지 전 과정을 단독 담당</strong>했습니다. 다음 4개 코드베이스를 직접 작성·운영했습니다. AI 모델 자체 개발은 포함되지 않으며, 외부 라이브러리·SDK를 선택하고 연동·운영하는 범위입니다.
         </p>
       </div>
       <div class="grid gap-4 md:grid-cols-2 max-w-3xl">
@@ -170,32 +204,76 @@ const challenges = [
         <p class="section-label">05 · Implementation</p>
         <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
 
-        <div class="grid gap-6 md:grid-cols-2 mb-10">
+        <div class="grid gap-6 md:grid-cols-2 mb-14">
           {implementation.map((item) => (
             <article class="p-6 border border-[var(--color-border)] bg-[var(--color-bg)]">
-              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">{item.area}</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-3">{item.area}</p>
               <p class="text-[var(--color-text-dim)] leading-relaxed">{item.detail}</p>
             </article>
           ))}
         </div>
 
-        <h3 class="font-mono text-sm uppercase tracking-widest text-[var(--color-text-faint)] mb-4">System Architecture</h3>
-        <pre class="prose-custom"><code>┌──────────────────────┐
+        <!-- Before / After Architecture -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6">아키텍처 전환 — <em>Before / After</em></h3>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 시크릿이 클라이언트에</p>
+            <pre class="prose-custom"><code>┌──────────────────────┐
+│   RN 모바일 앱        │
+│  • API Key           │ ← APK 번들 내 노출
+│  • SDK Key           │
+│  • 서명 로직          │
+└──────────┬───────────┘
+           │ (직접 호출)
+           ▼
+┌──────────────────────┐    ┌──────────────┐
+│  외부 서비스 API      │    │  운영 DB      │
+│  (광고·결제·블록체인)  │    └──────────────┘
+└──────────────────────┘</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 게이트웨이 분리 + 자기수탁</p>
+            <pre class="prose-custom"><code>┌──────────────────────┐
 │   RN 모바일 앱        │   ← 시크릿 없음
 │  (PIN · Face ID)     │
 └──────────┬───────────┘
            │ (게이트웨이 경유)
            ▼
-┌──────────────────────┐    ┌──────────────────┐
-│  Cloudflare Workers  │───▶│  Node.js 서버     │
-│  게이트웨이 API       │    │  (유저 · 리워드)   │
-└──────────┬───────────┘    └──────────────────┘
+┌──────────────────────┐
+│  Cloudflare Workers  │ ← 민감 로직 라우트
+│  게이트웨이 API       │
+└──────────┬───────────┘
            │
-           ▼
-┌──────────────────────┐    ┌──────────────────┐
-│  격리 볼트 계정       │    │  Polygon 네트워크  │
-│  (봉투 암호화 개인키)  │    │  (XRUN · NFT)    │
-└──────────────────────┘    └──────────────────┘</code></pre>
+    ┌──────┴──────┐
+    ▼             ▼
+┌───────┐   ┌───────────┐
+│ 격리  │   │ Polygon · │
+│ 볼트  │   │ 광고 · 결제│
+│ 계정  │   └───────────┘
+└───────┘</code></pre>
+          </article>
+        </div>
+
+        <!-- API Request Flow -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6 mt-14">실제 API 요청 흐름</h3>
+        <pre class="prose-custom"><code>1. 앱 → Workers 게이트웨이 (사용자 토큰 + 요청 바디)
+2. 게이트웨이 → 운영 Secret 로드 (CF Secrets)
+3. 게이트웨이 → 외부 서비스 호출 (서명 포함)
+4. 외부 서비스 응답 → 게이트웨이 필터링
+5. 게이트웨이 → 앱 (필요 값만 선별 응답)</code></pre>
+
+        <p class="text-sm text-[var(--color-text-dim)] mt-4 max-w-3xl leading-relaxed">
+          클라이언트는 자신의 사용자 토큰 외에는 외부 서비스 자격 증명을 알지 못합니다. 운영 시크릿은 Cloudflare Secrets에만 존재하며, 코드 레포지토리·앱 번들 어디에도 평문으로 들어가지 않습니다.
+        </p>
+
+        <!-- Screenshot placeholder -->
+        <div class="mt-14 aspect-[16/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
+          <div class="text-center">
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
+            <p class="font-mono text-xs text-[var(--color-text-faint)]">지갑 생성 · 자산 관리 · 리워드 적립 화면 (추후 추가)</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -216,24 +294,40 @@ const challenges = [
     <!-- 07 Result -->
     <section class="container-wide py-16 md:py-24 border-t border-[var(--color-border)]">
       <p class="section-label">07 · Result</p>
-      <h2 class="heading-serif text-3xl md:text-4xl mb-10">개선 결과 및 성과</h2>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-4">개선 결과 및 성과</h2>
+      <p class="text-[var(--color-text-dim)] mb-10 max-w-2xl leading-relaxed">
+        수치의 측정 기준과 관찰 기간을 함께 명시했습니다. 측정하지 않은 값은 포함하지 않았습니다.
+      </p>
 
-      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-12">
-        <article class="p-8 border-2 border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">배포 상태</p>
-          <p class="heading-serif text-3xl">iOS · Android<br/>7개 언어 라이브</p>
+      <div class="space-y-6 max-w-3xl mb-12">
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">① 보안 아키텍처 전환</p>
+          <h3 class="text-xl font-semibold mb-3">게이트웨이 전환 이후 민감 키의 번들 유입 차단</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed mb-3">
+            Cloudflare Workers 게이트웨이 전환 이후 빌드된 모든 번들을 대상으로, <strong>CI 단계에서 민감 키 패턴 스캔</strong>을 돌려 업로드된 APK/IPA에 운영 키가 들어가지 않는지 확인하는 체계를 운영 중입니다. 번들 추출을 통한 수동 확인도 병행합니다.
+          </p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">
+            관찰 범위 — 게이트웨이 전환 이후 전체 빌드 · 검증 방법 — CI 패턴 스캔 + 수동 번들 추출
+          </p>
         </article>
-        <article class="p-8 border-2 border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">보안 사고</p>
-          <p class="heading-serif text-3xl">클라이언트 시크릿<br/>노출 0건</p>
+
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">② 사고 복구 체계</p>
+          <h3 class="text-xl font-semibold mb-3">preview / production 분리 CI 수립 (2026.XX) 이후 동일 유형 사고 미발생</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed mb-3">
+            IAK 결제 중단 사고 이후, Secret 만료 사전 알림 · preview 환경 사전 검증 · OTA 수동 승격 체계를 도입. 동일 사고 유형 (키 만료·환경 오염으로 인한 전면 중단) 은 이후 관찰 기간 내 재발하지 않았습니다.
+          </p>
+          <p class="font-mono text-xs text-[var(--color-text-faint)]">
+            관찰 범위 — 분리 CI 수립 이후 ~ 현재 · 판단 기준 — 전 유저 영향 운영 사고
+          </p>
         </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">사고 대응</p>
-          <p class="text-[var(--color-text)] leading-relaxed">preview / production 분리 CI 수립 후 라이브 사고 재발 0건</p>
-        </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">재사용성</p>
-          <p class="text-[var(--color-text)] leading-relaxed">운영 체계를 Afterlife 서비스에 그대로 이식 — 설계의 재사용성 입증</p>
+
+        <article class="p-6 md:p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">③ 재사용성</p>
+          <h3 class="text-xl font-semibold mb-3">운영 체계를 Afterlife 서비스에 그대로 이식</h3>
+          <p class="text-[var(--color-text-dim)] leading-relaxed">
+            preview / production 이원화 CI · OTA 수동 승격 규칙 · Secret 관리 체계를 Afterlife 에 그대로 적용. 두 서비스가 동일한 운영 체계를 공유합니다.
+          </p>
         </article>
       </div>
 
