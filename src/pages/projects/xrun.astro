@@ -91,12 +91,35 @@ const challenges = [
       </div>
     </section>
 
-    <!-- Hero Image Placeholder -->
+    <!-- Hero Image: Wallet main -->
     <section class="container-wide mb-12">
-      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
-        <div class="text-center">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
-          <p class="font-mono text-xs text-[var(--color-text-faint)]">XRUN 대표 화면 (추후 추가)</p>
+      <div class="grid gap-6 md:grid-cols-[1fr_1.4fr] items-center">
+        <div class="relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg overflow-hidden flex items-center justify-center p-6 md:p-10">
+          <img src="/images/xrun/wallet-main.webp" alt="XRUN 자기수탁 지갑 메인 — 잔액·주소·거래 내역" loading="lazy" class="max-h-[560px] w-auto" />
+        </div>
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Live Screens</p>
+          <h2 class="heading-serif text-3xl md:text-4xl mb-5">
+            실제 라이브 서비스 화면
+          </h2>
+          <p class="text-[var(--color-text-dim)] leading-relaxed mb-6">
+            iOS · Android · 7개 언어로 라이브 운영 중인 XRUN 앱의 실제 화면입니다.
+            <strong class="text-[var(--color-text)]">Polygon 지갑 주소 · XRUN 토큰 잔액 · 거래 내역</strong>이 모두 실시간으로 반영됩니다.
+          </p>
+          <ul class="space-y-2 text-sm text-[var(--color-text-dim)]">
+            <li class="flex gap-3">
+              <span class="font-mono text-[var(--color-text-faint)]">—</span>
+              <span>자기수탁 지갑 (개인키 디바이스 격리 · 서버 미보관)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-mono text-[var(--color-text-faint)]">—</span>
+              <span>Polygon 네트워크 실제 토큰 보유 · PolygonScan 연동</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-mono text-[var(--color-text-faint)]">—</span>
+              <span>Afterlife 크로스 서비스 교환 내역 통합 표시</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -267,12 +290,48 @@ const challenges = [
           클라이언트는 자신의 사용자 토큰 외에는 외부 서비스 자격 증명을 알지 못합니다. 운영 시크릿은 Cloudflare Secrets에만 존재하며, 코드 레포지토리·앱 번들 어디에도 평문으로 들어가지 않습니다.
         </p>
 
-        <!-- Screenshot placeholder -->
-        <div class="mt-14 aspect-[16/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
-          <div class="text-center">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
-            <p class="font-mono text-xs text-[var(--color-text-faint)]">지갑 생성 · 자산 관리 · 리워드 적립 화면 (추후 추가)</p>
-          </div>
+        <!-- Screens Gallery -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-6 mt-14">주요 화면</h3>
+        <p class="text-[var(--color-text-dim)] mb-8 max-w-2xl leading-relaxed">
+          클라이언트는 공개 가능한 값만 보유하고, 시크릿이 필요한 모든 요청은 Cloudflare Workers 게이트웨이를 경유합니다.
+          유저 입장에서는 평범한 지갑 · 쇼핑 · 게임 앱이지만 그 뒤의 요청 흐름은 완전히 분리되어 있습니다.
+        </p>
+
+        <div class="grid gap-4 md:grid-cols-4">
+          {[
+            { src: '/images/xrun/wallet-tokens.webp', label: '멀티 토큰 지갑', detail: 'XRUN · POL · AD · 추천인 리워드까지 하나의 자기수탁 지갑에서 통합 관리' },
+            { src: '/images/xrun/map.webp', label: '매장 지도', detail: '위치 기반 매장·서비스 지점 안내, Google Maps 연동' },
+            { src: '/images/xrun/xplay-store.webp', label: 'Xplay 상점', detail: '적립한 포인트로 기프티콘·모바일 상품권 교환 (SK주유권 · 버거킹 · 올리브영 등)' },
+            { src: '/images/xrun/offerwall.webp', label: '광고 오퍼월', detail: 'Pangle · Adison · Ayet · Tapjoy · My Chips 5종을 네이티브 모듈로 통합' },
+          ].map((s) => (
+            <figure class="space-y-3">
+              <div class="relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg overflow-hidden aspect-[9/19] flex items-center justify-center">
+                <img src={s.src} alt={s.label} loading="lazy" class="w-full h-full object-cover object-top" />
+              </div>
+              <figcaption>
+                <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-1">{s.label}</p>
+                <p class="text-xs text-[var(--color-text-dim)] leading-relaxed">{s.detail}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <!-- Secondary gallery -->
+        <div class="grid gap-4 md:grid-cols-3 mt-8">
+          {[
+            { src: '/images/xrun/wallet-backup.webp', label: '지갑 백업 · 복원', detail: '사용자가 직접 키를 백업/복원할 수 있는 자기수탁 UX' },
+            { src: '/images/xrun/xplay.webp', label: 'Xplay 게임존', detail: '게임 플레이 기반 리워드 추가 수익 채널' },
+          ].map((s) => (
+            <figure class="space-y-3">
+              <div class="relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg overflow-hidden aspect-[9/19] flex items-center justify-center">
+                <img src={s.src} alt={s.label} loading="lazy" class="w-full h-full object-cover object-top" />
+              </div>
+              <figcaption>
+                <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text)] mb-1">{s.label}</p>
+                <p class="text-xs text-[var(--color-text-dim)] leading-relaxed">{s.detail}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
