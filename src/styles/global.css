@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Pretendard", "Inter", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", "Noto Serif KR", Georgia, serif;
+  --font-sans: "Pretendard Variable", "Pretendard", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Pretendard Variable", "Pretendard", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "D2Coding", ui-monospace, Menlo, monospace;
 
-  --color-bg: #fafaf8;
-  --color-surface: #ffffff;
-  --color-border: #e5e5e3;
-  --color-border-strong: #111111;
-  --color-text: #0a0a0a;
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-border: #e8e8e8;
+  --color-border-strong: #1a1a1a;
+  --color-text: #171717;
   --color-text-dim: #52525b;
   --color-text-faint: #a1a1aa;
 
   --color-accent: #0a0a0a;
-  --color-accent-soft: #f5f5f4;
+  --color-accent-soft: #f5f5f5;
   --color-code-bg: #0a0a0a;
   --color-code-text: #e5e5e5;
 }
@@ -24,13 +24,18 @@ html {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 body {
   min-height: 100dvh;
   background: var(--color-bg);
+  line-height: 1.6;
 }
 
 ::selection {
@@ -69,14 +74,32 @@ a {
 }
 
 .heading-serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--color-text);
+  font-style: normal;
+}
+
+em.heading-serif,
+.heading-serif em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--color-text);
 }
 
 .prose-custom {
   line-height: 1.75;
   color: var(--color-text-dim);
+  font-size: 1rem;
 }
 
 .prose-custom p {
@@ -92,16 +115,17 @@ a {
   background: var(--color-code-bg);
   color: var(--color-code-text);
   padding: 0.125rem 0.375rem;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.875em;
+  font-weight: 500;
 }
 
 .prose-custom pre {
   background: var(--color-code-bg);
   color: var(--color-code-text);
   padding: 1.25rem 1.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -113,15 +137,15 @@ a {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  font-weight: 400;
 }
 
 .prose-custom blockquote {
-  border-left: 2px solid var(--color-accent);
+  border-left: 3px solid var(--color-accent);
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: var(--color-text);
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  font-style: italic;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 500;
 }
