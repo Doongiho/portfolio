@@ -379,7 +379,7 @@ const challenges = [
    - 유저 암호 → KDF → KEK(Key Encryption Key) 유도
    - 개인키 → DEK 로 암호화 (ciphertext)
    - DEK → KEK 로 다시 암호화 (wrapped DEK)
-4. { ciphertext, wrappedDEK, salt, kdfParams } 봉투 생성
+4. 봉투 [ciphertext + wrappedDEK + salt + kdfParams] 생성
 5. 봉투만 서버로 업로드 → 격리 볼트에 저장
    ✗ 서버는 유저 암호·KEK·DEK·개인키 어느 것도 못 봄
 
