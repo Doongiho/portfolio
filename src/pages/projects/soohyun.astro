@@ -59,14 +59,23 @@ const challenges = [
       </div>
     </section>
 
-    <!-- Hero Image Placeholder -->
+    <!-- Hero Image: 대형 스크린 발표 화면 -->
     <section class="container-wide mb-12">
-      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
-        <div class="text-center">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
-          <p class="font-mono text-xs text-[var(--color-text-faint)]">매칭 시스템 대표 화면 (추후 추가)</p>
-        </div>
-      </div>
+      <figure class="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
+        <img
+          src="/images/soohyun/bigscreen-countdown.png"
+          alt="노블레스 수현 매칭 시스템 - 대형 스크린 발표 UI"
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-auto"
+        />
+        <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-6 py-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-white/70 mb-1">현장 대형 스크린</p>
+          <p class="text-sm text-white">응답 수 실시간 집계 · 카운트다운 · 매칭 종료 트리거를 통합한 발표 UI</p>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- Project Facts -->
@@ -166,7 +175,7 @@ const challenges = [
             </div>
           </div>
 
-          <div class="mt-8 pt-6 border-t border-[var(--color-border-strong)] grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+          <div class="mt-8 pt-6 border-t border-[var(--color-border-strong)] grid gap-3 sm:grid-cols-2 md:grid-cols-3 mb-8">
             <div class="flex gap-3">
               <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">01</span>
               <p class="text-sm text-[var(--color-text-dim)]">실시간 매칭 현황 모니터링</p>
@@ -192,7 +201,65 @@ const challenges = [
               <p class="text-sm text-[var(--color-text-dim)]">파티 단위 데이터 격리·초기화</p>
             </div>
           </div>
+
+          <!-- Admin actual screens -->
+          <div class="grid gap-4 md:grid-cols-2 pt-6 border-t border-[var(--color-border-strong)]">
+            <figure class="relative overflow-hidden border border-[var(--color-border-strong)] bg-[var(--color-bg)]">
+              <img
+                src="/images/soohyun/admin-participant-list.png"
+                alt="관리자 페이지 - 참석자 명단 및 대체자 관리"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <figcaption class="px-4 py-3 font-mono text-xs text-[var(--color-text-dim)] border-t border-[var(--color-border-strong)]">
+                참석자 명단 · 정렬·필터·대체자 관리
+              </figcaption>
+            </figure>
+            <figure class="relative overflow-hidden border border-[var(--color-border-strong)] bg-[var(--color-bg)]">
+              <img
+                src="/images/soohyun/admin-time-setting.png"
+                alt="관리자 페이지 - 마감 시간 설정 및 응답률 확인 모달"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+              <figcaption class="px-4 py-3 font-mono text-xs text-[var(--color-text-dim)] border-t border-[var(--color-border-strong)]">
+                마감 시간 설정 + 성별 응답률 실시간 모니터링
+              </figcaption>
+            </figure>
+          </div>
         </article>
+
+        <!-- Participant mobile flow -->
+        <h3 class="heading-serif text-xl md:text-2xl mb-3">참가자 모바일 플로우</h3>
+        <p class="text-[var(--color-text-dim)] mb-6 max-w-2xl leading-relaxed">
+          QR 입장 → 로그인 → 매칭 상대 선택 → 매칭 종료 → 결과 확인까지 4단계 플로우로 단순화. 카운트다운이 끝나기 전까진 선택을 수정할 수 있고, 종료 시점에 자동으로 1·2·3지망이 서버에 확정 제출됩니다.
+        </p>
+        <div class="grid gap-4 grid-cols-2 md:grid-cols-4 mb-14">
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]">
+            <img src="/images/soohyun/mobile-login.png" alt="참가자 모바일 - 로그인" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)]">
+              <span class="text-[var(--color-accent)]">01</span> 전화번호 로그인
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]">
+            <img src="/images/soohyun/mobile-select.png" alt="참가자 모바일 - 1지망 선택" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)]">
+              <span class="text-[var(--color-accent)]">02</span> 매칭 선택 (카운트다운)
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]">
+            <img src="/images/soohyun/mobile-submit.png" alt="참가자 모바일 - 종료 시 자동 제출" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)]">
+              <span class="text-[var(--color-accent)]">03</span> 1·2·3지망 자동 제출
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]">
+            <img src="/images/soohyun/mobile-result.png" alt="참가자 모바일 - 매칭 결과" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)]">
+              <span class="text-[var(--color-accent)]">04</span> 결과 확인 + 설문
+            </figcaption>
+          </figure>
+        </div>
 
         <h3 class="heading-serif text-xl md:text-2xl mb-6 text-[var(--color-text-dim)]">그 외 구현 산출물</h3>
         <div class="grid gap-6 md:grid-cols-3 max-w-5xl mb-14">
