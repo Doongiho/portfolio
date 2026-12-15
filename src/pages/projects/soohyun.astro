@@ -322,6 +322,54 @@ const challenges = [
       </div>
     </section>
 
+    <!-- 05b Correctness & Fairness -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">05b · Correctness & Fairness</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-4">매칭이 맞게 돌아가는지 — 설계 포인트</h2>
+      <p class="text-[var(--color-text-dim)] max-w-3xl mb-10 leading-relaxed">
+        현장 이벤트는 사고 한 번이 "의혹" 으로 번지는 환경이라, <strong class="text-[var(--color-text)]">공정성 · 동시성 · 예외 복구</strong>를 코드 레벨에서 보장했습니다.
+      </p>
+
+      <div class="grid gap-5 md:grid-cols-2 max-w-5xl">
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">동시 제출 처리</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            카운트다운 종료 시 수십 건의 제출이 동시에 서버로 몰립니다. (참가자 ID + 회차) 조합의 unique 제약으로 <strong class="text-[var(--color-text)]">중복 제출 거부</strong>, 트랜잭션 안에서만 1·2·3지망 확정 insert — 부분 성공·중간 상태 없음.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">매칭 확정 규칙</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            <strong class="text-[var(--color-text)]">상호 1지망이 먼저 매칭</strong>, 다음으로 (내 1지망 → 상대 2지망), (내 2지망 → 상대 2지망) 순으로 내려감. 동일 우선순위가 겹치면 제출 timestamp 가 빠른 쪽이 우선. 규칙이 결정적(deterministic) 이라 같은 입력은 항상 같은 결과를 냅니다.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">카운트다운 경계</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            서버 시각을 기준으로 종료 판정. 종료 시각 <em>직전</em> 제출은 받고, <em>직후</em> 제출은 거부. 운영자의 "결과 발표" 버튼은 종료 판정이 완료된 경우에만 활성화 — 종료와 조작이 겹쳐도 데이터 상태는 단일.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">네트워크 · 새로고침 대응</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            참가자의 선택 진행 상태는 서버에서 조회 가능. 새로고침·앱 재진입 시 저장된 지망을 그대로 복원해, 데이터 유실로 인한 "내가 뭘 골랐더라" 혼란이 발생하지 않도록 함.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">운영자 복구 경로</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            현장에서 터지는 예외(참가자 교체·중도 이탈)에 대비해, 운영자 콘솔에서 참가자 상태를 수기로 보정할 수 있는 라우트를 분리. 모든 보정은 로그에 남아 사후 추적 가능.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">공정성 검증</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            매칭 결과는 운영자가 임의로 수정하지 못하도록 분리된 테이블에 기록. 발표 시점의 결과와 실제 저장된 결과가 일치하는지 사후 비교 가능한 구조 — <strong class="text-[var(--color-text)]">"수기 개입 지점 자체가 없음" 이 공정성의 근거</strong>입니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
     <!-- 06 Challenge -->
     <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
       <p class="section-label">06 · Challenge</p>
@@ -360,7 +408,7 @@ const challenges = [
             <li>— 참가자 모바일에서 직접 1·2·3지망 선택</li>
             <li>— 매칭 알고리즘이 종료 즉시 결과 산출</li>
             <li>— 대형 스크린에 결과 자동 발표</li>
-            <li>— 수기 개입 없음 → 공정성 의혹 원천 차단</li>
+            <li>— 선택·집계가 서버 로직으로 검증 → 수기 개입 지점 제거</li>
           </ul>
         </article>
       </div>
@@ -372,7 +420,7 @@ const challenges = [
         </article>
         <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">산출물</p>
-          <p class="text-[var(--color-text)] leading-relaxed text-sm">사내 운영 도구 7종 · 반응형 리뉴얼 · 메인 페이지 신규 구축까지 재직 기간 전체에 걸쳐 축적.</p>
+          <p class="text-[var(--color-text)] leading-relaxed text-sm">사내 운영 도구 다수 · 반응형 리뉴얼 · 메인 페이지 신규 구축까지 재직 기간 전체에 걸쳐 축적.</p>
         </article>
       </div>
 

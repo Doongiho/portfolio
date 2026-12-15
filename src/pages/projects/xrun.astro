@@ -16,7 +16,7 @@ const approach = [
   },
   {
     title: '서버도 유저 자산을 보지 못하게 한다',
-    detail: '지갑 키 생성은 디바이스에서, 보관은 격리 볼트 계정의 봉투 암호화로. 꺼낼 때 사용자 공개키로 재암호화해 전달 — 복호화는 유저 디바이스에서만.',
+    detail: '지갑 키 생성은 디바이스에서. 서버에는 봉투 암호화(DEK + KEK)된 암호문만 저장하고, 복호화 체인은 유저 디바이스 안에서만 구성됩니다. 상세 흐름은 Security Architecture 섹션 참조.',
   },
   {
     title: '네이티브 설정을 보호한다',
@@ -35,7 +35,7 @@ const implementation = [
   },
   {
     area: '보안',
-    detail: '격리 볼트 계정 · 봉투 암호화 + 공개키 재암호화 · Face ID / PIN 로컬 보호 결합',
+    detail: '격리 볼트 계정 · 봉투 암호화 (DEK/KEK 2단) · Face ID / PIN 로컬 보호 결합',
   },
   {
     area: '광고 SDK',
@@ -370,23 +370,34 @@ const challenges = [
       </div>
 
       <!-- Key Lifecycle -->
-      <h3 class="heading-serif text-2xl mb-4">② 키 생성 · 복구 플로우</h3>
-      <pre class="prose-custom mb-10"><code>[지갑 생성]
-디바이스에서 니모닉 생성 (BIP39)
-  ↓
-디바이스에서 개인키 유도 (BIP44)
-  ↓
-유저 암호 기반 봉투 암호화 (로컬)
-  ↓
-암호문 봉투만 서버로 전송 → 격리 볼트에 저장
-  ✓ 서버는 평문 키·시드를 한 번도 보지 않음
+      <h3 class="heading-serif text-2xl mb-4">② 키 생성 · 봉투 암호화 · 복구</h3>
+      <pre class="prose-custom mb-4"><code>[지갑 생성 — 디바이스에서만]
+1. 니모닉 생성 (BIP39, 디바이스 로컬 엔트로피)
+2. 개인키 유도 (BIP44, 디바이스에서 결정적 derivation)
+3. 봉투 암호화 (envelope encryption):
+   - DEK(Data Encryption Key) 를 로컬 생성
+   - 유저 암호 → KDF → KEK(Key Encryption Key) 유도
+   - 개인키 → DEK 로 암호화 (ciphertext)
+   - DEK → KEK 로 다시 암호화 (wrapped DEK)
+4. { ciphertext, wrappedDEK, salt, kdfParams } 봉투 생성
+5. 봉투만 서버로 업로드 → 격리 볼트에 저장
+   ✗ 서버는 유저 암호·KEK·DEK·개인키 어느 것도 못 봄
 
-[복구 / 로그인]
-서버 → 봉투(암호문) 반환
-  ↓
-디바이스에서 복호화 (유저 암호 + PIN/생체)
-  ↓
-디바이스 메모리 내에서만 복원 → 사용 후 소거</code></pre>
+[복구 / 로그인 — 디바이스에서만]
+1. 서버 → 봉투 반환 (ciphertext + wrappedDEK)
+2. 유저 암호 입력 → KEK 재유도
+3. KEK 로 wrappedDEK 복호화 → DEK 복원
+4. DEK 로 ciphertext 복호화 → 개인키 복원
+5. 로컬 메모리에서만 사용 → 세션 종료 시 즉시 소거</code></pre>
+      <p class="text-sm text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+        <strong class="text-[var(--color-text)]">봉투 암호화 모델</strong>을 쓰는 이유: 유저가 암호를 바꿔도 모든 데이터를 재암호화할 필요가 없고 (KEK 만 재유도해서 wrappedDEK 만 다시 쌈), 유출 시 복호화 체인 중 어느 것도 서버 단독으로는 열 수 없게 만들기 위해서입니다.
+      </p>
+      <div class="p-4 border border-[var(--color-border)] bg-[var(--color-bg)] max-w-3xl mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">격리 볼트 계정이란</p>
+        <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+          봉투들을 저장하는 저장소는 <strong class="text-[var(--color-text)]">서비스 운영 DB 와 분리된 별도 계정·환경</strong>에 둡니다. 서비스 운영 DB 가 유출되어도 봉투 저장소까지 동시에 깨지지 않도록 트러스트 경계를 하나 더 겹쳐둔 구조입니다. 봉투 자체가 암호문이기 때문에 설령 볼트까지 유출돼도 평문 키는 복원되지 않습니다.
+        </p>
+      </div>
 
       <!-- Tx Signing -->
       <h3 class="heading-serif text-2xl mb-4">③ 트랜잭션 서명 플로우</h3>
@@ -422,6 +433,97 @@ const challenges = [
           <p class="font-mono text-xs text-[var(--color-accent)] mb-1">리워드 지급 멱등성</p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">온체인 트랜잭션 확정 후에만 유저 상태 반영. 중복 지급·누락을 구조적으로 차단.</p>
         </div>
+      </div>
+
+      <!-- Payout Queue Detail -->
+      <h3 class="heading-serif text-2xl mb-4 mt-14">⑤ 지급 큐 — 중복 지급을 구조적으로 막는 방법</h3>
+      <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
+        <article>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Payout 상태 전이</p>
+          <pre class="prose-custom"><code>REQUESTED (멱등성 키 삽입 — unique)
+    ↓
+QUEUED  (큐 삽입, 중복 요청은 여기서 조기 거부)
+    ↓
+BROADCAST (서명된 tx 를 RPC 로 전송)
+    ↓  (RPC 수락)
+PENDING (tx hash 받음 → DB 에 unique 로 저장)
+    ↓  (블록 확정)
+CONFIRMED → 유저 상태 반영
+    또는
+FAILED → 재시도 (REQUESTED 로 롤백, 멱등성 키 그대로)</code></pre>
+        </article>
+        <article>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">중복 방지 3단</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-3 leading-relaxed list-none">
+            <li><strong class="text-[var(--color-text)]">1. 멱등성 키</strong> — (유저 ID + 보상 source + source 이벤트 ID) 조합의 unique 제약. 광고 콜백이 두 번 와도 insert 실패로 자동 거부.</li>
+            <li><strong class="text-[var(--color-text)]">2. tx hash unique</strong> — 브로드캐스트된 tx hash 를 DB 에 unique 로 저장. 같은 tx 가 두 번 CONFIRMED 처리되지 않음.</li>
+            <li><strong class="text-[var(--color-text)]">3. 확정 후 반영</strong> — CONFIRMED 전환 시점에만 유저 상태 반영. PENDING 단계에서 미리 카운트를 올리지 않아 블록 reorg·실패 시 되돌릴 게 없음.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="text-sm text-[var(--color-text-dim)] max-w-3xl mb-10 leading-relaxed">
+        재시도는 "원래 요청" 을 다시 돌리는 것이 아니라 <strong class="text-[var(--color-text)]">같은 멱등성 키로 상태만 되돌려서 재진입</strong>합니다. 그래서 몇 번을 재시도해도 결과는 "한 번 지급" 입니다.
+      </p>
+
+      <!-- CI Pattern Scan -->
+      <h3 class="heading-serif text-2xl mb-4">⑥ CI 레벨 보호 — 유출 패턴 선제 차단</h3>
+      <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+        코드 레벨의 사고를 아예 빌드 단계에서 거르기 위한 패턴 스캔을 CI 에 넣어 두었습니다. 사람이 실수로 커밋하더라도 pipeline 에서 멈춥니다.
+      </p>
+      <div class="grid gap-3 md:grid-cols-2 max-w-4xl">
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">차단 대상</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 leading-relaxed list-none">
+            <li>— 니모닉 (12/24 단어 BIP39 패턴)</li>
+            <li>— 개인키 hex (0x + 64 hex)</li>
+            <li>— 서드파티 API/SDK key 패턴</li>
+            <li>— CF Secret 변수 하드코딩</li>
+          </ul>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">무엇을 막는가</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 leading-relaxed list-none">
+            <li>— git 히스토리에 평문 키 영구 박제 사고</li>
+            <li>— APK 번들에 서드파티 시크릿 포함</li>
+            <li>— 디버그 로그에 민감 값 노출</li>
+            <li>— 복사붙여넣기 테스트 코드의 실수 커밋</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Self-custody FAQ -->
+      <h3 class="heading-serif text-2xl mb-4 mt-14">⑦ 자기수탁 FAQ — 면접 예상 질문</h3>
+      <div class="space-y-4 max-w-3xl">
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">개인키를 실제로 "누가" 복호화할 수 있나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            <strong class="text-[var(--color-text)]">오직 유저 디바이스만</strong>입니다. 복호화 체인 (KEK ← 유저 암호 → wrappedDEK → DEK → 개인키) 어느 지점도 서버가 가지지 않습니다. 서버가 보유한 것은 봉투(ciphertext + wrappedDEK + kdfParams)뿐이고, 이것만으로는 평문 키를 복원할 수 없습니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">서버가 유저 자산에 접근할 수 있는 길이 정말 없나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            트랜잭션 서명은 디바이스에서만 수행되므로, 서버가 유저 자산을 이동시킬 수 있는 유일한 방법은 KEK/DEK 체인을 뚫는 것입니다. 이 체인은 유저 암호와 디바이스에서만 조립되므로, 서버가 단독으로는 서명을 만들 수 없습니다. 서버는 raw tx 조립과 브로드캐스트만 중계합니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">기기 분실 시 지갑은 어떻게 복구하나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            유저는 생성 시 안내받은 <strong class="text-[var(--color-text)]">니모닉 (BIP39)</strong> 을 별도 저장해야 합니다. 신기기에서 로그인 후 봉투를 다시 받아 유저 암호로 복호화하거나, 봉투 복구가 불가한 상황에서는 니모닉으로 지갑을 재생성합니다. 서버는 니모닉도, 유저 암호도 저장하지 않으므로 어느 경로도 "서버가 되찾아 주는" 방식은 아닙니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">격리 볼트 계정의 권한은 누가 가지나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            서비스 운영 DB 와 분리된 별도 계정·환경에서 운영됩니다. 서비스 운영자가 평문 키를 보려면 볼트 계정 접근 + KEK 체인 뚫기가 동시에 필요한 구조이며, 볼트 자체가 암호문이기 때문에 서비스 운영자 측 접근만으로는 자산 탈취로 이어지지 않습니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">광고 리워드 콜백을 위변조해서 중복 지급받을 수 있나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            외부 광고 네트워크의 콜백은 서명 검증을 거쳐 게이트웨이에서 받고, 동일 (유저 ID + source + event ID) 조합은 멱등성 키 unique 제약으로 2회차 이상 insert 가 실패합니다. 서명이 통과해도 지급 상태 기계에서 중복 요청으로 걸러지는 2중 방어입니다.
+          </p>
+        </details>
       </div>
     </section>
 

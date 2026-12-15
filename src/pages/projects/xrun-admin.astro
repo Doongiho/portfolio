@@ -130,9 +130,57 @@ const workAreas = [
       </div>
     </section>
 
-    <!-- 05 Result -->
+    <!-- 05 Safety & Audit -->
     <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
-      <p class="section-label">05 · Result</p>
+      <p class="section-label">05 · Safety & Audit</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-4">운영자 실수가 자산 사고로 번지지 않게</h2>
+      <p class="text-[var(--color-text-dim)] max-w-3xl mb-10 leading-relaxed">
+        실제 토큰이 움직이는 서비스의 어드민이기 때문에, "운영자가 할 수 있는 것" 만큼 <strong class="text-[var(--color-text)]">"운영자가 실수했을 때 시스템이 어떻게 막는가"</strong> 를 중요하게 설계했습니다.
+      </p>
+
+      <div class="grid gap-5 md:grid-cols-2 max-w-5xl">
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">① 권한 분리</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            운영자 역할별 접근 범위를 코드 레벨에서 구분. 조회 전용 역할 · 운영 역할 · 민감 액션 가능 역할을 분리해, 조회만 필요한 담당자가 지급·캠페인 설정 등 민감 액션 라우트에 아예 접근할 수 없게 설계.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">② 감사 로그</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            운영자가 수행한 모든 쓰기 작업 (지급 보정 · 상태 변경 · 캠페인 설정 변경) 은 수행자·시각·요청 바디·결과를 함께 로그로 남겨, 사후 추적과 사고 대응에 바로 활용 가능.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">③ 멱등성</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            지급·재시도 요청은 요청 ID 기반 멱등성으로 처리. 중복 클릭·네트워크 재시도·브라우저 새로고침이 발생해도 같은 요청 ID 는 한 번만 실행됨. 백엔드에서도 동일 멱등성 키 unique 제약으로 2중 방어.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">④ 위험 작업 확인 절차</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            리워드 지급 보정 등 자산 변동이 있는 액션은 모달에서 대상·금액·사유를 다시 보여주고 명시적 확인을 받은 후에만 실행. 실수 클릭이 즉시 반영되는 일이 없도록 설계.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">⑤ 롤백 경로</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            잘못 수행된 지급은 "역방향 보정" 요청으로 처리하며, 원본 요청과 연결된 감사 로그가 남아 추적이 가능. 되돌릴 수 없는 액션은 UI 에서 사전 경고.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">⑥ 서비스 API 와의 경계</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            어드민이 쓰는 백엔드 라우트는 유저 앱 라우트와 완전히 분리된 네임스페이스. 운영자 토큰과 유저 토큰의 신뢰 레벨이 섞이지 않게 하고, 유저 앱 쪽에는 어드민 전용 로직이 공개되지 않도록 보호.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 Result -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">06 · Result</p>
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">현재 상태</h2>
       <div class="prose-custom max-w-3xl text-lg">
         <p>

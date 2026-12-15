@@ -282,7 +282,8 @@ const challenges = [
    → 통화 세션과 겹치지 않는 라우트로 격리
 3. 세션 생명주기 통합 핸들러 도입
    → '통화 시작/종료' 가 유일한 전이 트리거
-4. ✅ iOS · Android 모두 정상
+4. ✅ iOS 통화 재생 라우트 정상 복구
+   → 재현 테스트에서 수화부 라우팅 100% 유지
    (PR #2123 · #2126)</code></pre>
           </article>
         </div>
@@ -312,7 +313,7 @@ const challenges = [
 - 통화 ID 기반 포트 라우팅
 - 실패 시 '다른 포트로' 재시도 라우트 분리
 - 사전 pre-fetch 로 첫 문장 지연 상쇄
-→ 피크 시간대 체감 지연 체감상 하락</code></pre>
+→ 피크 시간대 립싱크 체감 지연 감소</code></pre>
           </article>
         </div>
         <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl mb-14">
