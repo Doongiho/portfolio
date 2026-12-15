@@ -58,7 +58,9 @@ const challenges = [
   },
   {
     title: '셀카 한 장에서 안정적으로 페르소나 얼굴을 만들어내기 (얼굴 인식)',
-    detail: '유저가 업로드하는 사진은 조명·각도·화질이 제각각이라, 얼굴 랜드마크를 정확히 잡지 못하면 통화 영상 자체가 깨졌습니다. 얼굴 인식 모델로 랜드마크를 검출하고, 촬영 가이드 오버레이·재촬영 유도 플로우를 조합해 "어떻게 찍어야 성공하는지" 등록 과정에서 유저가 바로 알 수 있게 만들었습니다. 결과적으로 등록 실패로 되돌아오는 유저 비율을 낮추고, 다음 단계(클론 생성)로 넘어가는 성공률을 안정화했습니다.',
+    detail: '유저가 업로드하는 사진은 조명·각도·화질이 제각각이라, 얼굴 랜드마크를 정확히 잡지 못하면 통화 영상 자체가 깨졌습니다. 얼굴 인식 모델로 랜드마크를 검출하고, <strong>정면·좌·우·위·아래 각도를 유저가 따라오게 하는 가이드 오버레이</strong>와 재촬영 유도 플로우를 조합해 "어떻게 찍어야 성공하는지" 등록 과정에서 유저가 바로 알 수 있게 만들었습니다. 촬영한 사진은 서버에 저장하지 않고 얼굴 벡터만 보관해, 프라이버시도 설계 단계에서 함께 고려했습니다.',
+    image: '/images/afterlife/face-registration.jpg',
+    imageCaption: '얼굴 등록 플로우 — 각도별 캡처 진행도 · "왼쪽" 방향 지시 · 사진 미저장 안내',
   },
   {
     title: 'AI 페르소나 답장 속도 — 사람 대화 리듬에 맞추기',
@@ -343,12 +345,29 @@ STT 모드 재설계
     <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
       <p class="section-label">06 · Challenge</p>
       <h2 class="heading-serif text-3xl md:text-4xl mb-10">개발 중 어려웠던 점</h2>
-      <div class="space-y-4 max-w-3xl">
+      <div class="space-y-4 max-w-4xl">
         {challenges.map((c) => (
-          <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
-            <h3 class="font-semibold text-[var(--color-text)] mb-2">{c.title}</h3>
-            <p class="text-[var(--color-text-dim)] leading-relaxed">{c.detail}</p>
-          </article>
+          c.image ? (
+            <article class="grid gap-6 md:grid-cols-[1fr_200px] p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
+              <div>
+                <h3 class="font-semibold text-[var(--color-text)] mb-2">{c.title}</h3>
+                <p class="text-[var(--color-text-dim)] leading-relaxed" set:html={c.detail}></p>
+              </div>
+              <figure class="mx-auto w-40 md:w-full">
+                <div class="relative aspect-[9/19.5] overflow-hidden border border-[var(--color-border-strong)] bg-black">
+                  <img src={c.image} alt={c.title} loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <figcaption class="mt-2 font-mono text-[10px] text-[var(--color-text-faint)] leading-relaxed">
+                  {c.imageCaption}
+                </figcaption>
+              </figure>
+            </article>
+          ) : (
+            <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl">
+              <h3 class="font-semibold text-[var(--color-text)] mb-2">{c.title}</h3>
+              <p class="text-[var(--color-text-dim)] leading-relaxed" set:html={c.detail}></p>
+            </article>
+          )
         ))}
       </div>
     </section>
