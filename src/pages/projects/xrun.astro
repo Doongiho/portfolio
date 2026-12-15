@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 
 const facts = [
-  { label: '기간', value: '2025.11 — 현재' },
+  { label: '기간', value: '2025.10 — 현재' },
   { label: '소속', value: '라이프굿' },
   { label: '역할', value: 'Full-stack (RN · 서버 · 인프라)' },
   { label: '플랫폼', value: 'iOS · Android' },
@@ -328,6 +328,99 @@ const challenges = [
               </figcaption>
             </figure>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 05b Security Architecture Deep Dive -->
+    <section class="container-wide py-16 md:py-20 border-t border-[var(--color-border)]">
+      <p class="section-label">05b · Security Architecture</p>
+      <h2 class="heading-serif text-3xl md:text-4xl mb-4">자기수탁 지갑 — 신뢰 경계와 키 흐름</h2>
+      <p class="text-[var(--color-text-dim)] max-w-3xl mb-12 leading-relaxed">
+        "서버가 유저 자산을 보지 못한다" 는 원칙을 플로우 단위로 어떻게 지켰는지 핵심 포인트만 정리했습니다. 실제 코드·키 관리 파라미터는 공개하지 않습니다.
+      </p>
+
+      <!-- Trust Boundary -->
+      <h3 class="heading-serif text-2xl mb-4">① Trust Boundary — 누가 무엇을 보는가</h3>
+      <div class="grid gap-4 md:grid-cols-3 mb-12">
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">모바일 디바이스</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 leading-relaxed list-none">
+            <li>— 개인키 · 시드 (생성 · 서명 · 폐기)</li>
+            <li>— PIN · 생체 인증 로컬 보호</li>
+            <li>— 로컬 복호화된 평문</li>
+          </ul>
+        </article>
+        <article class="p-5 border border-[var(--color-accent)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">게이트웨이 (Workers)</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 leading-relaxed list-none">
+            <li>— 서비스 시크릿 (API·SDK·브로드캐스트 키)</li>
+            <li>— 봉투 (암호문) 만 중계</li>
+            <li>— <strong class="text-[var(--color-text)]">평문 키는 절대 보지 못함</strong></li>
+          </ul>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">격리 볼트 계정</p>
+          <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 leading-relaxed list-none">
+            <li>— 봉투 암호화된 지갑 데이터 저장</li>
+            <li>— 소유자 ≠ 서비스 운영자 계정</li>
+            <li>— 서비스 DB 유출 시에도 평문 지갑 노출 X</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Key Lifecycle -->
+      <h3 class="heading-serif text-2xl mb-4">② 키 생성 · 복구 플로우</h3>
+      <pre class="prose-custom mb-10"><code>[지갑 생성]
+디바이스에서 니모닉 생성 (BIP39)
+  ↓
+디바이스에서 개인키 유도 (BIP44)
+  ↓
+유저 암호 기반 봉투 암호화 (로컬)
+  ↓
+암호문 봉투만 서버로 전송 → 격리 볼트에 저장
+  ✓ 서버는 평문 키·시드를 한 번도 보지 않음
+
+[복구 / 로그인]
+서버 → 봉투(암호문) 반환
+  ↓
+디바이스에서 복호화 (유저 암호 + PIN/생체)
+  ↓
+디바이스 메모리 내에서만 복원 → 사용 후 소거</code></pre>
+
+      <!-- Tx Signing -->
+      <h3 class="heading-serif text-2xl mb-4">③ 트랜잭션 서명 플로우</h3>
+      <pre class="prose-custom mb-10"><code>1. 유저 액션 (전송 / 교환 / 리워드 수령)
+2. 앱 → 게이트웨이: "raw tx 조립 요청"
+   (수신자 · 토큰 · 금액 등 공개 파라미터만)
+3. 게이트웨이 → RPC: nonce · gas · chain 파라미터 조회
+4. 게이트웨이 → 앱: 서명 전 raw tx 반환
+5. 디바이스에서 ethers.js 로 로컬 서명
+6. 앱 → 게이트웨이: 서명된 tx 전송
+7. 게이트웨이 → RPC 브로드캐스트
+8. 결과 반영 (트랜잭션 성공 확정 후에만 유저 상태 업데이트)</code></pre>
+      <p class="text-sm text-[var(--color-text-dim)] max-w-3xl mb-12 leading-relaxed">
+        <strong class="text-[var(--color-text)]">서명은 디바이스에서만.</strong> 게이트웨이는 조립·검증·브로드캐스트만 수행하며, 서명 시점의 개인키 접근 권한을 구조적으로 가질 수 없습니다.
+      </p>
+
+      <!-- Defense in Depth -->
+      <h3 class="heading-serif text-2xl mb-4">④ Defense in Depth — 추가 방어 레이어</h3>
+      <div class="grid gap-3 md:grid-cols-2 max-w-4xl">
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">앱 번들 분석 대비</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">APK 역공학으로 추출 가능한 값에는 민감 시크릿을 두지 않음. 모든 서드파티 호출은 게이트웨이 경유.</p>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">로컬 2차 인증</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">서명 시점마다 PIN 또는 생체 인증을 요구 — 디바이스 탈취 시에도 즉시 서명 불가.</p>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">백업 전 민감 액션 제한</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">지갑 백업 완료 전에는 외부 전송 등 자산 유출 액션에 접근 제한 — 복구 불가 상태의 실수 방지.</p>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs text-[var(--color-accent)] mb-1">리워드 지급 멱등성</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">온체인 트랜잭션 확정 후에만 유저 상태 반영. 중복 지급·누락을 구조적으로 차단.</p>
         </div>
       </div>
     </section>

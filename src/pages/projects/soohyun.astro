@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 
 const facts = [
-  { label: '기간', value: '2024.08 — 2025.11' },
+  { label: '기간', value: '2024.08 — 2025.10' },
   { label: '소속', value: '노블레스 수현' },
   { label: '팀', value: '프론트엔드 개발팀' },
   { label: '규모', value: '대규모 오프라인 매칭 이벤트' },
@@ -341,22 +341,38 @@ const challenges = [
       <p class="section-label">07 · Result</p>
       <h2 class="heading-serif text-3xl md:text-4xl mb-10">개선 결과 및 성과</h2>
 
+      <!-- Before / After operations comparison -->
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-10">
+        <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 수기 운영</p>
+          <ul class="text-[var(--color-text-dim)] text-sm space-y-2 leading-relaxed list-none">
+            <li>— 참가자 입장 체크 · 호명 수기 진행</li>
+            <li>— 종이·엑셀에 상대 선택 기록</li>
+            <li>— 운영자가 손으로 매칭 결과 집계</li>
+            <li>— 결과 발표까지 수십 분 대기</li>
+            <li>— 집계 과정의 공정성 의혹 상시 발생</li>
+          </ul>
+        </article>
+        <article class="p-6 border-2 border-[var(--color-accent)] bg-[var(--color-surface)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">After — 실시간 자동화</p>
+          <ul class="text-[var(--color-text)] text-sm space-y-2 leading-relaxed list-none">
+            <li>— QR 입장 → 서버가 참가자 상태 자동 관리</li>
+            <li>— 참가자 모바일에서 직접 1·2·3지망 선택</li>
+            <li>— 매칭 알고리즘이 종료 즉시 결과 산출</li>
+            <li>— 대형 스크린에 결과 자동 발표</li>
+            <li>— 수기 개입 없음 → 공정성 의혹 원천 차단</li>
+          </ul>
+        </article>
+      </div>
+
       <div class="grid gap-6 md:grid-cols-2 max-w-4xl mb-12">
-        <article class="p-8 border-2 border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">운영 방식</p>
-          <p class="heading-serif text-3xl">수기 처리 →<br/>자동화</p>
-        </article>
-        <article class="p-8 border-2 border-[var(--color-text)]">
+        <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">재사용성</p>
-          <p class="heading-serif text-3xl">반복 이벤트<br/>그대로 적용</p>
+          <p class="text-[var(--color-text)] leading-relaxed text-sm">동일 코드로 반복 이벤트에 그대로 재투입. 회차별 커스터마이즈가 필요한 부분은 데이터 레이어로 분리.</p>
         </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">참가자 신뢰</p>
-          <p class="text-[var(--color-text)] leading-relaxed">중복 선택 유효성 자동 검증 · 공정한 결과 발표로 참가자 상호 신뢰도 향상</p>
-        </article>
-        <article class="p-8 border border-[var(--color-border)] bg-[var(--color-surface)]">
+        <article class="p-6 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">산출물</p>
-          <p class="text-[var(--color-text)] leading-relaxed">사내 운영 도구 7종 · 반응형 리뉴얼 · 메인 페이지 신규 구축</p>
+          <p class="text-[var(--color-text)] leading-relaxed text-sm">사내 운영 도구 7종 · 반응형 리뉴얼 · 메인 페이지 신규 구축까지 재직 기간 전체에 걸쳐 축적.</p>
         </article>
       </div>
 

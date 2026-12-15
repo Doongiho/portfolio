@@ -255,35 +255,93 @@ const challenges = [
 │  (외부 모델 연동)     │    │  (운영 · 모니터)   │
 └─────────────────────┘    └──────────────────┘</code></pre>
 
-        <!-- iOS Audio Fix - Before/After -->
-        <h3 class="heading-serif text-2xl md:text-3xl mb-6 mt-14">iOS 오디오 세션 — <em>Before / After</em></h3>
+        <!-- Incident 01: iOS Audio Session -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3 mt-14">실제 장애 ① — iOS 통화 클론 음성 안 들림</h3>
+        <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+          신규 배포 직후 <strong class="text-[var(--color-text)]">iOS 유저만 상대 목소리가 재생되지 않는 재현 이슈</strong>가 접수됐습니다. Android 는 정상. 통화 코어는 공유 모듈이라 "같은 코드인데 플랫폼만 다른" 전형적 장애.
+        </p>
 
-        <div class="grid gap-6 md:grid-cols-2">
+        <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 통화 음성 안 들림</p>
-            <pre class="prose-custom"><code>통화 시작
-   ↓
-expo-audio 세션 초기화
-   ↓
-STT measurement 모드 활성화
-   ↓
-두 설정이 충돌 →
-   세션 재구성
-   ↓
-❌ 상대 목소리 안 들림</code></pre>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
+            <pre class="prose-custom"><code>1. 통화 진입 시 expo-audio 가
+   자체 오디오 세션을 '비활성' 로 리셋
+2. 동시에 STT(음성 인식)가
+   measurement 모드로 세션 재구성
+3. 두 설정이 iOS AVAudioSession 레벨에서
+   상호 덮어쓰기 → 재생 라우트 유실
+4. ❌ 수화부(ear speaker)로 오디오 라우팅 실패
+   → 유저 입장에선 "무음 통화"</code></pre>
           </article>
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 세션 보호 설계</p>
-            <pre class="prose-custom"><code>통화 시작
-   ↓
-expo-audio 세션 유지 설정
-  (keepAudioSessionActive)
-   ↓
-STT 모드 재설계
-  (measurement 분리)
-   ↓
-✅ 상대 목소리 정상
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
+            <pre class="prose-custom"><code>1. expo-audio 세션 유지 플래그 추가
+   (keepAudioSessionActive: true)
+   → 통화 중 세션 비활성화 차단
+2. STT 측 측정 모드 분리
+   → 통화 세션과 겹치지 않는 라우트로 격리
+3. 세션 생명주기 통합 핸들러 도입
+   → '통화 시작/종료' 가 유일한 전이 트리거
+4. ✅ iOS · Android 모두 정상
    (PR #2123 · #2126)</code></pre>
+          </article>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl mb-14">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">배운 것</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            네이티브 오디오 세션은 "누가 마지막에 썼는가" 가 전부입니다. 상위 레이어에서 각자 세션을 건드리면 반드시 사고가 납니다. 이 사건 이후 <strong class="text-[var(--color-text)]">세션 전이는 단일 핸들러에서만 일어나도록 코드 리뷰 체크리스트</strong>에 추가했습니다.
+          </p>
+        </div>
+
+        <!-- Incident 02: Render queue latency -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ② — 동시 통화 몰릴 때 립싱크 렌더 지연</h3>
+        <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+          낮 시간대 동시 통화량이 늘자 <strong class="text-[var(--color-text)]">립싱크 영상이 2–3초 뒤늦게 재생되는 현상</strong>이 반복 접수됐습니다. GPU 렌더 서버 한 포트에 요청이 몰리면서 큐가 누적된 게 원인.
+        </p>
+        <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
+            <pre class="prose-custom"><code>- GPU 렌더 포트 1개로 모든 통화 처리
+- 피크 시 큐 깊이 ↑ → 뒷 요청 대기 누적
+- 재시도 로직이 같은 포트에 재진입
+  → 큐를 더 밀어붙임 (악순환)</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
+            <pre class="prose-custom"><code>- 렌더 서버 포트 분산 (:8650 / :8750)
+- 통화 ID 기반 포트 라우팅
+- 실패 시 '다른 포트로' 재시도 라우트 분리
+- 사전 pre-fetch 로 첫 문장 지연 상쇄
+→ 피크 시간대 체감 지연 체감상 하락</code></pre>
+          </article>
+        </div>
+        <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl mb-14">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">배운 것</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            재시도는 "원인을 피하는 방향" 으로 라우팅되어야 합니다. 동일 자원에 재진입하는 재시도는 큐를 더 밀 뿐이라, 재시도 경로 자체를 설계 대상으로 끌어올렸습니다.
+          </p>
+        </div>
+
+        <!-- Incident 03: Streaming TTS -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ③ — AI 답장이 "한참 뒤에" 들리는 문제</h3>
+        <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+          LLM 응답 생성 → TTS 합성 → 립싱크 렌더가 순차로 쌓이면서 체감 지연이 통화 몰입을 깨는 수준이었습니다.
+        </p>
+        <div class="grid gap-6 md:grid-cols-[1fr_1fr]">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
+            <pre class="prose-custom"><code>- LLM 응답 완료 대기 (수 초)
+- 응답 전체를 TTS 로 합성 (수 초)
+- 영상 렌더까지 대기
+→ 사람 대화 리듬 이탈</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
+            <pre class="prose-custom"><code>- LLM 첫 토큰부터 TTS 스트리밍 시작
+  (chunked streaming)
+- 자주 쓰는 문장은 pre-fetch 캐시
+- 재생 큐와 합성 큐 분리
+→ 첫 음성 "시작 지연" 체감상 하락</code></pre>
           </article>
         </div>
 

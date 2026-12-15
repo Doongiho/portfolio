@@ -18,7 +18,7 @@ const values = [
 
 const careerSummary = [
   {
-    period: '2025.11 — 현재',
+    period: '2025.10 — 현재',
     role: 'Full-stack Developer',
     company: '라이프굿',
     headline: '실서비스의 기획부터 개발·배포·운영까지 전 과정',
@@ -31,7 +31,7 @@ const careerSummary = [
     ],
   },
   {
-    period: '2024.08 — 2025.11',
+    period: '2024.08 — 2025.10',
     role: 'Frontend Developer',
     company: '노블레스 수현',
     headline: 'PHP · JavaScript 기반 서비스 및 사내 운영 도구 개발',
@@ -47,23 +47,23 @@ const careerSummary = [
 const projects = [
   {
     slug: 'xrun',
-    period: '2025.11 — 현재',
+    period: '2025.10 — 현재',
     periodNote: '라이프굿 입사 후 주력',
     title: 'XRUN',
     tagline: '자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점',
     summary1: '유저의 개인키를 서버가 절대 보관하지 않는 자기수탁 지갑 앱입니다.',
-    summary2: '온체인 서명 플로우와 서드파티 시크릿 격리 게이트웨이, 광고 SDK 5종의 네이티브 브릿지를 1인으로 설계·구현했습니다.',
+    summary2: '온체인 서명 플로우 · 서드파티 시크릿 격리 게이트웨이 · 광고 SDK 5종 네이티브 브릿지를 설계·구현했고, 모바일·백엔드·CI 전 레이어의 유지보수를 담당합니다.',
     stack: ['React Native', 'TypeScript', 'Polygon', 'Cloudflare Workers'],
     impact: '클라이언트에서 서드파티 시크릿 노출 제거 — 서버 경유 서명 구조로 재설계. iOS · Android · 7개 언어 동시 라이브 운영 중.',
   },
   {
     slug: 'xrun-admin',
-    period: '2025.11 — 현재',
+    period: '2025.10 — 현재',
     periodNote: 'XRUN 운영 콘솔 신규 구축',
     title: 'XRUN 어드민',
     tagline: '유저 · 리워드 · 광고 캠페인 · 트랜잭션 운영 콘솔',
     summary1: 'XRUN 서비스의 운영 전반을 담당하는 전용 어드민 콘솔을 신규 구축한 프로젝트입니다.',
-    summary2: '유저 세그먼트 관리 · 리워드 지급 모니터링 · 광고 캠페인 운영 · 트랜잭션 추적까지 하나의 콘솔에서 처리할 수 있도록 설계해, 운영자가 엔지니어 없이 서비스 상태를 상시 확인·조작하게 만들었습니다.',
+    summary2: '유저 세그먼트 관리 · 리워드 지급 모니터링 · 광고 캠페인 운영 · 트랜잭션 추적까지 하나의 콘솔에 녹였고, 기획부터 구현까지 1인으로 전담했습니다.',
     stack: ['React', 'TypeScript', 'Cloudflare Pages', 'Cloudflare Workers'],
     impact: '운영자가 유저·리워드·캠페인 상태를 코드 배포 없이 실시간 조회·조작 — 엔지니어 수기 개입 공정 축소.',
   },
@@ -76,11 +76,11 @@ const projects = [
     summary1: '실제 인물의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화를 제공하는 모바일 서비스입니다.',
     summary2: '모바일 앱부터 Hono API · Cloudflare D1 어드민까지 모노레포 전 영역을 담당하며, 외부 립싱크 모델을 서비스 파이프라인으로 안정화했습니다.',
     stack: ['React Native', 'TypeScript', 'Hono', 'Cloudflare D1'],
-    impact: 'iOS 통화 오디오 세션 이슈 재발 방지 플로우 구축. 운영자가 직접 클론 음성·대사를 교정하는 TTS 편집기 도입으로 엔지니어 개입 공정 축소.',
+    impact: 'iOS 통화 무음 장애 → 오디오 세션 단일 핸들러로 재설계해 재발 차단. 피크 시 립싱크 지연은 GPU 포트 분산 + 재시도 경로 분리로 해소.',
   },
   {
     slug: 'soohyun',
-    period: '2024.08 — 2025.11',
+    period: '2024.08 — 2025.10',
     periodNote: '노블레스 수현 재직 기간 전체',
     title: '노블레스 수현 — 매칭 시스템',
     tagline: '대규모 오프라인 파티 실시간 매칭 시스템',
@@ -91,7 +91,7 @@ const projects = [
   },
   {
     slug: 'noblesse-homepage',
-    period: '2024.08 — 2025.11',
+    period: '2024.08 — 2025.10',
     periodNote: '디자인 에이전시 협업',
     title: '노블레스 수현 — 메인 홈페이지',
     tagline: '프리미엄 매칭 에이전시 공식 랜딩 · 에이전시 협업',
@@ -121,18 +121,17 @@ const skillsTiers = [
       { name: 'Cloudflare D1 / KV', context: 'Afterlife 유저 · 클론 상태 저장, 마이그레이션 운영' },
       { name: 'Polygon · ethers.js', context: 'XRUN 자기수탁 지갑 — 서명 · 전송 플로우 구현' },
       { name: 'Expo · EAS Build', context: 'XRUN · Afterlife 모든 앱 빌드 및 OTA 파이프라인' },
+      { name: 'Vite', context: 'XRUN 어드민 · Afterlife 어드민 빌드 환경' },
       { name: 'GitHub Actions · Wrangler', context: 'preview / production 이원화 CI 구축' },
       { name: 'PHP · MySQL', context: '노블레스 수현 매칭 시스템 프론트·백엔드 전반' },
     ],
   },
   {
     level: 'Familiar',
-    description: '기본 이해 · 필요 시 수정 및 통합 가능',
+    description: '실무에서 수정·통합·브리지 작성 가능한 수준',
     items: [
-      { name: 'Kotlin · Swift', context: '광고 SDK 5종 네이티브 모듈 브리지 작성 수준' },
-      { name: 'Java', context: '학습 및 소규모 과제 경험' },
-      { name: 'Python', context: '학습 및 소규모 과제 경험' },
-      { name: 'Vite', context: 'Afterlife 어드민 빌드 환경 구성' },
+      { name: 'Kotlin · Swift', context: '광고 SDK 5종 네이티브 모듈 브리지 작성' },
+      { name: 'Solidity 개념', context: '스마트 컨트랙트 서명·검증 플로우 설계 시 레퍼런스' },
     ],
   },
 ];
@@ -256,7 +255,7 @@ const skillsTiers = [
       <div class="mt-10 p-6 border border-[var(--color-border)] bg-[var(--color-bg)] max-w-3xl">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-2">Growth Note</p>
         <p class="text-[var(--color-text)] leading-relaxed">
-          프론트엔드 개발자로 시작해 현재는 <strong>모바일 · 백엔드 · 인프라</strong> 를 포함한 풀스택 범위로 역량이 확장됐습니다. <em class="heading-serif">"UI 를 만드는 사람"</em> 에서 <em class="heading-serif">"서비스 전체를 책임지는 사람"</em> 으로.
+          프론트엔드로 시작해 노블레스 수현에서는 <strong>PHP · MySQL</strong> 로 서비스·운영 도구 백엔드까지 함께 다뤘고, 라이프굿에서는 그 영역을 <strong>모바일 · 분산 백엔드 · 인프라</strong>로 이어오고 있습니다. <em class="heading-serif">"UI 를 만드는 사람"</em> 에서 <em class="heading-serif">"서비스 전체를 책임지는 사람"</em> 으로 점차 확장되는 중입니다.
         </p>
       </div>
     </div>
@@ -371,10 +370,10 @@ const skillsTiers = [
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">GitHub</p>
           <p class="text-[var(--color-text)] group-hover:text-[var(--color-accent)]">@Doongiho</p>
         </a>
-        <a href="tel:+821085072944" class="group border border-[var(--color-border)] p-6 hover:border-[var(--color-text)]">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Phone</p>
-          <p class="text-[var(--color-text)] group-hover:text-[var(--color-accent)]">010-8507-2944</p>
-        </a>
+        <div class="border border-[var(--color-border)] p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Phone · Resume</p>
+          <p class="text-[var(--color-text-dim)] text-sm leading-relaxed">면접 · 검토 단계에서 이메일로 요청해 주세요.</p>
+        </div>
       </div>
     </div>
   </section>
