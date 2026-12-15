@@ -111,31 +111,52 @@ const skillsTiers = [
 
 <Layout title="서지호 · Jiho Seo — Full-stack Developer">
   <!-- Hero -->
-  <section class="container-wide pt-20 pb-24 md:pt-32 md:pb-32">
+  <section class="container-wide pt-16 pb-24 md:pt-24 md:pb-32">
     <p class="section-label">portfolio · 2026</p>
 
-    <h1 class="heading-serif text-5xl md:text-7xl leading-[1.05] mb-10 text-[var(--color-text)]">
-      Hello, I'm <em class="text-[var(--color-accent)]">Jiho.</em>
-      <br />
-      <span class="text-[var(--color-text-dim)]">문제를 해결하고</span>
-      <br />
-      <span class="text-[var(--color-text-dim)]">서비스를 완성하는 개발자입니다.</span>
-    </h1>
+    <div class="grid gap-10 md:gap-16 md:grid-cols-[1fr_280px] md:items-start">
+      <div>
+        <h1 class="heading-serif text-5xl md:text-7xl leading-[1.05] mb-10 text-[var(--color-text)]">
+          Hello, I'm <em class="text-[var(--color-accent)]">Jiho.</em>
+          <br />
+          <span class="text-[var(--color-text-dim)]">문제를 해결하고</span>
+          <br />
+          <span class="text-[var(--color-text-dim)]">서비스를 완성하는 개발자입니다.</span>
+        </h1>
 
-    <p class="max-w-2xl text-lg md:text-xl leading-relaxed text-[var(--color-text-dim)] mb-10">
-      스타트업에서 <strong class="text-[var(--color-text)]">기획부터 개발·운영까지 전 과정</strong>을 주도해 왔습니다.
-      자기수탁 지갑·리워드 서비스 <strong class="text-[var(--color-text)]">XRUN</strong> 과 AI 추모 통화 서비스 <strong class="text-[var(--color-text)]">Afterlife</strong> 두 실서비스를
-      React Native 앱부터 Cloudflare Workers 운영까지 전반에서 담당합니다.
-    </p>
+        <p class="max-w-2xl text-lg md:text-xl leading-relaxed text-[var(--color-text-dim)] mb-10">
+          스타트업에서 <strong class="text-[var(--color-text)]">기획부터 개발·운영까지 전 과정</strong>을 주도해 왔습니다.
+          자기수탁 지갑·리워드 서비스 <strong class="text-[var(--color-text)]">XRUN</strong> 과 AI 추모 통화 서비스 <strong class="text-[var(--color-text)]">Afterlife</strong> 두 실서비스를
+          React Native 앱부터 Cloudflare Workers 운영까지 전반에서 담당합니다.
+        </p>
 
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm">
-      <a href="mailto:happyluck0426@gmail.com" class="text-[var(--color-text)] hover:text-[var(--color-accent)] underline underline-offset-4 decoration-[var(--color-border)]">
-        happyluck0426@gmail.com
-      </a>
-      <a href="https://github.com/Doongiho" target="_blank" rel="noopener" class="text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
-        github.com/Doongiho
-      </a>
-      <span class="text-[var(--color-text-dim)]">010-8507-2944</span>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm">
+          <a href="mailto:happyluck0426@gmail.com" class="text-[var(--color-text)] hover:text-[var(--color-accent)] underline underline-offset-4 decoration-[var(--color-border)]">
+            happyluck0426@gmail.com
+          </a>
+          <a href="https://github.com/Doongiho" target="_blank" rel="noopener" class="text-[var(--color-text-dim)] hover:text-[var(--color-text)]">
+            github.com/Doongiho
+          </a>
+          <span class="text-[var(--color-text-dim)]">010-8507-2944</span>
+        </div>
+      </div>
+
+      <figure class="order-first md:order-last md:sticky md:top-24">
+        <div class="relative w-40 md:w-full max-w-[280px] aspect-[3/4] overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <img
+            src="/images/profile/jiho.jpg"
+            alt="서지호 · Jiho Seo"
+            width="560"
+            height="746"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-3 font-mono text-xs text-[var(--color-text-faint)] hidden md:block">
+          서지호 · Jiho Seo
+        </figcaption>
+      </figure>
     </div>
   </section>
 
