@@ -53,25 +53,21 @@ const implementation = [
 
 const challenges = [
   {
-    title: 'iOS 통화 상대 목소리 안 들림',
-    detail: 'expo-audio가 통화 세션을 끊고, 동시에 STT가 measurement 모드로 충돌하던 복합 문제. 두 지점을 동시에 잡는 재설계 후 PR #2123 · #2126로 복구.',
+    title: '짧은 녹음 샘플만으로 사용자 목소리로 말하게 하기 (음성 클로닝)',
+    detail: '유저가 올린 짧은 녹음으로도 AI 페르소나가 자연스럽게 말하게 만드는 것이 가장 어려운 영역이었습니다. 외부 TTS 모델을 활용하되 — 녹음 품질이 들쭉날쭉한 입력을 그대로 넣으면 중간에 잡음·끊김·꼬리 호흡음이 끼여들어 통화 몰입이 깨졌습니다. 녹음 전처리(노이즈 제거·tail 잡음 정리)와 preset 파이프라인을 구축하고, 운영자가 새 샘플로 즉시 교체·미리듣기할 수 있는 어드민 TTS 편집기까지 함께 만들어, 음성 품질을 운영 영역에서 지속 개선할 수 있게 했습니다.',
   },
   {
-    title: 'D1 마이그레이션 운영 적용',
-    detail: 'bash 환경에서 Wrangler가 7403 에러로 실패. PowerShell + Wrangler 조합으로 확실하게 적용되는 운영 레시피 정립.',
+    title: '셀카 한 장에서 안정적으로 페르소나 얼굴을 만들어내기 (얼굴 인식)',
+    detail: '유저가 업로드하는 사진은 조명·각도·화질이 제각각이라, 얼굴 랜드마크를 정확히 잡지 못하면 통화 영상 자체가 깨졌습니다. 얼굴 인식 모델로 랜드마크를 검출하고, 촬영 가이드 오버레이·재촬영 유도 플로우를 조합해 "어떻게 찍어야 성공하는지" 등록 과정에서 유저가 바로 알 수 있게 만들었습니다. 결과적으로 등록 실패로 되돌아오는 유저 비율을 낮추고, 다음 단계(클론 생성)로 넘어가는 성공률을 안정화했습니다.',
   },
   {
-    title: 'OTA가 preview API를 바라보는 사고',
-    detail: 'production OTA 환경이 preview env로 오염됐던 사례. eas.json production env 명시 export와 `--environment production` 플래그를 필수화하는 운영 체크리스트 수립.',
-  },
-  {
-    title: '안드로이드 하단 네비게이션 바 가림',
-    detail: '반복적으로 발생하던 사고. 모든 바텀시트·모달에 `paddingBottom: sheetBottomInset` 적용을 전역 규칙으로 선언해 재발을 원천 차단.',
+    title: 'AI 페르소나 답장 속도 — 사람 대화 리듬에 맞추기',
+    detail: '통화에서 지연은 몰입을 바로 깨뜨리는 치명적 문제였습니다. LLM 응답 생성 → TTS 음성 합성 → 립싱크 영상 렌더가 순차로 쌓이면 수 초 이상 느껴졌습니다. 응답을 통째로 기다리지 않고 <strong>첫 토큰이 나오는 즉시 TTS 재생을 시작하는 chunked streaming</strong>, 자주 쓰는 응답은 미리 데워두는 pre-fetch, 렌더 큐의 포트 분산까지 조합해 체감 지연을 실질적으로 낮췄습니다.',
   },
 ];
 ---
 
-<Layout title="Afterlife — AI 추모 통화 서비스 · 서지호">
+<Layout title="Afterlife — AI 통화 서비스 · 서지호">
   <article>
     <!-- Header -->
     <section class="container-wide pt-16 md:pt-24 pb-10">
@@ -85,7 +81,7 @@ const challenges = [
         Afterlife
       </h1>
       <p class="text-xl md:text-2xl text-[var(--color-accent)] mb-10 font-medium heading-serif">
-        <em>떠난 사람과 다시 통화할 수 있다면 — AI 추모 통화 서비스</em>
+        <em>실제 인물의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화</em>
       </p>
 
       <div class="flex flex-wrap gap-2">
@@ -123,7 +119,7 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
       <div class="prose-custom max-w-3xl text-lg">
         <p>
-          <strong>Afterlife</strong> 는 고인의 사진·목소리·말투를 학습한 AI 페르소나와 영상 통화를 가능하게 하는 모바일 서비스입니다.
+          <strong>Afterlife</strong> 는 실제 인물의 사진·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화를 가능하게 하는 모바일 서비스입니다.
         </p>
         <p>
           AI 모델 자체는 외부 모델(EchoMimicV3 등)을 활용했고, 제 역할은 <strong>이 모델을 서비스로 만드는 파이프라인 — 앱 · 어드민 · API · 렌더링 연동 체계</strong> 를 구축하는 것이었습니다.
