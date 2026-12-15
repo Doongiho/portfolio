@@ -176,6 +176,47 @@ const workAreas = [
           </p>
         </article>
       </div>
+
+      <!-- Concrete audit features -->
+      <h3 class="heading-serif text-2xl md:text-3xl mb-4 mt-14">실제 구현된 안전장치 사례</h3>
+      <div class="grid gap-4 md:grid-cols-2 max-w-5xl">
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">payout_frozen 상태</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            지급 보류 회원의 리워드 요청은 <strong class="text-[var(--color-text)]">403 payout_frozen</strong> 응답으로 차단하고, 발생한 보상은 pending 상태로 보존. 사후 해제 시 손실 없이 재지급 가능. (XR-1063)
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">가입부정관리 메뉴</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            초기에는 13개 탭으로 흩어져 있던 어뷰징 대응 기능을 <strong class="text-[var(--color-text)]">업무별 6개 메뉴로 재편</strong>해, 운영자가 사고 발생 시 바로 접근할 수 있도록 통합.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">회사 지갑 조회</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            어드민에서 <strong class="text-[var(--color-text)]">회사 지갑 잔액·페르소나 가격 실제값을 상시 가시화</strong>, 운영 판단에 필요한 자산 상태를 코드 조회 없이 확인 가능. (XR-1087)
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">E2E 실기기 관리</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            테스트 기기 대장·테스트 IP 예외(만료 필수)·보상 정리까지 어드민에서 처리, <strong class="text-[var(--color-text)]">감사 로그와 함께 운영 안전성 확보</strong>. (XRA-1126)
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">OTP 실패 추적</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            OTP 인증 실패 사유를 운영자가 조회 가능한 로그로 적재, <strong class="text-[var(--color-text)]">가입 사고 대응 시간을 단축</strong>.
+          </p>
+        </article>
+        <article class="p-5 border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">광고 에러 상세 로그</p>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+            Pangle 등 광고 SDK 콜백 실패 사유를 운영자 전용 페이지에서 상세 조회 가능, <strong class="text-[var(--color-text)]">리워드 누락 재검증 공정 축소</strong>.
+          </p>
+        </article>
+      </div>
     </section>
 
     <!-- 06 Result -->

@@ -238,111 +238,190 @@ const challenges = [
 
         <!-- Architecture -->
         <h3 class="heading-serif text-2xl md:text-3xl mb-6">System Architecture</h3>
-        <pre class="prose-custom"><code>┌─────────────────────┐
-│  RN 모바일 앱        │
-│  (통화 · 클론 · 숏폼) │
-└──────────┬──────────┘
-           │
+        <pre class="prose-custom"><code>┌──────────────────────────────┐
+│  RN 모바일 앱                 │
+│  • 통화(WebRTC) · 채팅 · 숏폼 │
+│  • 오디오 세션 단일 핸들러     │
+│  • 네트워크 약화 시 버퍼링 UI  │
+└──────────┬───────────────────┘
+           │ HTTPS
            ▼
-┌─────────────────────┐    ┌──────────────────┐
-│  CF Workers API     │───▶│  D1 · KV         │
-│  (Hono + 크론)      │    │  (유저 · 클론)    │
-└──────────┬──────────┘    └──────────────────┘
-           │
-           ▼
-┌─────────────────────┐    ┌──────────────────┐
-│  AI 렌더러 서버      │───▶│  어드민 웹        │
-│  (외부 모델 연동)     │    │  (운영 · 모니터)   │
-└─────────────────────┘    └──────────────────┘</code></pre>
+┌──────────────────────────────┐    ┌──────────────────┐
+│  Cloudflare Workers API      │◀──▶│  D1 · KV         │
+│  (Hono + 크론 + 큐 분리)      │    │  유저 · 클론 ·    │
+│  • 통화 세션 · 렌더 작업 발행  │    │  감사 로그 · 큐   │
+│  • TTS 스트리밍 중계          │    └──────────────────┘
+└──────┬───────────────────────┘
+       │ 통화 ID 기반 포트 라우팅
+       ├─────────────┬──────────────┐
+       ▼             ▼              ▼
+┌──────────┐   ┌──────────┐   ┌──────────────┐
+│ GPU :8650│   │ GPU :8750│   │  TTS 합성 큐  │
+│ 립싱크 렌더│   │ 립싱크 렌더│   │  (chunked)   │
+│ (분산)    │   │ (분산)    │   └──────┬───────┘
+└─────┬────┘   └─────┬────┘          │
+      │              │                ▼
+      └──────┬───────┘        ┌──────────────┐
+             │                │  재생 큐      │
+             ▼                │  (앱 측)     │
+      ┌──────────────┐        └──────────────┘
+      │ 영상 청크 전송│
+      │ (streaming)  │
+      └──────────────┘
+
+              ┌──────────────────┐
+              │  어드민 웹        │
+              │  (운영·모니터·    │
+              │   TTS 편집기)     │
+              └──────────────────┘</code></pre>
 
         <!-- Incident 01: iOS Audio Session -->
         <h3 class="heading-serif text-2xl md:text-3xl mb-3 mt-14">실제 장애 ① — iOS 통화 클론 음성 안 들림</h3>
         <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
-          신규 배포 직후 <strong class="text-[var(--color-text)]">iOS 유저만 상대 목소리가 재생되지 않는 재현 이슈</strong>가 접수됐습니다. Android 는 정상. 통화 코어는 공유 모듈이라 "같은 코드인데 플랫폼만 다른" 전형적 장애.
+          iOS 유저만 상대 목소리가 재생되지 않는 재현 이슈 접수. 음성 패킷은 계속 수신되는데(네트워크 OK), <strong class="text-[var(--color-text)]">실측: 연결 0.6~0.8 초 뒤 <code>totalSamplesReceived</code> 가 멈추는 패턴</strong>. 재생 엔진 자체가 중지된다는 뜻.
         </p>
 
         <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
-            <pre class="prose-custom"><code>1. 통화 진입 시 expo-audio 가
-   자체 오디오 세션을 '비활성' 로 리셋
-2. 동시에 STT(음성 인식)가
-   measurement 모드로 세션 재구성
-3. 두 설정이 iOS AVAudioSession 레벨에서
-   상호 덮어쓰기 → 재생 라우트 유실
-4. ❌ 수화부(ear speaker)로 오디오 라우팅 실패
-   → 유저 입장에선 "무음 통화"</code></pre>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause (두 개의 진범)</p>
+            <pre class="prose-custom"><code>[① PR #2123]
+expo-speech-recognition 이 iosCategory 를
+안 주면 start 때마다 AVAudioSession 을
+playAndRecord + mode=Measurement 로 바꿈.
+통화 중 매 턴 STT 를 다시 켜므로
+WebRTC 재생 경로가 끊김.
+→ 실측: activate=VoiceChat
+   → speech_start=Measurement
+   (전환 지점에서 totalSamplesReceived 멈춤)
+
+[② PR #2126]
+expo-audio 는 재생 종료 뒤 다른 플레이어가
+없으면 0.1초 뒤 AVAudioSession 을
+setActive(false) 로 끔.
+통화 연결 순간 대기음을 멈추면 세션이 꺼져
+WebRTC 재생 엔진이 서고 다시 켜지지 않음.</code></pre>
           </article>
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
-            <pre class="prose-custom"><code>1. expo-audio 세션 유지 플래그 추가
-   (keepAudioSessionActive: true)
-   → 통화 중 세션 비활성화 차단
-2. STT 측 측정 모드 분리
-   → 통화 세션과 겹치지 않는 라우트로 격리
-3. 세션 생명주기 통합 핸들러 도입
-   → '통화 시작/종료' 가 유일한 전이 트리거
-4. ✅ iOS 통화 재생 라우트 정상 복구
-   → 재현 테스트에서 수화부 라우팅 100% 유지
-   (PR #2123 · #2126)</code></pre>
+            <pre class="prose-custom"><code>[#2123]
+iOS STT 세션을 통화와 같은 값으로 고정:
+  playAndRecord
+  · mode=VoiceChat
+  · defaultToSpeaker
+  · allowBluetooth
+→ 매 턴 재활성해도 재생 경로 유지
+
+[#2126]
+통화 중 플레이어(대기음·연결음·효과음)에
+keepAudioSessionActive: true 지정
+→ 세션 자동 비활성 차단
+
+재현 테스트:
+- 통화 시작 → STT 재시작 반복 × 50회
+  (평시 1분 통화 상당)
+- totalSamplesReceived 그래프 중단 없음
+- 수화부 라우팅 유지</code></pre>
           </article>
         </div>
         <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl mb-14">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">배운 것</p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            네이티브 오디오 세션은 "누가 마지막에 썼는가" 가 전부입니다. 상위 레이어에서 각자 세션을 건드리면 반드시 사고가 납니다. 이 사건 이후 <strong class="text-[var(--color-text)]">세션 전이는 단일 핸들러에서만 일어나도록 코드 리뷰 체크리스트</strong>에 추가했습니다.
+            iOS AVAudioSession 은 "누가 마지막에 썼는가" 가 전부입니다. 외부 라이브러리 두 개 (expo-audio · expo-speech-recognition) 가 각자의 기본값으로 세션을 건드리면서 사고가 터졌습니다. <strong class="text-[var(--color-text)]">검증은 한 번에 되지 않고, [Call][astat] 수신 통계 로그를 심어 측정값으로 원인을 가른 뒤에야 각각의 진범이 보였습니다 (PR #2124 로 계측 추가).</strong> 이 사건 이후 세션 전이가 일어나는 모든 경로를 리뷰 체크리스트에 올렸습니다.
           </p>
         </div>
 
-        <!-- Incident 02: Render queue latency -->
-        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ② — 동시 통화 몰릴 때 립싱크 렌더 지연</h3>
+        <!-- Incident 02: First-greeting render -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ② — 첫인사 렌더 지연으로 대화 뒤엉킴</h3>
         <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
-          낮 시간대 동시 통화량이 늘자 <strong class="text-[var(--color-text)]">립싱크 영상이 2–3초 뒤늦게 재생되는 현상</strong>이 반복 접수됐습니다. GPU 렌더 서버 한 포트에 요청이 몰리면서 큐가 누적된 게 원인.
+          2026-10-02 실통화에서 발견 — <strong class="text-[var(--color-text)]">첫인사 렌더에 실측 3.6~9 초 (최악 ~20 초)</strong> 가 걸리는 상황에서 <code>GREET_TIMEOUT_MS=3s</code> 폴백이 먼저 터져 마이크가 열림. 결과: 첫인사가 도착하기 전에 유저 발화가 쌓여 대화 순서가 뒤엉킴.
         </p>
         <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
-            <pre class="prose-custom"><code>- GPU 렌더 포트 1개로 모든 통화 처리
-- 피크 시 큐 깊이 ↑ → 뒷 요청 대기 누적
-- 재시도 로직이 같은 포트에 재진입
-  → 큐를 더 밀어붙임 (악순환)</code></pre>
+            <pre class="prose-custom"><code>- 서버 측 렌더(MuseTalk): 3.6~9s
+- 첫인사 전체 체인(LLM→TTS→렌더): ~20s
+- 클라이언트 폴백: 3s 뒤 마이크 개방
+→ "클론이 아직 말 안 했는데"
+   유저 발화부터 들어옴
+→ 턴 순서가 꼬이고 2차 타이머까지
+   최악 50s 마이크 닫힘 체인 발생</code></pre>
           </article>
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
-            <pre class="prose-custom"><code>- 렌더 서버 포트 분산 (:8650 / :8750)
-- 통화 ID 기반 포트 라우팅
-- 실패 시 '다른 포트로' 재시도 라우트 분리
-- 사전 pre-fetch 로 첫 문장 지연 상쇄
-→ 피크 시간대 립싱크 체감 지연 감소</code></pre>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix</p>
+            <pre class="prose-custom"><code>- 연결 화면(전화 거는 중) 동안
+  서버가 GPU 준비·첫인사 생성·렌더 완료
+- 클라이언트는 speech_start 이벤트가
+  오는 즉시 통화 중으로 전환
+- GREET_TIMEOUT_MS 3s → 25s
+  (고정 대기 아닌 안전망)
+- 폴백 대사 비워 두어
+  안전망 도달 즉시 listening 으로
+
+→ 첫인사 도착 전 유저 발화 쌓임 현상 해소
+→ 2차 타이머 50s 체인 제거</code></pre>
           </article>
         </div>
         <div class="p-4 border border-[var(--color-border)] bg-[var(--color-surface)] max-w-3xl mb-14">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">배운 것</p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            재시도는 "원인을 피하는 방향" 으로 라우팅되어야 합니다. 동일 자원에 재진입하는 재시도는 큐를 더 밀 뿐이라, 재시도 경로 자체를 설계 대상으로 끌어올렸습니다.
+            외부 모델의 지연은 "평균" 이 아니라 "분포" 로 설계해야 합니다. 평균 5 초짜리 렌더에 3 초 타임아웃을 걸면 꼬리(tail) 가 매번 사고를 만듭니다. 안전망 숫자는 <strong class="text-[var(--color-text)]">실측 p95</strong> 를 보고 정하는 게 맞습니다.
           </p>
         </div>
 
-        <!-- Incident 03: Streaming TTS -->
-        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ③ — AI 답장이 "한참 뒤에" 들리는 문제</h3>
+        <!-- Incident 03: Emotion video cold start -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ③ — 감정 영상 첫 사용 시 coord 지연</h3>
         <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
-          LLM 응답 생성 → TTS 합성 → 립싱크 렌더가 순차로 쌓이면서 체감 지연이 통화 몰입을 깨는 수준이었습니다.
+          2026-11-02 실통화에서 발견 — 감정 전환 시 영상 클립을 처음 쓸 때 <strong class="text-[var(--color-text)]">mp4 풀기에 coord 0.9~1.2 초</strong> 가 걸리면서 첫 감정 답변이 뒤늦게 나왔습니다.
+        </p>
+        <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
+            <pre class="prose-custom"><code>- 클립 처음 쓸 때 mp4 디코딩이 지연
+- 클론 세트 크기: 쿄카 기준 33개 6.4초 6.9GB
+- 메모리 상한이 작아서 캐시 유지 불가
+  (4096MB → 자주 evict 발생)</code></pre>
+          </article>
+          <article>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · AFL-1064 감정 영상 예열</p>
+            <pre class="prose-custom"><code>- 통화 시작 시 뒷 스레드 예열
+  (유저가 광고 보는 20초+ 를 활용)
+- cache_slim.prewarm 4스레드로 메모리 로드
+- 메모리 상한 4096 → 16384MB
+- 예열 순서:
+  무감정 → 길이 버전 6·7·8·5·9·4·3·2초
+  → 버전 없는 감정 원본
+
+→ 가비아 실측:
+   예열 뒤 첫 사용 클립 coord 0ms
+   (0.9~1.2초 → 0ms)</code></pre>
+          </article>
+        </div>
+
+        <!-- Incident 04: Streaming TTS -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3">실제 장애 ④ — AI 답장 체인 전체 체감 지연</h3>
+        <p class="text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
+          LLM 응답 생성 → TTS 합성 → 립싱크 렌더가 순차로 쌓이면서 체감 지연이 통화 몰입을 깨는 수준이었습니다. 수치는 외부 모델 분포에 따라 변동이 크지만 <strong class="text-[var(--color-text)]">첫 응답까지의 시간(TTFB) 과 전체 응답 완료 시간을 분리해서 최적화</strong>했습니다.
         </p>
         <div class="grid gap-6 md:grid-cols-[1fr_1fr]">
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Root Cause</p>
-            <pre class="prose-custom"><code>- LLM 응답 완료 대기 (수 초)
-- 응답 전체를 TTS 로 합성 (수 초)
-- 영상 렌더까지 대기
+            <pre class="prose-custom"><code>- LLM 응답 완료까지 대기 (수 초)
+- 응답 전체를 TTS 로 일괄 합성 (수 초)
+- 영상 렌더 큐까지 대기
+→ TTFB · 전체 응답 완료 모두 큼
 → 사람 대화 리듬 이탈</code></pre>
           </article>
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Fix · 재발 방지 설계</p>
-            <pre class="prose-custom"><code>- LLM 첫 토큰부터 TTS 스트리밍 시작
-  (chunked streaming)
-- 자주 쓰는 문장은 pre-fetch 캐시
-- 재생 큐와 합성 큐 분리
-→ 첫 음성 "시작 지연" 체감상 하락</code></pre>
+            <pre class="prose-custom"><code>- LLM 첫 토큰 즉시 TTS 스트리밍 시작
+  (chunked streaming → TTFB 단축)
+- 자주 쓰는 문장은 서버 측 prefetch 캐시
+- 재생 큐와 합성 큐를 분리 운용
+- 음색 미리듣기는 prefetch 로 즉시 재생
+  (PR #2267)
+→ TTFB 체감 완화
+→ 전체 응답 시간은 모델 지연에 묶여
+   별도 모델/파라미터 튜닝 영역으로 분리</code></pre>
           </article>
         </div>
 

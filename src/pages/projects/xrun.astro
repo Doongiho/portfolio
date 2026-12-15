@@ -519,11 +519,38 @@ FAILED → 재시도 (REQUESTED 로 롤백, 멱등성 키 그대로)</code></pre
           </p>
         </details>
         <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">PIN · 생체 인증은 "키를 보호하는" 수단인가요, "앱 접근을 막는" 수단인가요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            <strong class="text-[var(--color-text)]">둘 다 수행하지만 역할이 다릅니다.</strong><br/>
+            • <strong>KEK 유도의 암호 재료</strong>는 유저가 지갑 생성 시 설정한 암호 (password) 입니다. KEK = KDF(user password, salt, kdfParams) 로 복호화 체인이 조립됩니다.<br/>
+            • <strong>PIN · Face ID</strong> 는 "복호화를 수행해도 되는 상황인지" 를 디바이스 레벨에서 재확인하는 로컬 게이트입니다. 서명 시점마다 요구되므로 디바이스 탈취 시에도 즉시 서명이 불가합니다.<br/>
+            정리: 암호는 <strong class="text-[var(--color-text)]">복호화의 수학적 전제</strong>, PIN·생체는 <strong class="text-[var(--color-text)]">복호화 시점의 로컬 승인</strong>입니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <summary class="cursor-pointer font-semibold text-[var(--color-text)]">"트랜잭션 성공" 은 정확히 어느 시점의 상태를 말하나요?</summary>
+          <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
+            세 단계로 구분해 관리합니다.<br/>
+            1. <strong class="text-[var(--color-text)]">BROADCAST</strong> — RPC 가 tx 를 받아 tx hash 를 반환한 시점. <em>지급 완료 아님.</em><br/>
+            2. <strong class="text-[var(--color-text)]">PENDING</strong> — tx hash 를 DB 에 unique 로 기록. 유저 상태는 아직 변경 X.<br/>
+            3. <strong class="text-[var(--color-text)]">CONFIRMED</strong> — 온체인 영수증(receipt) 확인 + 네트워크 안정화를 위한 지정 컨펌 수를 기다린 뒤에만 유저 상태 반영.<br/>
+            이 구분이 있어야 블록 reorg (재구성) · RPC 응답 거짓 성공 등 드물게 발생하는 상황에서도 "지급 보고" 가 틀어지지 않습니다.
+          </p>
+        </details>
+        <details class="group p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <summary class="cursor-pointer font-semibold text-[var(--color-text)]">광고 리워드 콜백을 위변조해서 중복 지급받을 수 있나요?</summary>
           <p class="mt-3 text-sm text-[var(--color-text-dim)] leading-relaxed">
             외부 광고 네트워크의 콜백은 서명 검증을 거쳐 게이트웨이에서 받고, 동일 (유저 ID + source + event ID) 조합은 멱등성 키 unique 제약으로 2회차 이상 insert 가 실패합니다. 서명이 통과해도 지급 상태 기계에서 중복 요청으로 걸러지는 2중 방어입니다.
           </p>
         </details>
+      </div>
+
+      <!-- Observation note -->
+      <div class="mt-10 p-5 border border-[var(--color-border)] bg-[var(--color-bg)] max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">관찰 결과</p>
+        <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
+          실시간 코인 지급 플로우를 위 구조로 재설계한 이후 — 2026 년 운영 관찰 기간 중 <strong class="text-[var(--color-text)]">중복 지급·누락 사고는 접수되지 않았습니다</strong>. 운영 콘솔에는 실패/보류 지급을 상시 조회·수기 재지급할 수 있는 라우트가 있어, 예외가 발생해도 운영자가 서비스를 멈추지 않고 보정할 수 있습니다.
+        </p>
       </div>
     </section>
 
