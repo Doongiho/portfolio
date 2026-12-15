@@ -10,7 +10,6 @@ const facts = [
 ];
 
 const subProjects = [
-  '노블레스 수현 메인 홈페이지 신규 구축 (www.isoohyun.co.kr)',
   '대규모 오프라인 파티용 실시간 매칭 프로그램',
   '매칭 - 관리자 페이지',
   '팝업 관리자 통합 시스템',
@@ -96,10 +95,10 @@ const challenges = [
       <h2 class="heading-serif text-3xl md:text-4xl mb-6">프로젝트 소개</h2>
       <div class="prose-custom max-w-3xl text-lg">
         <p>
-          <strong><a href="https://www.isoohyun.co.kr/4w1h/" target="_blank" rel="noopener" class="text-[var(--color-accent)] underline underline-offset-4 decoration-[var(--color-border)] hover:decoration-[var(--color-accent)]">노블레스 수현 메인 홈페이지 (www.isoohyun.co.kr)</a></strong>를 신규 구축한 프로젝트가 중심 과업이었습니다. 회사의 얼굴 역할을 하는 공식 외부 노출 자산으로서, 상담 전환까지 이어지는 랜딩 설계와 인터랙티브 섹션을 1인으로 담당했습니다.
+          <strong>대규모 오프라인 파티의 실시간 매칭 시스템</strong>. 참가자가 자신의 모바일에서 상대를 선택하면, 운영진이 매칭 전 과정을 실시간으로 통제하고, 현장 대형 스크린을 통해 결과를 발표하는 <strong>3단 시스템</strong>으로 구성됩니다.
         </p>
         <p>
-          그 외에 <strong>대규모 오프라인 파티 실시간 매칭 시스템</strong> — 참가자 모바일 선택, 운영진 실시간 통제, 현장 대형 스크린 자동 발표까지 이어지는 3단 시스템을 함께 운영했고, 반응형 회원가입 페이지, 사내 운영 도구, 교원 신청서, 명함 출력 시스템 등 사내 운영·마케팅 디지털 자산 전반을 담당했습니다.
+          그 외에도 반응형 회원가입 페이지, 관리자 통합 시스템, 교원 신청서, 명함 출력 시스템까지 — 사내 운영·마케팅 디지털 자산 전반을 담당했습니다. 외부 노출용 메인 홈페이지는 에이전시와 협업한 별도 프로젝트로 분리되어 있습니다.
         </p>
       </div>
     </section>
@@ -151,68 +150,10 @@ const challenges = [
         <p class="section-label">05 · Implementation</p>
         <h2 class="heading-serif text-3xl md:text-4xl mb-10">실제 구현 내용</h2>
 
-        <!-- Main homepage spotlight -->
+        <!-- Admin page spotlight -->
         <article class="relative overflow-hidden border border-[var(--color-accent)] bg-[var(--color-accent-soft)] p-6 md:p-10 mb-10 max-w-5xl">
           <div class="absolute top-0 right-0 bg-[var(--color-accent)] text-[var(--color-bg)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold">
-            Primary Deliverable
-          </div>
-          <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
-            <div class="max-w-2xl">
-              <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">메인 홈페이지 · Live</p>
-              <h3 class="heading-serif text-2xl md:text-3xl mb-4 text-[var(--color-text)]">
-                노블레스 수현 — 프리미엄 매칭 에이전시
-              </h3>
-              <p class="text-[var(--color-text)] leading-relaxed mb-3 text-base md:text-lg">
-                회사의 <strong>얼굴 역할을 하는 공식 메인 홈페이지</strong>를 신규 구축한 프로젝트입니다. 상담 전환까지 이어지는 외부 노출용 자산 전반을 1인으로 담당했습니다.
-              </p>
-              <p class="text-[var(--color-text-dim)] leading-relaxed mb-5">
-                로테이팅 Hero 슬라이더, WHO · HOW · WHY 멤버십 안내 블록, 가입비 계산기·타입 매칭 퀴즈·미래 배우자 얼굴 프리뷰 등 인터랙티브 섹션, YouTube·블로그·후기 피드 연결, 상담 CTA(전화·카카오·문자·메일)까지 — 프리미엄 브랜드 톤에 맞춘 긴 서사형 랜딩을 설계·구현했습니다.
-              </p>
-              <a href="https://www.isoohyun.co.kr/4w1h/" target="_blank" rel="noopener" class="cta-pill text-sm">
-                <span>라이브 사이트 보기</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="font-mono text-xs text-[var(--color-text-faint)] md:text-right">
-              <p class="mb-1">LIVE AT</p>
-              <p class="text-[var(--color-text)] break-all">www.isoohyun.co.kr/4w1h</p>
-              <p class="mt-3 mb-1">OWNED BY</p>
-              <p class="text-[var(--color-text)]">서지호 (1인 담당)</p>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-[var(--color-border-strong)] grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">01</span>
-              <p class="text-sm text-[var(--color-text-dim)]">로테이팅 Hero 슬라이더</p>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">02</span>
-              <p class="text-sm text-[var(--color-text-dim)]">WHO · HOW · WHY 멤버십 섹션</p>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">03</span>
-              <p class="text-sm text-[var(--color-text-dim)]">가입비 계산기 (인터랙티브)</p>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">04</span>
-              <p class="text-sm text-[var(--color-text-dim)]">타입 매칭 퀴즈</p>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">05</span>
-              <p class="text-sm text-[var(--color-text-dim)]">미래 배우자 얼굴 프리뷰</p>
-            </div>
-            <div class="flex gap-3">
-              <span class="font-mono text-xs text-[var(--color-accent)] mt-0.5">06</span>
-              <p class="text-sm text-[var(--color-text-dim)]">상담 CTA 통합 (전화·카카오·문자·메일)</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Admin page spotlight -->
-        <article class="relative overflow-hidden border border-[var(--color-border-strong)] bg-[var(--color-bg)] p-6 md:p-10 mb-10 max-w-5xl">
-          <div class="absolute top-0 right-0 bg-[var(--color-border-strong)] text-[var(--color-text)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold">
-            Operations Backbone
+            Spotlight
           </div>
           <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
             <div class="max-w-2xl">
