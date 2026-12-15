@@ -166,7 +166,7 @@ const workAreas = [
         <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">⑤ 롤백 경로</p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            잘못 수행된 지급은 "역방향 보정" 요청으로 처리하며, 원본 요청과 연결된 감사 로그가 남아 추적이 가능. 되돌릴 수 없는 액션은 UI 에서 사전 경고.
+            잘못 수행된 지급은 <strong class="text-[var(--color-text)]">"역방향 보정 요청" 을 새로 생성</strong>해 처리합니다. 온체인 트랜잭션 자체를 되돌리는 것이 아니라, 원본 요청과 연결된 보정 요청을 만들어 감사 로그에 쌍으로 남깁니다. 되돌릴 수 없는 액션은 UI 에서 사전 경고.
           </p>
         </article>
         <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
