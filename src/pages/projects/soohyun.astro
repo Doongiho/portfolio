@@ -364,7 +364,7 @@ const challenges = [
         <article class="p-5 border border-[var(--color-border)] bg-[var(--color-surface)]">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">공정성 검증</p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            매칭 결과는 운영자가 임의로 수정하지 못하도록 분리된 테이블에 기록. 발표 시점의 결과와 실제 저장된 결과가 일치하는지 사후 비교 가능한 구조 — <strong class="text-[var(--color-text)]">"수기 개입 지점 자체가 없음" 이 공정성의 근거</strong>입니다.
+            매칭 결과 테이블과 운영자 보정 경로를 분리해, <strong class="text-[var(--color-text)]">일반 매칭 결과의 임의 변경을 방지</strong>했습니다. 예외적인 운영자 보정은 <strong class="text-[var(--color-text)]">별도 로그에 기록</strong>되어 사후 추적할 수 있고, 발표 시점의 결과와 실제 저장된 결과가 일치하는지 사후 비교 가능한 구조입니다.
           </p>
         </article>
       </div>
@@ -408,7 +408,7 @@ const challenges = [
             <li>— 참가자 모바일에서 직접 1·2·3지망 선택</li>
             <li>— 매칭 알고리즘이 종료 즉시 결과 산출</li>
             <li>— 대형 스크린에 결과 자동 발표</li>
-            <li>— 선택·집계가 서버 로직으로 검증 → 수기 개입 지점 제거</li>
+            <li>— 선택·집계가 서버 로직으로 검증 → 일반 매칭 결과의 임의 변경 방지</li>
           </ul>
         </article>
       </div>
