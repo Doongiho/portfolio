@@ -47,27 +47,33 @@ const projects = [
   {
     slug: 'xrun',
     period: '2025.11 — 현재',
+    periodNote: '라이프굿 입사 후 주력',
     title: 'XRUN',
     tagline: '자기수탁 지갑 · 리워드 오퍼월 · Xplay 상점',
-    summary: '유저의 개인키를 서버가 절대 보관하지 않는 자기수탁 지갑 앱입니다. React Native 앱과 Node.js 서버, Cloudflare Workers 게이트웨이, 광고 SDK 5종의 네이티브 브릿지, 7개 언어 다국어 구조까지 1인으로 설계·구현했습니다.',
-    stack: ['React Native', 'TypeScript', 'Node.js', 'Cloudflare Workers'],
+    summary1: '유저의 개인키를 서버가 절대 보관하지 않는 자기수탁 지갑 앱입니다.',
+    summary2: '온체인 서명 플로우와 서드파티 시크릿 격리 게이트웨이, 광고 SDK 5종의 네이티브 브릿지를 1인으로 설계·구현했습니다.',
+    stack: ['React Native', 'TypeScript', 'Polygon', 'Cloudflare Workers'],
     impact: '클라이언트에서 서드파티 시크릿 노출 제거 — 서버 경유 서명 구조로 재설계. iOS · Android · 7개 언어 동시 라이브 운영 중.',
   },
   {
     slug: 'afterlife',
     period: '2026.07 — 현재',
+    periodNote: '신규 프로덕트 담당 추가 · 모노레포 전 영역',
     title: 'Afterlife',
     tagline: 'AI 추모 통화 서비스',
-    summary: '고인의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화를 제공하는 추모 서비스입니다. React Native 앱과 Hono API, Cloudflare D1 어드민까지 모노레포 전 영역을 담당하며, 립싱크 렌더링 파이프라인과 통화 오디오 세션 안정화를 구축했습니다.',
+    summary1: '고인의 얼굴·목소리·말투를 학습한 AI 페르소나와 실시간 영상 통화를 제공하는 추모 서비스입니다.',
+    summary2: '모바일 앱부터 Hono API · Cloudflare D1 어드민까지 모노레포 전 영역을 담당하며, 외부 립싱크 모델을 서비스 파이프라인으로 안정화했습니다.',
     stack: ['React Native', 'TypeScript', 'Hono', 'Cloudflare D1'],
-    impact: 'iOS 통화 무음 사고 재발 방지 플로우 구축 (PR #2123·#2126). 운영자가 직접 클론 음성·대사를 교정하는 TTS 편집기 도입으로 엔지니어 개입 공정 축소.',
+    impact: 'iOS 통화 오디오 세션 이슈 재발 방지 플로우 구축. 운영자가 직접 클론 음성·대사를 교정하는 TTS 편집기 도입으로 엔지니어 개입 공정 축소.',
   },
   {
     slug: 'soohyun',
     period: '2024.08 — 2025.11',
+    periodNote: '노블레스 수현 재직 기간 전체',
     title: '노블레스 수현',
     tagline: '대규모 오프라인 파티 실시간 매칭 시스템',
-    summary: '대규모 오프라인 파티에서 QR 입장 → 실시간 선택 → 자동 매칭까지 처리하는 운영 시스템입니다. 참가자 모바일, 운영자 관리자, 대형 스크린 발표 UI 3단 구조로 설계해 동일 코드로 반복 이벤트에 재사용 가능한 플랫폼으로 발전시켰습니다.',
+    summary1: '대규모 오프라인 파티에서 QR 입장 → 실시간 선택 → 자동 매칭까지 처리하는 운영 시스템입니다.',
+    summary2: '참가자 모바일 · 운영자 관리자 · 대형 스크린 발표 UI 3단 구조로 설계해, 동일 코드로 반복 이벤트에 재투입 가능한 플랫폼으로 발전시켰습니다.',
     stack: ['React', 'PHP', 'MySQL'],
     impact: '현장 수기 집계 공정 제거 — QR·실시간 선택·자동 매칭 산출 자동화. 동일 코드로 다음 회차 이벤트에도 그대로 재투입.',
   },
@@ -240,16 +246,22 @@ const skillsTiers = [
       <h2 class="heading-serif text-3xl md:text-5xl mb-4 max-w-3xl">
         <em class="text-[var(--color-accent)]">대표</em> 프로젝트.
       </h2>
-      <p class="text-[var(--color-text-dim)] mb-16 max-w-2xl leading-relaxed">
+      <p class="text-[var(--color-text-dim)] mb-5 max-w-2xl leading-relaxed">
         스택이 아닌 <strong class="text-[var(--color-text)]">문제·해결·결과</strong>를 중심으로 정리했습니다. 각 프로젝트는 Overview → Problem → Role → Approach → Implementation → Challenge → Result 순으로 읽어주세요.
+      </p>
+      <p class="text-[var(--color-text-faint)] mb-16 max-w-2xl text-sm leading-relaxed">
+        <span class="font-mono text-[var(--color-text-dim)]">NOTE</span> · 2026.07 부터는 XRUN(보안·결제 축)과 Afterlife(AI 파이프라인·모노레포 전 영역)를 병행하고 있습니다.
       </p>
 
       <div class="space-y-6">
         {projects.map((p, i) => (
-          <a href={`/projects/${p.slug}`} class="group block border border-[var(--color-border)] bg-[var(--color-surface)] p-8 md:p-10 hover:border-[var(--color-text)] transition-colors">
+          <a href={`/projects/${p.slug}`} class="group block border border-[var(--color-border)] bg-[var(--color-surface)] p-8 md:p-10 hover:border-[var(--color-text-dim)] transition-colors">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
               <div>
-                <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">PROJECT 0{i + 1} · {p.period}</p>
+                <p class="font-mono text-xs text-[var(--color-text-faint)] mb-2">
+                  PROJECT 0{i + 1} · {p.period}
+                  <span class="text-[var(--color-text-dim)]"> · {p.periodNote}</span>
+                </p>
                 <h3 class="text-3xl md:text-4xl font-semibold tracking-tight mb-2">{p.title}</h3>
                 <p class="text-[var(--color-accent)] font-medium">{p.tagline}</p>
               </div>
@@ -258,9 +270,10 @@ const skillsTiers = [
               </span>
             </div>
 
-            <p class="text-[var(--color-text-dim)] leading-relaxed mb-6 max-w-3xl">
-              {p.summary}
-            </p>
+            <div class="mb-6 max-w-3xl space-y-3">
+              <p class="text-[var(--color-text)] leading-relaxed">{p.summary1}</p>
+              <p class="text-[var(--color-text-dim)] leading-relaxed">{p.summary2}</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2 mb-6">
               {p.stack.map((s) => (
