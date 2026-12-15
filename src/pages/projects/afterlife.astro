@@ -91,13 +91,34 @@ const challenges = [
       </div>
     </section>
 
-    <!-- Hero Image Placeholder -->
+    <!-- Hero: AI 통화 핵심 샷 -->
     <section class="container-wide mb-12">
-      <div class="aspect-[21/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
-        <div class="text-center">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
-          <p class="font-mono text-xs text-[var(--color-text-faint)]">Afterlife AI 통화 화면 (추후 추가)</p>
+      <div class="grid gap-6 md:gap-10 md:grid-cols-[1fr_320px] items-center border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">Core Experience</p>
+          <h2 class="heading-serif text-3xl md:text-4xl mb-5 text-[var(--color-text)]">AI 페르소나와 실시간 영상 통화</h2>
+          <ul class="space-y-2 text-[var(--color-text-dim)] leading-relaxed">
+            <li class="flex gap-3"><span class="text-[var(--color-accent)]">—</span><span>얼굴 · 목소리 · 말투를 학습한 AI 가 실시간으로 반응하며 대화</span></li>
+            <li class="flex gap-3"><span class="text-[var(--color-accent)]">—</span><span>립싱크 영상 렌더 + 음성 합성 + LLM 응답 체인 동시 운용</span></li>
+            <li class="flex gap-3"><span class="text-[var(--color-accent)]">—</span><span>체감 지연을 낮추기 위해 chunked streaming · 사전 pre-fetch 적용</span></li>
+          </ul>
         </div>
+        <figure class="mx-auto w-48 md:w-full max-w-[320px]">
+          <div class="relative aspect-[9/19.5] overflow-hidden border border-[var(--color-border-strong)] bg-black">
+            <img
+              src="/images/afterlife/call-active.jpg"
+              alt="Afterlife — 실시간 AI 영상 통화 화면"
+              width="900"
+              height="1950"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-2 font-mono text-[10px] text-[var(--color-text-faint)] text-center">
+            실시간 통화 — 로사 클론
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -264,12 +285,56 @@ STT 모드 재설계
           </article>
         </div>
 
-        <!-- Screenshot placeholder -->
-        <div class="mt-14 aspect-[16/9] bg-[var(--color-border)] border border-[var(--color-border)] flex items-center justify-center">
-          <div class="text-center">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-1">IMAGE PLACEHOLDER</p>
-            <p class="font-mono text-xs text-[var(--color-text-faint)]">AI 통화 · 음성 설정 어드민 화면 (추후 추가)</p>
-          </div>
+        <!-- Live app gallery -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3 mt-14">주요 화면</h3>
+        <p class="text-[var(--color-text-dim)] mb-6 max-w-2xl leading-relaxed">
+          클론 상세 · 통화 걸기 · 실제 통화 · 채팅까지 — 사용자가 하나의 흐름으로 이어서 경험하는 핵심 화면들입니다.
+        </p>
+        <div class="grid gap-4 grid-cols-2 md:grid-cols-4">
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/clone-profile.jpg" alt="Afterlife — 클론 상세 피드" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              <span class="text-[var(--color-accent)]">01</span> 클론 상세 · 성격·톤 태그
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/call-outgoing.jpg" alt="Afterlife — 통화 걸기 중" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              <span class="text-[var(--color-accent)]">02</span> 통화 걸기
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/call-active.jpg" alt="Afterlife — 실시간 영상 통화" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              <span class="text-[var(--color-accent)]">03</span> 통화 중 (립싱크 영상)
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/clone-chat.jpg" alt="Afterlife — 클론과 채팅" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              <span class="text-[var(--color-accent)]">04</span> 클론과 채팅
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Reward loop + XRUN crossover -->
+        <h3 class="heading-serif text-2xl md:text-3xl mb-3 mt-14">리워드 루프 — <em>선물함 → XRUN 교환</em></h3>
+        <p class="text-[var(--color-text-dim)] mb-6 max-w-2xl leading-relaxed">
+          클론에게 받은 선물을 모아 교환소에서 <strong class="text-[var(--color-text)]">XRUN 토큰으로 변환</strong>할 수 있도록 설계. 두 실서비스가 하나의 자산 축으로 연결됩니다.
+        </p>
+        <div class="grid gap-4 grid-cols-2 md:grid-cols-[1fr_1fr] max-w-3xl">
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/giftbox-received.jpg" alt="Afterlife — 선물함 받은 선물 목록" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              받은 선물 — 클론별 필터
+            </figcaption>
+          </figure>
+          <figure class="relative overflow-hidden border border-[var(--color-border)] bg-black">
+            <img src="/images/afterlife/giftbox-exchange.jpg" alt="Afterlife — 선물 → XRUN 교환" loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-3 py-2 font-mono text-[10px] text-[var(--color-text-dim)] border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+              교환 → <strong class="text-[var(--color-accent)]">1 XRUN</strong>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
