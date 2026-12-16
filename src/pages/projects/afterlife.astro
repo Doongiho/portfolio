@@ -238,49 +238,114 @@ const challenges = [
 
         <!-- Architecture -->
         <h3 class="heading-serif text-2xl md:text-3xl mb-6">System Architecture</h3>
-        <pre class="prose-custom"><code>┌──────────────────────────────┐
-│  RN 모바일 앱                 │
-│  • 통화(WebRTC) · 채팅 · 숏폼 │
-│  • 오디오 세션 단일 핸들러     │
-│  • 네트워크 약화 시 버퍼링 UI  │
-└──────────┬───────────────────┘
-           │ HTTPS · WSS
-           ▼
-┌──────────────────────────────┐    ┌──────────────────┐
-│  Cloudflare Workers API      │◀──▶│  D1 · KV         │
-│  (Hono + 크론 + 큐 분리)      │    │  유저 · 클론 ·    │
-│  • 통화 세션 state machine    │    │  감사 로그 · 큐   │
-│  • 렌더/TTS 작업 발행 (job id)│    └──────────────────┘
-└──────┬─────────────────┬─────┘
-       │                 │
-       │ job id 로       │ job id 로
-       │ 포트 라우팅      │ chunked streaming
-       ▼                 ▼
-┌──────────────┐   ┌──────────────┐
-│ 립싱크 렌더   │   │  TTS 합성     │
-│ (GPU :8650/  │   │ (chunk 단위)  │
-│  :8750 분산) │   │               │
-└──────┬───────┘   └──────┬───────┘
-       │ 영상 청크         │ 음성 chunk
-       │ (streaming)       │ (streaming)
-       └────────┬──────────┘
-                │ 같은 job id 로
-                │ 앱에서 합류 (sync)
-                ▼
-       ┌─────────────────────┐
-       │  앱 측 재생 큐       │
-       │  • 영상/음성 타임라인 │
-       │    동기화            │
-       │  • 지연 시 버퍼링     │
-       └─────────────────────┘
 
-              ┌──────────────────┐
-              │  어드민 웹        │
-              │  (운영·모니터·    │
-              │   TTS 편집기)     │
-              └──────────────────┘</code></pre>
-        <p class="text-sm text-[var(--color-text-dim)] mt-4 max-w-3xl leading-relaxed">
-          음성과 영상은 서버에서는 <strong class="text-[var(--color-text)]">병렬 파이프라인</strong>으로 처리되며, 앱 측 재생 큐에서 <strong class="text-[var(--color-text)]">같은 job id 기준으로 합류·동기화</strong>됩니다. 한쪽 체인이 늦으면 다른 쪽도 그만큼 대기 — 사람 대화 자연스러움을 위해 영상/음성 중 먼저 재생 가능한 청크가 와도 바로 쓰지 않고 짝이 맞아야 플레이합니다.
+        <div class="arch-diagram">
+          <!-- Row 1: RN App -->
+          <div class="arch-row">
+            <div class="arch-node arch-node--client">
+              <p class="arch-node__label">Client</p>
+              <h4 class="arch-node__title">RN 모바일 앱</h4>
+              <ul class="arch-node__list">
+                <li>통화 (WebRTC) · 채팅 · 숏폼</li>
+                <li>오디오 세션 단일 핸들러</li>
+                <li>네트워크 약화 시 버퍼링 UI</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Arrow: Client → Server -->
+          <div class="arch-arrow arch-arrow--down">
+            <span class="arch-arrow__label">HTTPS · WSS</span>
+          </div>
+
+          <!-- Row 2: Workers + D1/KV -->
+          <div class="arch-row arch-row--two">
+            <div class="arch-node arch-node--server arch-node--wide">
+              <p class="arch-node__label">Edge API</p>
+              <h4 class="arch-node__title">Cloudflare Workers</h4>
+              <p class="arch-node__sub">Hono · 크론 · 큐 분리</p>
+              <ul class="arch-node__list">
+                <li>통화 세션 state machine</li>
+                <li>렌더 · TTS 작업 발행 <code>(job id)</code></li>
+              </ul>
+            </div>
+            <div class="arch-link-h"></div>
+            <div class="arch-node arch-node--store">
+              <p class="arch-node__label">Storage</p>
+              <h4 class="arch-node__title">D1 · KV</h4>
+              <ul class="arch-node__list">
+                <li>유저 · 클론</li>
+                <li>감사 로그 · 큐</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Branch: fork to GPU + TTS -->
+          <div class="arch-fork">
+            <div class="arch-fork__line"></div>
+            <div class="arch-fork__arrows">
+              <div class="arch-fork__arrow">
+                <span class="arch-arrow__label">job id → 포트 라우팅</span>
+              </div>
+              <div class="arch-fork__arrow">
+                <span class="arch-arrow__label">job id → chunked streaming</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: GPU + TTS parallel -->
+          <div class="arch-row arch-row--two">
+            <div class="arch-node arch-node--gpu">
+              <p class="arch-node__label">GPU Render</p>
+              <h4 class="arch-node__title">립싱크 렌더</h4>
+              <div class="arch-ports">
+                <span class="arch-port">:8650</span>
+                <span class="arch-port">:8750</span>
+              </div>
+              <p class="arch-node__sub">통화 ID 기반 포트 분산</p>
+            </div>
+            <div class="arch-node arch-node--tts">
+              <p class="arch-node__label">TTS Pipeline</p>
+              <h4 class="arch-node__title">TTS 합성</h4>
+              <p class="arch-node__sub">chunk 단위 스트리밍</p>
+            </div>
+          </div>
+
+          <!-- Merge: streams rejoin -->
+          <div class="arch-merge">
+            <div class="arch-merge__labels">
+              <span class="arch-arrow__label arch-arrow__label--video">영상 청크</span>
+              <span class="arch-arrow__label arch-arrow__label--audio">음성 chunk</span>
+            </div>
+            <div class="arch-merge__lines"></div>
+            <div class="arch-merge__join">같은 job id 로 앱에서 합류 (sync)</div>
+          </div>
+
+          <!-- Row 4: Player queue -->
+          <div class="arch-row">
+            <div class="arch-node arch-node--client">
+              <p class="arch-node__label">App Playback</p>
+              <h4 class="arch-node__title">재생 큐</h4>
+              <ul class="arch-node__list">
+                <li>영상/음성 타임라인 동기화</li>
+                <li>지연 시 버퍼링 오버레이</li>
+                <li>짝이 맞아야 재생</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Admin (floating side) -->
+          <div class="arch-admin">
+            <div class="arch-node arch-node--admin">
+              <p class="arch-node__label">Ops</p>
+              <h4 class="arch-node__title">어드민 웹</h4>
+              <p class="arch-node__sub">운영 · 모니터 · TTS 편집기</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm text-[var(--color-text-dim)] mt-6 max-w-3xl leading-relaxed">
+          음성과 영상은 서버에서는 <strong class="text-[var(--color-text)]">병렬 파이프라인</strong>으로 처리되며, 앱 측 재생 큐에서 <strong class="text-[var(--color-text)]">같은 job id 기준으로 합류·동기화</strong>됩니다. 한쪽 체인이 늦으면 다른 쪽도 그만큼 대기 — 먼저 도착한 청크도 짝이 맞아야 재생되므로, 통화 리듬이 자연스럽게 유지됩니다.
         </p>
 
         <!-- Incident 01: iOS Audio Session -->
