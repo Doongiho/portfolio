@@ -638,3 +638,234 @@ em.heading-serif,
     justify-content: center;
   }
 }
+
+/* Compact diagram variant (for Before/After cards) */
+.arch-diagram--compact .arch-node {
+  min-width: 0;
+  padding: 0.75rem 1rem;
+}
+.arch-diagram--compact .arch-node__title {
+  font-size: 0.95rem;
+}
+.arch-diagram--compact .arch-arrow--down {
+  height: 44px;
+}
+.arch-diagram--compact .arch-fork {
+  height: 56px;
+}
+.arch-diagram--compact .arch-fork__arrows {
+  top: 18px;
+  height: 38px;
+}
+
+/* Node variants for Before/After */
+.arch-node--danger {
+  border-left: 3px solid #ff6b6b;
+}
+.arch-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.05rem 0.4rem;
+  margin-left: 0.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.arch-tag--danger {
+  background: rgba(255, 107, 107, 0.12);
+  color: #ff8787;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+}
+.arch-tag--ok {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--color-accent);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+/* =====================================================================
+   Flow Steps — numbered vertical list with connecting line
+   ===================================================================== */
+.flow-steps {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  position: relative;
+  max-width: 820px;
+}
+.flow-steps--two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.25rem;
+}
+.flow-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  margin-bottom: 0.5rem;
+  transition: border-color 0.2s ease;
+  position: relative;
+}
+.flow-step:hover {
+  border-color: var(--color-accent);
+}
+.flow-step--emph {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg);
+}
+.flow-step__num {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+}
+.flow-step__body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.flow-step__from {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  line-height: 1.35;
+}
+.flow-step__detail {
+  font-size: 0.8125rem;
+  color: var(--color-text-dim);
+  line-height: 1.55;
+  margin: 0;
+}
+.flow-step__detail--warn {
+  color: #ff8787;
+  font-weight: 500;
+}
+
+/* Flow panel wrapper */
+.flow-panel {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.flow-panel__title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin: 0 0 0.75rem;
+}
+.flow-panel__title em {
+  font-style: italic;
+  color: var(--color-text-dim);
+  font-weight: 400;
+}
+
+/* =====================================================================
+   State Machine — connected nodes with arrows
+   ===================================================================== */
+.state-machine {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.state-node {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color 0.2s ease;
+}
+.state-node:hover {
+  border-color: var(--color-accent);
+}
+.state-node__name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+.state-node__detail {
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+  line-height: 1.5;
+}
+.state-node--ok {
+  border-color: var(--color-accent);
+  border-left-width: 3px;
+}
+.state-node--ok .state-node__name {
+  color: var(--color-accent);
+}
+.state-node--fail {
+  border-color: #ff6b6b;
+  border-left-width: 3px;
+}
+.state-node--fail .state-node__name {
+  color: #ff8787;
+}
+.state-arrow {
+  position: relative;
+  align-self: center;
+  height: 24px;
+  width: 1px;
+  background: var(--color-text-faint);
+  margin: 0;
+}
+.state-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--color-text-faint);
+}
+.state-arrow[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+.state-split {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-faint);
+  padding: 0.5rem 0;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .flow-steps--two-col {
+    grid-template-columns: 1fr;
+  }
+}

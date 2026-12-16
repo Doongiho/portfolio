@@ -236,51 +236,119 @@ const challenges = [
         <h3 class="heading-serif text-2xl md:text-3xl mb-6">아키텍처 전환 — <em>Before / After</em></h3>
 
         <div class="grid gap-6 md:grid-cols-2">
+          <!-- BEFORE -->
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 시크릿이 클라이언트에</p>
-            <pre class="prose-custom"><code>┌──────────────────────┐
-│   RN 모바일 앱        │
-│  • API Key           │ ← APK 번들 내 노출
-│  • SDK Key           │
-│  • 서명 로직          │
-└──────────┬───────────┘
-           │ (직접 호출)
-           ▼
-┌──────────────────────┐    ┌──────────────┐
-│  외부 서비스 API      │    │  운영 DB      │
-│  (광고·결제·블록체인)  │    └──────────────┘
-└──────────────────────┘</code></pre>
+            <div class="arch-diagram arch-diagram--compact">
+              <div class="arch-row">
+                <div class="arch-node arch-node--danger">
+                  <p class="arch-node__label">Mobile</p>
+                  <h4 class="arch-node__title">RN 모바일 앱</h4>
+                  <ul class="arch-node__list">
+                    <li>API Key <span class="arch-tag arch-tag--danger">APK 노출</span></li>
+                    <li>SDK Key</li>
+                    <li>서명 로직</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="arch-arrow arch-arrow--down">
+                <span class="arch-arrow__label">직접 호출</span>
+              </div>
+              <div class="arch-row arch-row--two">
+                <div class="arch-node arch-node--server">
+                  <p class="arch-node__label">External</p>
+                  <h4 class="arch-node__title">외부 서비스 API</h4>
+                  <p class="arch-node__sub">광고 · 결제 · 블록체인</p>
+                </div>
+                <div class="arch-node arch-node--store">
+                  <p class="arch-node__label">DB</p>
+                  <h4 class="arch-node__title">운영 DB</h4>
+                </div>
+              </div>
+            </div>
           </article>
+
+          <!-- AFTER -->
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 게이트웨이 분리 + 자기수탁</p>
-            <pre class="prose-custom"><code>┌──────────────────────┐
-│   RN 모바일 앱        │   ← 시크릿 없음
-│  (PIN · Face ID)     │
-└──────────┬───────────┘
-           │ (게이트웨이 경유)
-           ▼
-┌──────────────────────┐
-│  Cloudflare Workers  │ ← 민감 로직 라우트
-│  게이트웨이 API       │
-└──────────┬───────────┘
-           │
-    ┌──────┴──────┐
-    ▼             ▼
-┌───────┐   ┌───────────┐
-│ 격리  │   │ Polygon · │
-│ 볼트  │   │ 광고 · 결제│
-│ 계정  │   └───────────┘
-└───────┘</code></pre>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">After — 게이트웨이 분리 + 자기수탁</p>
+            <div class="arch-diagram arch-diagram--compact">
+              <div class="arch-row">
+                <div class="arch-node arch-node--client">
+                  <p class="arch-node__label">Mobile</p>
+                  <h4 class="arch-node__title">RN 모바일 앱</h4>
+                  <p class="arch-node__sub">PIN · Face ID <span class="arch-tag arch-tag--ok">시크릿 없음</span></p>
+                </div>
+              </div>
+              <div class="arch-arrow arch-arrow--down">
+                <span class="arch-arrow__label">게이트웨이 경유</span>
+              </div>
+              <div class="arch-row">
+                <div class="arch-node arch-node--server arch-node--wide">
+                  <p class="arch-node__label">Edge</p>
+                  <h4 class="arch-node__title">Cloudflare Workers</h4>
+                  <p class="arch-node__sub">게이트웨이 API · 민감 로직 라우트</p>
+                </div>
+              </div>
+              <div class="arch-fork">
+                <div class="arch-fork__line"></div>
+                <div class="arch-fork__arrows">
+                  <div class="arch-fork__arrow"></div>
+                  <div class="arch-fork__arrow"></div>
+                </div>
+              </div>
+              <div class="arch-row arch-row--two">
+                <div class="arch-node arch-node--store">
+                  <p class="arch-node__label">Vault</p>
+                  <h4 class="arch-node__title">격리 볼트 계정</h4>
+                </div>
+                <div class="arch-node arch-node--gpu">
+                  <p class="arch-node__label">Chain · Ads · Pay</p>
+                  <h4 class="arch-node__title">Polygon · 광고 · 결제</h4>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
 
         <!-- API Request Flow -->
         <h3 class="heading-serif text-2xl md:text-3xl mb-6 mt-14">실제 API 요청 흐름</h3>
-        <pre class="prose-custom"><code>1. 앱 → Workers 게이트웨이 (사용자 토큰 + 요청 바디)
-2. 게이트웨이 → 운영 Secret 로드 (CF Secrets)
-3. 게이트웨이 → 외부 서비스 호출 (서명 포함)
-4. 외부 서비스 응답 → 게이트웨이 필터링
-5. 게이트웨이 → 앱 (필요 값만 선별 응답)</code></pre>
+        <ol class="flow-steps">
+          <li class="flow-step">
+            <span class="flow-step__num">1</span>
+            <div class="flow-step__body">
+              <p class="flow-step__from">앱 → Workers 게이트웨이</p>
+              <p class="flow-step__detail">사용자 토큰 + 요청 바디만 전달</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-step__num">2</span>
+            <div class="flow-step__body">
+              <p class="flow-step__from">게이트웨이 → CF Secrets</p>
+              <p class="flow-step__detail">운영 시크릿 로드 (레포·앱에 평문 X)</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-step__num">3</span>
+            <div class="flow-step__body">
+              <p class="flow-step__from">게이트웨이 → 외부 서비스</p>
+              <p class="flow-step__detail">서버 측 서명 포함 호출</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-step__num">4</span>
+            <div class="flow-step__body">
+              <p class="flow-step__from">외부 서비스 → 게이트웨이</p>
+              <p class="flow-step__detail">응답 필터링 · 민감 필드 제거</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-step__num">5</span>
+            <div class="flow-step__body">
+              <p class="flow-step__from">게이트웨이 → 앱</p>
+              <p class="flow-step__detail">필요 값만 선별 응답</p>
+            </div>
+          </li>
+        </ol>
 
         <p class="text-sm text-[var(--color-text-dim)] mt-4 max-w-3xl leading-relaxed">
           클라이언트는 자신의 사용자 토큰 외에는 외부 서비스 자격 증명을 알지 못합니다. 운영 시크릿은 Cloudflare Secrets에만 존재하며, 코드 레포지토리·앱 번들 어디에도 평문으로 들어가지 않습니다.
@@ -371,27 +439,62 @@ const challenges = [
 
       <!-- Key Lifecycle -->
       <h3 class="heading-serif text-2xl mb-4">② 키 생성 · 봉투 암호화 · 복구</h3>
-      <pre class="prose-custom mb-4"><code>[지갑 생성 — 디바이스에서만]
-1. 니모닉 생성 (BIP39, 디바이스 로컬 엔트로피)
-2. 개인키 유도 (BIP44, 디바이스에서 결정적 derivation)
-3. 봉투 암호화 (envelope encryption):
-   - DEK(Data Encryption Key) 를 로컬 생성
-   - 유저 암호 → KDF → KEK(Key Encryption Key) 유도
-   - 개인키 → DEK 로 암호화 (ciphertext)
-   - DEK → KEK 로 다시 암호화 (wrapped DEK)
-4. 봉투 [ciphertext + wrappedDEK + salt + kdfParams] 생성
-5. 봉투만 서버로 업로드 → 격리 볼트에 저장
-   ✗ 서버는 유저 암호·KEK·DEK·개인키 어느 것도 못 봄
 
-[복구 / 로그인 — 디바이스에서만]
-1. 서버 → 봉투 반환 (ciphertext + wrappedDEK)
-2. 유저 암호 입력 → KEK 재유도
-3. KEK 로 wrappedDEK 복호화 → DEK 복원
-4. DEK 로 ciphertext 복호화 → 개인키 복원
-5. 로컬 메모리에서만 사용 → 사용 직후 참조 해제
-   (JS 런타임 특성상 즉시 OS 레벨 메모리 삭제는
-    보장되지 않으므로, 서명을 매번 짧은 함수 범위
-    안에서 수행해 참조가 오래 살아 있지 않게 함)</code></pre>
+      <div class="grid gap-6 md:grid-cols-2 mb-6">
+        <!-- CREATE -->
+        <div class="flow-panel">
+          <p class="flow-panel__title">지갑 생성 — <em>디바이스에서만</em></p>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-step__num">1</span><div class="flow-step__body">
+              <p class="flow-step__from">니모닉 생성</p>
+              <p class="flow-step__detail">BIP39 · 디바이스 로컬 엔트로피</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">2</span><div class="flow-step__body">
+              <p class="flow-step__from">개인키 유도</p>
+              <p class="flow-step__detail">BIP44 결정적 derivation</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">3</span><div class="flow-step__body">
+              <p class="flow-step__from">봉투 암호화 (envelope encryption)</p>
+              <p class="flow-step__detail">DEK 로컬 생성 · 유저 암호 → KDF → KEK 유도<br/>개인키 → DEK 로 암호화 (ciphertext)<br/>DEK → KEK 로 다시 암호화 (wrapped DEK)</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">4</span><div class="flow-step__body">
+              <p class="flow-step__from">봉투 생성</p>
+              <p class="flow-step__detail">[ciphertext + wrappedDEK + salt + kdfParams]</p>
+            </div></li>
+            <li class="flow-step flow-step--emph"><span class="flow-step__num">5</span><div class="flow-step__body">
+              <p class="flow-step__from">봉투만 서버 업로드 → 격리 볼트 저장</p>
+              <p class="flow-step__detail flow-step__detail--warn">✗ 서버는 유저 암호 · KEK · DEK · 개인키 어느 것도 못 봄</p>
+            </div></li>
+          </ol>
+        </div>
+
+        <!-- RECOVER -->
+        <div class="flow-panel">
+          <p class="flow-panel__title">복구 / 로그인 — <em>디바이스에서만</em></p>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-step__num">1</span><div class="flow-step__body">
+              <p class="flow-step__from">서버 → 봉투 반환</p>
+              <p class="flow-step__detail">ciphertext + wrappedDEK</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">2</span><div class="flow-step__body">
+              <p class="flow-step__from">유저 암호 입력</p>
+              <p class="flow-step__detail">KEK 재유도 (KDF)</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">3</span><div class="flow-step__body">
+              <p class="flow-step__from">KEK 로 wrappedDEK 복호화</p>
+              <p class="flow-step__detail">DEK 복원</p>
+            </div></li>
+            <li class="flow-step"><span class="flow-step__num">4</span><div class="flow-step__body">
+              <p class="flow-step__from">DEK 로 ciphertext 복호화</p>
+              <p class="flow-step__detail">개인키 복원</p>
+            </div></li>
+            <li class="flow-step flow-step--emph"><span class="flow-step__num">5</span><div class="flow-step__body">
+              <p class="flow-step__from">로컬 메모리에서만 사용 → 사용 직후 참조 해제</p>
+              <p class="flow-step__detail">JS 런타임 특성상 즉시 OS 레벨 메모리 삭제는 보장되지 않으므로, 서명을 매번 짧은 함수 범위 안에서 수행해 참조 수명을 최소화.</p>
+            </div></li>
+          </ol>
+        </div>
+      </div>
       <p class="text-sm text-[var(--color-text-dim)] max-w-3xl mb-6 leading-relaxed">
         <strong class="text-[var(--color-text)]">봉투 암호화 모델</strong>을 쓰는 이유: 유저가 암호를 바꿔도 모든 데이터를 재암호화할 필요가 없고 (KEK 만 재유도해서 wrappedDEK 만 다시 쌈), 유출 시 복호화 체인 중 어느 것도 서버 단독으로는 열 수 없게 만들기 위해서입니다.
       </p>
@@ -404,15 +507,40 @@ const challenges = [
 
       <!-- Tx Signing -->
       <h3 class="heading-serif text-2xl mb-4">③ 트랜잭션 서명 플로우</h3>
-      <pre class="prose-custom mb-10"><code>1. 유저 액션 (전송 / 교환 / 리워드 수령)
-2. 앱 → 게이트웨이: "raw tx 조립 요청"
-   (수신자 · 토큰 · 금액 등 공개 파라미터만)
-3. 게이트웨이 → RPC: nonce · gas · chain 파라미터 조회
-4. 게이트웨이 → 앱: 서명 전 raw tx 반환
-5. 디바이스에서 ethers.js 로 로컬 서명
-6. 앱 → 게이트웨이: 서명된 tx 전송
-7. 게이트웨이 → RPC 브로드캐스트
-8. 결과 반영 (트랜잭션 성공 확정 후에만 유저 상태 업데이트)</code></pre>
+      <ol class="flow-steps flow-steps--two-col mb-10">
+        <li class="flow-step"><span class="flow-step__num">1</span><div class="flow-step__body">
+          <p class="flow-step__from">유저 액션</p>
+          <p class="flow-step__detail">전송 · 교환 · 리워드 수령</p>
+        </div></li>
+        <li class="flow-step"><span class="flow-step__num">2</span><div class="flow-step__body">
+          <p class="flow-step__from">앱 → 게이트웨이</p>
+          <p class="flow-step__detail">raw tx 조립 요청<br/>(수신자 · 토큰 · 금액 등 공개 파라미터만)</p>
+        </div></li>
+        <li class="flow-step"><span class="flow-step__num">3</span><div class="flow-step__body">
+          <p class="flow-step__from">게이트웨이 → RPC</p>
+          <p class="flow-step__detail">nonce · gas · chain 파라미터 조회</p>
+        </div></li>
+        <li class="flow-step"><span class="flow-step__num">4</span><div class="flow-step__body">
+          <p class="flow-step__from">게이트웨이 → 앱</p>
+          <p class="flow-step__detail">서명 전 raw tx 반환</p>
+        </div></li>
+        <li class="flow-step flow-step--emph"><span class="flow-step__num">5</span><div class="flow-step__body">
+          <p class="flow-step__from">디바이스 로컬 서명</p>
+          <p class="flow-step__detail">ethers.js · PIN · 생체 인증</p>
+        </div></li>
+        <li class="flow-step"><span class="flow-step__num">6</span><div class="flow-step__body">
+          <p class="flow-step__from">앱 → 게이트웨이</p>
+          <p class="flow-step__detail">서명된 tx 전송</p>
+        </div></li>
+        <li class="flow-step"><span class="flow-step__num">7</span><div class="flow-step__body">
+          <p class="flow-step__from">게이트웨이 → RPC 브로드캐스트</p>
+          <p class="flow-step__detail">tx hash 반환</p>
+        </div></li>
+        <li class="flow-step flow-step--emph"><span class="flow-step__num">8</span><div class="flow-step__body">
+          <p class="flow-step__from">결과 반영</p>
+          <p class="flow-step__detail">온체인 CONFIRMED 확정 후에만 유저 상태 업데이트</p>
+        </div></li>
+      </ol>
       <p class="text-sm text-[var(--color-text-dim)] max-w-3xl mb-12 leading-relaxed">
         <strong class="text-[var(--color-text)]">서명은 디바이스에서만.</strong> 게이트웨이는 조립·검증·브로드캐스트만 수행하며, 서명 시점의 개인키 접근 권한을 구조적으로 가질 수 없습니다.
       </p>
@@ -443,17 +571,37 @@ const challenges = [
       <div class="grid gap-6 md:grid-cols-[1fr_1fr] mb-6">
         <article>
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Payout 상태 전이</p>
-          <pre class="prose-custom"><code>REQUESTED (멱등성 키 삽입 — unique)
-    ↓
-QUEUED  (큐 삽입, 중복 요청은 여기서 조기 거부)
-    ↓
-BROADCAST (서명된 tx 를 RPC 로 전송)
-    ↓  (RPC 수락)
-PENDING (tx hash 받음 → DB 에 unique 로 저장)
-    ↓  (블록 확정)
-CONFIRMED → 유저 상태 반영
-    또는
-FAILED → 재시도 (REQUESTED 로 롤백, 멱등성 키 그대로)</code></pre>
+          <ol class="state-machine">
+            <li class="state-node">
+              <span class="state-node__name">REQUESTED</span>
+              <span class="state-node__detail">멱등성 키 삽입 — unique</span>
+            </li>
+            <li class="state-arrow"></li>
+            <li class="state-node">
+              <span class="state-node__name">QUEUED</span>
+              <span class="state-node__detail">큐 삽입, 중복 요청은 여기서 조기 거부</span>
+            </li>
+            <li class="state-arrow"></li>
+            <li class="state-node">
+              <span class="state-node__name">BROADCAST</span>
+              <span class="state-node__detail">서명된 tx 를 RPC 로 전송</span>
+            </li>
+            <li class="state-arrow" data-label="RPC 수락"></li>
+            <li class="state-node">
+              <span class="state-node__name">PENDING</span>
+              <span class="state-node__detail">tx hash 받음 → DB 에 unique 저장</span>
+            </li>
+            <li class="state-arrow" data-label="블록 확정"></li>
+            <li class="state-node state-node--ok">
+              <span class="state-node__name">CONFIRMED</span>
+              <span class="state-node__detail">유저 상태 반영</span>
+            </li>
+            <li class="state-split">또는 ↳</li>
+            <li class="state-node state-node--fail">
+              <span class="state-node__name">FAILED</span>
+              <span class="state-node__detail">재시도 — REQUESTED 로 롤백, 멱등성 키 그대로</span>
+            </li>
+          </ol>
         </article>
         <article>
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">중복 방지 3단</p>

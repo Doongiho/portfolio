@@ -279,26 +279,56 @@ const challenges = [
         <!-- Before / After -->
         <h3 class="heading-serif text-2xl md:text-3xl mb-6">운영 흐름 — <em>Before / After</em></h3>
         <div class="grid gap-6 md:grid-cols-2">
+          <!-- BEFORE -->
           <article>
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">Before — 수기 운영</p>
-            <pre class="prose-custom"><code>참가자 종이·구두 체크인
-      ↓
-운영자 선택 수기 집계
-      ↓
-결과 수기 호명·호명표 배포
-      ↓
-❌ 지연 · 실수 · 재검증 부담</code></pre>
+            <ol class="state-machine">
+              <li class="state-node">
+                <span class="state-node__name">참가자 체크인</span>
+                <span class="state-node__detail">종이 명단 · 구두 확인</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node">
+                <span class="state-node__name">운영자 수기 집계</span>
+                <span class="state-node__detail">선택 결과 종이에 받아 손으로 매칭</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node">
+                <span class="state-node__name">결과 호명 · 호명표 배포</span>
+                <span class="state-node__detail">마이크로 호명, 종이 호명표 전달</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node state-node--fail">
+                <span class="state-node__name">지연 · 실수 · 재검증 부담</span>
+                <span class="state-node__detail">발표가 늦을수록 참가자 이탈 증가</span>
+              </li>
+            </ol>
           </article>
+
+          <!-- AFTER -->
           <article>
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-text-faint)] mb-3">After — 3단 시스템</p>
-            <pre class="prose-custom"><code>QR 스캔 → 모바일 입장·선택
-      ↓
-관리자 실시간 모니터링
-   + 유효성 자동 검증
-      ↓
-대형 스크린 자동 발표
-      ↓
-✅ 자동화 · 반복 이벤트 재사용</code></pre>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-3">After — 3단 시스템</p>
+            <ol class="state-machine">
+              <li class="state-node">
+                <span class="state-node__name">QR 스캔 → 모바일 입장 · 선택</span>
+                <span class="state-node__detail">본인 인증과 선택을 한 흐름으로 통합</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node">
+                <span class="state-node__name">관리자 실시간 모니터링</span>
+                <span class="state-node__detail">유효성 자동 검증 · 미제출자 즉시 파악</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node">
+                <span class="state-node__name">대형 스크린 자동 발표</span>
+                <span class="state-node__detail">매칭 알고리즘 결과 즉시 송출</span>
+              </li>
+              <li class="state-arrow"></li>
+              <li class="state-node state-node--ok">
+                <span class="state-node__name">자동화 · 반복 이벤트 재사용</span>
+                <span class="state-node__detail">다음 이벤트에 그대로 재투입 가능</span>
+              </li>
+            </ol>
           </article>
         </div>
 
